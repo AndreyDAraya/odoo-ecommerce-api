@@ -1,0 +1,46 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cloudPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0EA5E9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0284C7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="cloudSecondary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06B6D4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0891B2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="55" fill="url(#cloudPrimary)" opacity="0.1"/>
+  
+  <!-- Main cloud shape -->
+  <path d="M30 70 C25 70 20 65 20 60 C20 55 25 50 30 50 C32 45 37 40 45 40 C50 35 55 35 60 35 C65 35 70 35 75 40 C83 40 88 45 90 50 C95 50 100 55 100 60 C100 65 95 70 90 70 Z" fill="url(#cloudPrimary)"/>
+  
+  <!-- Server racks inside cloud -->
+  <rect x="40" y="55" width="8" height="15" rx="1" fill="white" opacity="0.9"/>
+  <rect x="52" y="55" width="8" height="15" rx="1" fill="white" opacity="0.9"/>
+  <rect x="64" y="55" width="8" height="15" rx="1" fill="white" opacity="0.9"/>
+  
+  <!-- Server details -->
+  <rect x="42" y="57" width="4" height="2" fill="url(#cloudSecondary)"/>
+  <rect x="42" y="60" width="4" height="2" fill="url(#cloudSecondary)"/>
+  <rect x="42" y="63" width="4" height="2" fill="url(#cloudSecondary)"/>
+  
+  <rect x="54" y="57" width="4" height="2" fill="url(#cloudSecondary)"/>
+  <rect x="54" y="60" width="4" height="2" fill="url(#cloudSecondary)"/>
+  <rect x="54" y="63" width="4" height="2" fill="url(#cloudSecondary)"/>
+  
+  <rect x="66" y="57" width="4" height="2" fill="url(#cloudSecondary)"/>
+  <rect x="66" y="60" width="4" height="2" fill="url(#cloudSecondary)"/>
+  <rect x="66" y="63" width="4" height="2" fill="url(#cloudSecondary)"/>
+  
+  <!-- Connection indicators -->
+  <circle cx="35" cy="45" r="2" fill="url(#cloudSecondary)" opacity="0.8"/>
+  <circle cx="85" cy="45" r="2" fill="url(#cloudSecondary)" opacity="0.8"/>
+  <circle cx="35" cy="80" r="2" fill="url(#cloudSecondary)" opacity="0.8"/>
+  <circle cx="85" cy="80" r="2" fill="url(#cloudSecondary)" opacity="0.8"/>
+  
+  <!-- IaaS text -->
+  <text x="60" y="90" text-anchor="middle" fill="url(#cloudPrimary)" font-family="sans-serif" font-size="10" font-weight="bold">INFRASTRUCTURE</text>
+  <text x="60" y="102" text-anchor="middle" fill="url(#cloudPrimary)" font-family="sans-serif" font-size="8">IaaS</text>
+</svg>

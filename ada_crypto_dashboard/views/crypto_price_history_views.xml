@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Crypto Price History List View -->
+        <record id="crypto_price_history_view_list" model="ir.ui.view">
+            <field name="name">crypto.price.history.view.list</field>
+            <field name="model">crypto.price.history</field>
+            <field name="arch" type="xml">
+                <list string="Price History">
+                    <field name="currency_id"/>
+                    <field name="timestamp"/>
+                    <field name="price"/>
+                    <field name="price_change_24h"/>
+                    <field name="volume_24h"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Crypto Price History Form View -->
+        <record id="crypto_price_history_view_form" model="ir.ui.view">
+            <field name="name">crypto.price.history.view.form</field>
+            <field name="model">crypto.price.history</field>
+            <field name="arch" type="xml">
+                <form string="Price History Record">
+                    <sheet>
+                        <group>
+                            <field name="currency_id"/>
+                            <field name="timestamp"/>
+                            <field name="price"/>
+                            <field name="price_change_24h"/>
+                            <field name="volume_24h"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Crypto Price History Graph View -->
+        <record id="crypto_price_history_view_graph" model="ir.ui.view">
+            <field name="name">crypto.price.history.view.graph</field>
+            <field name="model">crypto.price.history</field>
+            <field name="arch" type="xml">
+                <graph string="Price History Chart" type="line">
+                    <field name="timestamp" type="row"/>
+                    <field name="price" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Crypto Price History Action -->
+        <record id="crypto_price_history_action" model="ir.actions.act_window">
+            <field name="name">Price History</field>
+            <field name="res_model">crypto.price.history</field>
+            <field name="view_mode">list,form,graph</field>
+        </record>
+
+    </data>
+</odoo>

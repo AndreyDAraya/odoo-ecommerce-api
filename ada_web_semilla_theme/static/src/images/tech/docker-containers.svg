@@ -1,0 +1,50 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dockerPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2496ED;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0B7EC8;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="dockerSecondary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00D4AA;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00B4D8;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="55" fill="url(#dockerPrimary)" opacity="0.1"/>
+  
+  <!-- Docker whale -->
+  <ellipse cx="60" cy="65" rx="25" ry="15" fill="url(#dockerPrimary)"/>
+  
+  <!-- Container blocks on whale -->
+  <rect x="45" y="55" width="8" height="8" rx="1" fill="white"/>
+  <rect x="55" y="55" width="8" height="8" rx="1" fill="white"/>
+  <rect x="65" y="55" width="8" height="8" rx="1" fill="white"/>
+  <rect x="75" y="55" width="8" height="8" rx="1" fill="white"/>
+  
+  <rect x="50" y="45" width="8" height="8" rx="1" fill="white"/>
+  <rect x="60" y="45" width="8" height="8" rx="1" fill="white"/>
+  <rect x="70" y="45" width="8" height="8" rx="1" fill="white"/>
+  
+  <rect x="60" y="35" width="8" height="8" rx="1" fill="white"/>
+  
+  <!-- Container details -->
+  <rect x="47" y="57" width="4" height="4" fill="url(#dockerSecondary)"/>
+  <rect x="57" y="57" width="4" height="4" fill="url(#dockerSecondary)"/>
+  <rect x="67" y="57" width="4" height="4" fill="url(#dockerSecondary)"/>
+  <rect x="77" y="57" width="4" height="4" fill="url(#dockerSecondary)"/>
+  
+  <rect x="52" y="47" width="4" height="4" fill="url(#dockerSecondary)"/>
+  <rect x="62" y="47" width="4" height="4" fill="url(#dockerSecondary)"/>
+  <rect x="72" y="47" width="4" height="4" fill="url(#dockerSecondary)"/>
+  
+  <rect x="62" y="37" width="4" height="4" fill="url(#dockerSecondary)"/>
+  
+  <!-- Water waves -->
+  <path d="M30 80 Q35 75 40 80 T50 80 T60 80 T70 80 T80 80 T90 80" stroke="url(#dockerPrimary)" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M25 85 Q30 80 35 85 T45 85 T55 85 T65 85 T75 85 T85 85 T95 85" stroke="url(#dockerPrimary)" stroke-width="2" fill="none" opacity="0.4"/>
+  
+  <!-- Labels -->
+  <text x="60" y="105" text-anchor="middle" fill="url(#dockerPrimary)" font-family="sans-serif" font-size="10" font-weight="bold">CONTAINERS</text>
+  <text x="60" y="115" text-anchor="middle" fill="url(#dockerPrimary)" font-family="sans-serif" font-size="8">Docker</text>
+</svg>

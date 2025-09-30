@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Crypto Currency List View -->
+        <record id="crypto_currency_view_list" model="ir.ui.view">
+            <field name="name">crypto.currency.view.list</field>
+            <field name="model">crypto.currency</field>
+            <field name="arch" type="xml">
+                <list string="Cryptocurrencies">
+                    <field name="symbol"/>
+                    <field name="name"/>
+                    <field name="binance_symbol"/>
+                    <field name="current_price"/>
+                    <field name="price_change_24h"/>
+                    <field name="last_update"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Crypto Currency Form View -->
+        <record id="crypto_currency_view_form" model="ir.ui.view">
+            <field name="name">crypto.currency.view.form</field>
+            <field name="model">crypto.currency</field>
+            <field name="arch" type="xml">
+                <form string="Cryptocurrency">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="symbol"/>
+                                <span> - </span>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <field name="binance_symbol"/>
+                            <field name="current_price"/>
+                            <field name="price_change_24h"/>
+                            <field name="last_update"/>
+                            <field name="active"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Crypto Currency Kanban View -->
+        <record id="crypto_currency_view_kanban" model="ir.ui.view">
+            <field name="name">crypto.currency.view.kanban</field>
+            <field name="model">crypto.currency</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="name"/>
+                    <field name="symbol"/>
+                    <field name="current_price"/>
+                    <field name="price_change_24h"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="oe_kanban_card_body">
+                                    <strong><field name="symbol"/></strong>
+                                    <br/>
+                                    <field name="name"/>
+                                    <br/>
+                                    Price: <field name="current_price"/>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Crypto Currency Action -->
+        <record id="crypto_currency_action" model="ir.actions.act_window">
+            <field name="name">Cryptocurrencies</field>
+            <field name="res_model">crypto.currency</field>
+            <field name="view_mode">kanban,list,form</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Crypto Dashboard Security Groups -->
+        <record id="group_crypto_manager" model="res.groups">
+            <field name="name">ADA Crypto Dashboard Manager</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">
+                Full access to cryptocurrency dashboard management including:
+                - Managing cryptocurrency records
+                - Configuring price updates
+                - Viewing detailed analytics
+                - Managing dashboard settings
+            </field>
+        </record>
+
+        <!-- Record Rules -->
+        <record id="crypto_currency_rule_all" model="ir.rule">
+            <field name="name">Crypto Currency: Read All</field>
+            <field name="model_id" ref="model_crypto_currency"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="crypto_currency_rule_manager" model="ir.rule">
+            <field name="name">Crypto Currency: Manager Full Access</field>
+            <field name="model_id" ref="model_crypto_currency"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_crypto_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="crypto_price_history_rule_all" model="ir.rule">
+            <field name="name">Crypto Price History: Read All</field>
+            <field name="model_id" ref="model_crypto_price_history"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="crypto_price_history_rule_manager" model="ir.rule">
+            <field name="name">Crypto Price History: Manager Full Access</field>
+            <field name="model_id" ref="model_crypto_price_history"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_crypto_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

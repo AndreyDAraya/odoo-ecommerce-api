@@ -1,0 +1,49 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="emailPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#DC2626;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#B91C1C;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="emailSecondary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D97706;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="55" fill="url(#emailPrimary)" opacity="0.1"/>
+  
+  <!-- Main envelope -->
+  <rect x="25" y="40" width="70" height="45" rx="3" fill="url(#emailPrimary)" stroke="white" stroke-width="2"/>
+  
+  <!-- Envelope flap -->
+  <path d="M25 40 L60 65 L95 40 Z" fill="url(#emailSecondary)"/>
+  
+  <!-- Email flow indicators -->
+  <circle cx="20" cy="30" r="3" fill="url(#emailSecondary)"/>
+  <circle cx="100" cy="30" r="3" fill="url(#emailSecondary)"/>
+  <circle cx="20" cy="90" r="3" fill="url(#emailSecondary)"/>
+  <circle cx="100" cy="90" r="3" fill="url(#emailSecondary)"/>
+  
+  <!-- Arrow indicating email flow -->
+  <path d="M15 25 L25 30 L15 35" stroke="url(#emailSecondary)" stroke-width="2" fill="none"/>
+  <path d="M105 25 L95 30 L105 35" stroke="url(#emailSecondary)" stroke-width="2" fill="none"/>
+  
+  <!-- Server rack representation -->
+  <rect x="45" y="50" width="30" height="20" rx="2" fill="white" opacity="0.3"/>
+  <rect x="47" y="52" width="8" height="3" fill="url(#emailSecondary)"/>
+  <rect x="47" y="56" width="8" height="3" fill="url(#emailSecondary)"/>
+  <rect x="47" y="60" width="8" height="3" fill="url(#emailSecondary)"/>
+  <rect x="47" y="64" width="8" height="3" fill="url(#emailSecondary)"/>
+  
+  <rect x="58" y="52" width="8" height="3" fill="url(#emailSecondary)"/>
+  <rect x="58" y="56" width="8" height="3" fill="url(#emailSecondary)"/>
+  <rect x="58" y="60" width="8" height="3" fill="url(#emailSecondary)"/>
+  <rect x="58" y="64" width="8" height="3" fill="url(#emailSecondary)"/>
+  
+  <rect x="69" y="52" width="4" height="15" fill="url(#emailPrimary)"/>
+  
+  <!-- Email labels -->
+  <text x="60" y="100" text-anchor="middle" fill="url(#emailPrimary)" font-family="sans-serif" font-size="10" font-weight="bold">EMAIL SERVER</text>
+  <text x="60" y="112" text-anchor="middle" fill="url(#emailPrimary)" font-family="sans-serif" font-size="8">Postfix • Dovecot</text>
+</svg>

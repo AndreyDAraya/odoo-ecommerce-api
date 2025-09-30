@@ -1,0 +1,53 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ssoPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#EF4444;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#DC2626;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="ssoSecondary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D97706;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="55" fill="url(#ssoPrimary)" opacity="0.1"/>
+  
+  <!-- Main shield -->
+  <path d="M60 20 L45 30 L45 55 C45 65 52 72 60 75 C68 72 75 65 75 55 L75 30 Z" fill="url(#ssoPrimary)" stroke="white" stroke-width="2"/>
+  
+  <!-- Inner shield design -->
+  <path d="M60 25 L50 32 L50 52 C50 60 55 65 60 67 C65 65 70 60 70 52 L70 32 Z" fill="white" opacity="0.3"/>
+  
+  <!-- Lock symbol in center -->
+  <rect x="55" y="45" width="10" height="8" rx="1" fill="white"/>
+  <path d="M57 45 L57 42 C57 40 58 39 60 39 C62 39 63 40 63 42 L63 45" stroke="white" stroke-width="1.5" fill="none"/>
+  <circle cx="60" cy="48" r="1" fill="url(#ssoPrimary)"/>
+  
+  <!-- Connected services around shield -->
+  <circle cx="25" cy="35" r="8" fill="url(#ssoSecondary)" opacity="0.8"/>
+  <text x="25" y="38" text-anchor="middle" fill="white" font-family="sans-serif" font-size="8" font-weight="bold">ERP</text>
+  
+  <circle cx="95" cy="35" r="8" fill="url(#ssoSecondary)" opacity="0.8"/>
+  <text x="95" y="38" text-anchor="middle" fill="white" font-family="sans-serif" font-size="6" font-weight="bold">EMAIL</text>
+  
+  <circle cx="25" cy="85" r="8" fill="url(#ssoSecondary)" opacity="0.8"/>
+  <text x="25" y="88" text-anchor="middle" fill="white" font-family="sans-serif" font-size="6" font-weight="bold">FILES</text>
+  
+  <circle cx="95" cy="85" r="8" fill="url(#ssoSecondary)" opacity="0.8"/>
+  <text x="95" y="88" text-anchor="middle" fill="white" font-family="sans-serif" font-size="6" font-weight="bold">APPS</text>
+  
+  <!-- Connection lines to shield -->
+  <line x1="33" y1="35" x2="45" y2="45" stroke="url(#ssoSecondary)" stroke-width="2" opacity="0.6"/>
+  <line x1="87" y1="35" x2="75" y2="45" stroke="url(#ssoSecondary)" stroke-width="2" opacity="0.6"/>
+  <line x1="33" y1="85" x2="45" y2="65" stroke="url(#ssoSecondary)" stroke-width="2" opacity="0.6"/>
+  <line x1="87" y1="85" x2="75" y2="65" stroke="url(#ssoSecondary)" stroke-width="2" opacity="0.6"/>
+  
+  <!-- Multi-factor authentication indicator -->
+  <circle cx="75" cy="25" r="3" fill="url(#ssoSecondary)"/>
+  <text x="75" y="28" text-anchor="middle" fill="white" font-family="sans-serif" font-size="6" font-weight="bold">2FA</text>
+  
+  <!-- Labels -->
+  <text x="60" y="100" text-anchor="middle" fill="url(#ssoPrimary)" font-family="sans-serif" font-size="10" font-weight="bold">SSO SECURITY</text>
+  <text x="60" y="112" text-anchor="middle" fill="url(#ssoPrimary)" font-family="sans-serif" font-size="8">Authelia • 2FA</text>
+</svg>

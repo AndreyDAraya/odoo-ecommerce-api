@@ -1,0 +1,52 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="nextcloudPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0082C9;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0056B3;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="nextcloudSecondary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="55" fill="url(#nextcloudPrimary)" opacity="0.1"/>
+  
+  <!-- Main cloud storage -->
+  <path d="M30 65 C25 65 20 60 20 55 C20 50 25 45 30 45 C32 40 37 35 45 35 C50 30 55 30 60 30 C65 30 70 30 75 35 C83 35 88 40 90 45 C95 45 100 50 100 55 C100 60 95 65 90 65 Z" fill="url(#nextcloudPrimary)"/>
+  
+  <!-- File folders inside -->
+  <rect x="40" y="50" width="12" height="10" rx="1" fill="white" opacity="0.9"/>
+  <rect x="56" y="50" width="12" height="10" rx="1" fill="white" opacity="0.9"/>
+  <rect x="72" y="50" width="12" height="10" rx="1" fill="white" opacity="0.9"/>
+  
+  <!-- Folder tabs -->
+  <rect x="42" y="48" width="4" height="2" rx="1" fill="url(#nextcloudSecondary)"/>
+  <rect x="58" y="48" width="4" height="2" rx="1" fill="url(#nextcloudSecondary)"/>
+  <rect x="74" y="48" width="4" height="2" rx="1" fill="url(#nextcloudSecondary)"/>
+  
+  <!-- Sync indicators -->
+  <circle cx="35" cy="75" r="2" fill="url(#nextcloudSecondary)"/>
+  <circle cx="60" cy="75" r="2" fill="url(#nextcloudSecondary)"/>
+  <circle cx="85" cy="75" r="2" fill="url(#nextcloudSecondary)"/>
+  
+  <!-- Sync arrows -->
+  <path d="M32 72 L38 75 L32 78" stroke="url(#nextcloudSecondary)" stroke-width="1.5" fill="none"/>
+  <path d="M57 72 L63 75 L57 78" stroke="url(#nextcloudSecondary)" stroke-width="1.5" fill="none"/>
+  <path d="M82 72 L88 75 L82 78" stroke="url(#nextcloudSecondary)" stroke-width="1.5" fill="none"/>
+  
+  <!-- Connected devices -->
+  <rect x="15" y="80" width="8" height="12" rx="2" fill="url(#nextcloudPrimary)" opacity="0.8"/>
+  <rect x="52" y="85" width="16" height="10" rx="1" fill="url(#nextcloudPrimary)" opacity="0.8"/>
+  <rect x="97" y="80" width="8" height="12" rx="2" fill="url(#nextcloudPrimary)" opacity="0.8"/>
+  
+  <!-- Device screens -->
+  <rect x="16" y="82" width="6" height="8" fill="white" opacity="0.5"/>
+  <rect x="54" y="87" width="12" height="6" fill="white" opacity="0.5"/>
+  <rect x="98" y="82" width="6" height="8" fill="white" opacity="0.5"/>
+  
+  <!-- Labels -->
+  <text x="60" y="105" text-anchor="middle" fill="url(#nextcloudPrimary)" font-family="sans-serif" font-size="10" font-weight="bold">FILE STORAGE</text>
+  <text x="60" y="115" text-anchor="middle" fill="url(#nextcloudPrimary)" font-family="sans-serif" font-size="8">Nextcloud</text>
+</svg>

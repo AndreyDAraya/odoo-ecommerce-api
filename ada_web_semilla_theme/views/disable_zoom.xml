@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Disable zoomOdoo calls by stripping data-zoom attributes from product images -->
+    <template id="ada_disable_zoom" inherit_id="website_sale.product" name="Disable Image Zoom in WebsiteSale">
+        <xpath expr="//img[@data-zoom]" position="attributes">
+            <attribute name="data-zoom"/>
+        </xpath>
+    </template>
+</odoo>
