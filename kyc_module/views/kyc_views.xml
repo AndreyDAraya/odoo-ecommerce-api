@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vistas para el Backend -->
+    <!-- Vista List -->
+    <record id="kyc_kyc_view_list" model="ir.ui.view">
+        <field name="name">kyc.kyc.list</field>
+        <field name="model">kyc.kyc</field>
+        <field name="arch" type="xml">
+            <list string="Solicitudes KYC">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="investment_type"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'" decoration-info="state == 'submitted'" decoration-warning="state == 'draft'"/>
+                <field name="submission_date"/>
+                <field name="email"/>
+                <field name="accepted_semilla_commitment" invisible="1"/>
+                <field name="accepted_confidentiality" invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <!-- Vista Form -->
+    <record id="kyc_kyc_view_form" model="ir.ui.view">
+        <field name="name">kyc.kyc.form</field>
+        <field name="model">kyc.kyc</field>
+        <field name="arch" type="xml">
+            <form string="Solicitud KYC">
+                <header>
+                    <button name="action_submit" string="Enviar" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Aprobar" type="object" class="btn-success" invisible="state != 'submitted'"/>
+                    <button name="action_reject" string="Rechazar" type="object" class="btn-danger" invisible="state != 'submitted'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Datos Personales">
+                            <field name="name" required="1"/>
+                            <field name="birth_date"/>
+                            <field name="marital_status"/>
+                            <field name="profession"/>
+                            <field name="phone"/>
+                            <field name="email" required="1"/>
+                            <field name="id_type"/>
+                            <field name="id_number"/>
+                            <field name="address"/>
+                        </group>
+                        <group string="Metadatos">
+                            <field name="user_id"/>
+                            <field name="submission_date"/>
+                            <field name="investment_type" required="1"/>
+                            <field name="rejection_reason" invisible="state != 'rejected'" readonly="state != 'submitted'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Personal" invisible="investment_type != 'personal'">
+                            <group>
+                                <field name="identity_proof" filename="identity_proof_filename" required="investment_type == 'personal'"/>
+                                <field name="selfie_with_id" filename="selfie_with_id_filename" required="investment_type == 'personal'"/>
+                                <field name="address_proof" filename="address_proof_filename" required="investment_type == 'personal'"/>
+                                <field name="wallet_address" required="investment_type == 'personal'"/>
+                                <field name="personal_comments"/>
+                            </group>
+                        </page>
+                        <page string="Empresarial" invisible="investment_type != 'company'">
+                            <group>
+                                <field name="company_name" required="investment_type == 'company'"/>
+                                <field name="company_registration" required="investment_type == 'company'"/>
+                                <field name="company_position" required="investment_type == 'company'"/>
+                                <field name="company_website"/>
+                                <field name="company_address" required="investment_type == 'company'"/>
+                                <field name="company_identity_proof" filename="company_identity_proof_filename" required="investment_type == 'company'"/>
+                                <field name="company_address_proof" filename="company_address_proof_filename" required="investment_type == 'company'"/>
+                                <field name="legal_existence_doc" filename="legal_existence_doc_filename" required="investment_type == 'company'"/>
+                                <field name="company_wallet_address" required="investment_type == 'company'"/>
+                                <field name="company_comments"/>
+                            </group>
+                        </page>
+                        <page string="Aceptaciones Legales">
+                            <group>
+                                <field name="accepted_semilla_commitment" readonly="1"/>
+                                <field name="accepted_confidentiality" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- Vista Search -->
+    <record id="kyc_kyc_view_search" model="ir.ui.view">
+        <field name="name">kyc.kyc.search</field>
+        <field name="model">kyc.kyc</field>
+        <field name="arch" type="xml">
+            <search string="Buscar KYC">
+                <separator/>
+                <filter string="Borrador" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Enviado" name="submitted" domain="[('state', '=', 'submitted')]"/>
+                <filter string="Aprobado" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Rechazado" name="rejected" domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <group>
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Usuario" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Tipo de Inversión" name="group_investment" context="{'group_by': 'investment_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <!-- Acción -->
+    <record id="action_kyc_kyc" model="ir.actions.act_window">
+        <field name="name">Solicitudes KYC</field>
+        <field name="res_model">kyc.kyc</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="kyc_kyc_view_list"/>
+        <field name="search_view_id" ref="kyc_kyc_view_search"/>
+        <field name="context">{'search_default_submitted': 1}</field>
+    </record>
+    <!-- Vista del Wizard de Rechazo -->
+    <record id="kyc_rejection_wizard_view_form" model="ir.ui.view">
+        <field name="name">kyc.rejection.wizard.form</field>
+        <field name="model">kyc.rejection.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Motivo del Rechazo">
+                <group>
+                    <field name="rejection_reason" widget="text" placeholder="Ingrese el motivo detallado del rechazo..."/>
+                </group>
+                <footer>
+                    <button name="action_confirm_rejection" string="Confirmar Rechazo" type="object" class="btn-danger"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!-- Menú -->
+    <menuitem id="menu_kyc_root" name="KYC" sequence="50"/>
+    <menuitem id="menu_kyc_kyc" name="Solicitudes" parent="menu_kyc_root" action="action_kyc_kyc" sequence="10"/>
+</odoo>

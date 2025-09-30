@@ -1,0 +1,488 @@
+// Función para alternar campos basados en tipo de inversión
+function toggleInvestmentType() {
+    const investmentType = document.getElementById('investment_type').value;
+    const personalFields = document.getElementById('personal-fields');
+    const companyFields = document.getElementById('company-fields');
+
+    // Campos personales
+    const personalInputs = ['identity_proof', 'selfie_with_id', 'address_proof', 'wallet_address'];
+    // Campos empresariales
+    const companyInputs = ['company_name', 'company_registration', 'company_position', 'company_address', 'company_identity_proof', 'company_address_proof', 'legal_existence_doc', 'company_wallet_address'];
+
+    if (investmentType === 'personal') {
+        if (personalFields) personalFields.style.display = 'block';
+        if (companyFields) companyFields.style.display = 'none';
+        // Agregar required a campos personales solo si no tienen archivo existente
+        personalInputs.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                // Verificar si ya hay un archivo existente
+                const container = el.closest('.row');
+                const hasExistingFile = container && container.querySelector('small.text-muted');
+                el.required = !hasExistingFile;
+            }
+        });
+        // Quitar required de campos empresariales
+        companyInputs.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.required = false;
+        });
+    } else if (investmentType === 'company') {
+        if (personalFields) personalFields.style.display = 'none';
+        if (companyFields) companyFields.style.display = 'block';
+        // Quitar required de campos personales
+        personalInputs.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.required = false;
+        });
+        // Agregar required a campos empresariales solo si no tienen archivo existente
+        companyInputs.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                // Verificar si ya hay un archivo existente
+                const container = el.closest('.row');
+                const hasExistingFile = container && container.querySelector('small.text-muted');
+                el.required = !hasExistingFile;
+            }
+        });
+    } else {
+        if (personalFields) personalFields.style.display = 'none';
+        if (companyFields) companyFields.style.display = 'none';
+        // Quitar required de todos
+        personalInputs.concat(companyInputs).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.required = false;
+        });
+    }
+}
+
+// Función para mostrar un paso del wizard
+function showStep(stepId) {
+    const steps = document.querySelectorAll('.wizard-step');
+    steps.forEach(step => step.style.display = 'none');
+    const step = document.getElementById(stepId);
+    if (step) step.style.display = 'block';
+}
+
+// Función para habilitar/deshabilitar botones next
+function toggleNextButton(step) {
+    const checkbox = document.getElementById(`accepted_${step}`);
+    const button = document.getElementById(`next-${step}`);
+    if (checkbox && button) {
+        button.disabled = !checkbox.checked;
+    }
+}
+
+// Función para validar campos personales
+function validatePersonalData() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const id_type = document.getElementById('id_type').value;
+    const id_number = document.getElementById('id_number').value.trim();
+    const address = document.getElementById('address').value.trim();
+    return name && email && phone && id_type && id_number && address;
+}
+
+// Función para habilitar/deshabilitar botón next-personal-data
+function toggleNextPersonalData() {
+    const button = document.getElementById('next-personal-data');
+    if (button) {
+        button.disabled = !validatePersonalData();
+    }
+}
+
+// Función para habilitar/deshabilitar botón next-investment-type
+function toggleNextInvestmentType() {
+    const select = document.getElementById('investment_type');
+    const button = document.getElementById('next-investment-type');
+    if (select && button) {
+        button.disabled = !select.value;
+    }
+}
+
+// Función para guardar aceptación vía AJAX
+async function saveAcceptance(step, accepted) {
+    try {
+        const response = await fetch(`/my/kyc/save_${step}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ accepted }),
+        });
+        const result = await response.json();
+        return result.success;
+    } catch (error) {
+        console.error('Error saving acceptance:', error);
+        return false;
+    }
+}
+
+// Función para guardar datos personales vía AJAX
+async function savePersonalData() {
+    const data = {
+        name: document.getElementById('name').value,
+        birth_date: document.getElementById('birth_date').value,
+        marital_status: document.getElementById('marital_status').value,
+        profession: document.getElementById('profession').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        id_type: document.getElementById('id_type').value,
+        id_number: document.getElementById('id_number').value,
+        address: document.getElementById('address').value,
+    };
+    try {
+        const response = await fetch('/my/kyc/save_personal_data', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data),
+        });
+        const result = await response.json();
+        return result.success;
+    } catch (error) {
+        console.error('Error saving personal data:', error);
+        return false;
+    }
+}
+
+// Función para guardar tipo de inversión vía AJAX
+async function saveInvestmentType(investmentType) {
+    try {
+        const response = await fetch('/my/kyc/save_investment_type', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ investment_type: investmentType }),
+        });
+        const result = await response.json();
+        return result.success;
+    } catch (error) {
+        console.error('Error saving investment type:', error);
+        return false;
+    }
+}
+
+// Función para mostrar campos específicos basados en tipo de inversión
+function showSpecificFields(investmentType) {
+    const personalFields = document.getElementById('personal-fields');
+    const companyFields = document.getElementById('company-fields');
+    if (investmentType === 'personal') {
+        if (personalFields) personalFields.style.display = 'block';
+        if (companyFields) companyFields.style.display = 'none';
+    } else if (investmentType === 'company') {
+        if (personalFields) personalFields.style.display = 'none';
+        if (companyFields) companyFields.style.display = 'block';
+    } else {
+        if (personalFields) personalFields.style.display = 'none';
+        if (companyFields) companyFields.style.display = 'none';
+    }
+}
+
+// Función para inicializar wizard basado en progreso
+function initializeWizard() {
+    // Verificar el progreso basado en los datos guardados
+    const semillaAccepted = document.getElementById('accepted_semilla_commitment').checked;
+    const confidentialityAccepted = document.getElementById('accepted_confidentiality').checked;
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const idType = document.getElementById('id_type').value;
+    const idNumber = document.getElementById('id_number').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const investmentType = document.getElementById('investment_type').value;
+
+    if (!semillaAccepted) {
+        showStep('step-semilla');
+    } else if (!confidentialityAccepted) {
+        showStep('step-confidentiality');
+    } else if (!name || !email || !phone || !idType || !idNumber || !address) {
+        showStep('step-personal-data');
+    } else if (!investmentType) {
+        showStep('step-investment-type');
+    } else {
+        showStep('step-specific-data');
+        showSpecificFields(investmentType);
+    }
+}
+
+// Función para crear div de error
+function createErrorDiv(inputElement) {
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'text-danger small mt-1';
+    errorDiv.id = inputElement.id + '-error';
+    errorDiv.style.display = 'none';
+    inputElement.parentNode.appendChild(errorDiv);
+    return errorDiv;
+}
+
+// Función para validar teléfono
+function validatePhone() {
+    const phoneInput = document.getElementById('phone');
+    if (!phoneInput) return;
+    const phone = phoneInput.value;
+    const errorDiv = document.getElementById('phone-error') || createErrorDiv(phoneInput);
+    if (phone && (phone.length < 6 || phone.length > 14)) {
+        errorDiv.textContent = 'El número de teléfono debe tener entre 6 y 14 dígitos.';
+        errorDiv.style.display = 'block';
+        return false;
+    } else {
+        errorDiv.style.display = 'none';
+        return true;
+    }
+}
+
+// Función para validar email
+function validateEmail() {
+    const emailInput = document.getElementById('email');
+    if (!emailInput) return;
+    const email = emailInput.value;
+    const errorDiv = document.getElementById('email-error') || createErrorDiv(emailInput);
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email && !emailRegex.test(email)) {
+        errorDiv.textContent = 'El correo electrónico debe tener un formato válido.';
+        errorDiv.style.display = 'block';
+        return false;
+    } else {
+        errorDiv.style.display = 'none';
+        return true;
+    }
+}
+
+// Event listeners
+document.addEventListener('DOMContentLoaded', function() {
+    // Inicializar toggle
+    toggleInvestmentType();
+
+    // Listener para cambio de tipo de inversión
+    const investmentSelect = document.getElementById('investment_type');
+    if (investmentSelect) {
+        investmentSelect.addEventListener('change', () => {
+            toggleInvestmentType();
+            toggleNextInvestmentType();
+        });
+    }
+
+    // Inicializar wizard
+    initializeWizard();
+
+    // Listeners para checkboxes en wizard
+    const semillaCheckbox = document.getElementById('accepted_semilla_commitment');
+    const confidentialityCheckbox = document.getElementById('accepted_confidentiality');
+    if (semillaCheckbox) {
+        semillaCheckbox.addEventListener('change', () => toggleNextButton('semilla_commitment'));
+    }
+    if (confidentialityCheckbox) {
+        confidentialityCheckbox.addEventListener('change', () => toggleNextButton('confidentiality'));
+    }
+
+    // Listeners para botones prev
+    const prevConfidentiality = document.getElementById('prev-confidentiality');
+    if (prevConfidentiality) {
+        prevConfidentiality.addEventListener('click', () => {
+            showStep('step-semilla');
+        });
+    }
+
+    const prevPersonalData = document.getElementById('prev-personal-data');
+    if (prevPersonalData) {
+        prevPersonalData.addEventListener('click', () => {
+            showStep('step-confidentiality');
+        });
+    }
+
+    const prevInvestmentType = document.getElementById('prev-investment-type');
+    if (prevInvestmentType) {
+        prevInvestmentType.addEventListener('click', () => {
+            showStep('step-personal-data');
+            toggleNextPersonalData();
+        });
+    }
+
+    const prevSpecificData = document.getElementById('prev-specific-data');
+    if (prevSpecificData) {
+        prevSpecificData.addEventListener('click', () => {
+            showStep('step-investment-type');
+        });
+    }
+
+    // Listeners para botones next
+    const nextSemilla = document.getElementById('next-semilla_commitment');
+    if (nextSemilla) {
+        nextSemilla.addEventListener('click', async () => {
+            const accepted = document.getElementById('accepted_semilla_commitment').checked;
+            if (accepted) {
+                const success = await saveAcceptance('semilla', accepted);
+                if (success) {
+                    showStep('step-confidentiality');
+                }
+            }
+        });
+    }
+
+    const nextConfidentiality = document.getElementById('next-confidentiality');
+    if (nextConfidentiality) {
+        nextConfidentiality.addEventListener('click', async () => {
+            const accepted = document.getElementById('accepted_confidentiality').checked;
+            if (accepted) {
+                const success = await saveAcceptance('confidentiality', accepted);
+                if (success) {
+                    showStep('step-personal-data');
+                    toggleNextPersonalData();
+                }
+            }
+        });
+    }
+
+    // Listeners para nuevos pasos
+    const nextPersonalData = document.getElementById('next-personal-data');
+    if (nextPersonalData) {
+        nextPersonalData.addEventListener('click', async () => {
+            const success = await savePersonalData();
+            if (success) {
+                showStep('step-investment-type');
+            }
+        });
+    }
+
+    const nextInvestmentType = document.getElementById('next-investment-type');
+    if (nextInvestmentType) {
+        nextInvestmentType.addEventListener('click', async () => {
+            const investmentType = document.getElementById('investment_type').value;
+            if (investmentType) {
+                const success = await saveInvestmentType(investmentType);
+                if (success) {
+                    showSpecificFields(investmentType);
+                    showStep('step-specific-data');
+                }
+            }
+        });
+    }
+
+    // Listeners para validación en tiempo real
+    const phoneInput = document.getElementById('phone');
+    if (phoneInput) {
+        phoneInput.addEventListener('input', validatePhone);
+        phoneInput.addEventListener('blur', validatePhone);
+    }
+
+    const emailInput = document.getElementById('email');
+    if (emailInput) {
+        emailInput.addEventListener('input', () => {
+            validateEmail();
+            toggleNextPersonalData();
+        });
+        emailInput.addEventListener('blur', validateEmail);
+    }
+
+    const nameInput = document.getElementById('name');
+    if (nameInput) {
+        nameInput.addEventListener('input', toggleNextPersonalData);
+    }
+
+    const birthDateInput = document.getElementById('birth_date');
+    if (birthDateInput) {
+        birthDateInput.addEventListener('input', toggleNextPersonalData);
+    }
+
+    const maritalStatusInput = document.getElementById('marital_status');
+    if (maritalStatusInput) {
+        maritalStatusInput.addEventListener('change', toggleNextPersonalData);
+    }
+
+    const professionInput = document.getElementById('profession');
+    if (professionInput) {
+        professionInput.addEventListener('input', toggleNextPersonalData);
+    }
+
+    const phoneInput2 = document.getElementById('phone');
+    if (phoneInput2) {
+        phoneInput2.addEventListener('input', () => {
+            validatePhone();
+            toggleNextPersonalData();
+        });
+    }
+
+    const idTypeInput = document.getElementById('id_type');
+    if (idTypeInput) {
+        idTypeInput.addEventListener('change', toggleNextPersonalData);
+    }
+
+    const idNumberInput = document.getElementById('id_number');
+    if (idNumberInput) {
+        idNumberInput.addEventListener('input', toggleNextPersonalData);
+    }
+
+    const addressInput = document.getElementById('address');
+    if (addressInput) {
+        addressInput.addEventListener('input', toggleNextPersonalData);
+    }
+
+    // Inicializar botones next
+    toggleNextButton('semilla_commitment');
+    toggleNextButton('confidentiality');
+    toggleNextPersonalData();
+    toggleNextInvestmentType();
+
+    // Validar campos iniciales
+    validatePhone();
+    validateEmail();
+
+    // Validación de archivos en submit
+    const form = document.getElementById('kyc-form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            // Validar teléfono y email
+            const phoneValid = validatePhone();
+            const emailValid = validateEmail();
+            if (!phoneValid || !emailValid) {
+                e.preventDefault();
+                return false;
+            }
+
+            const investmentType = document.getElementById('investment_type').value;
+            if (investmentType === 'personal') {
+                const identityProof = document.getElementById('identity_proof');
+                const selfieWithId = document.getElementById('selfie_with_id');
+                const addressProof = document.getElementById('address_proof');
+                if (identityProof && identityProof.required && identityProof.files.length === 0) {
+                    alert('Debe seleccionar el comprobante de identidad.');
+                    e.preventDefault();
+                    return false;
+                }
+                if (selfieWithId && selfieWithId.required && selfieWithId.files.length === 0) {
+                    alert('Debe seleccionar el selfie con documento.');
+                    e.preventDefault();
+                    return false;
+                }
+                if (addressProof && addressProof.required && addressProof.files.length === 0) {
+                    alert('Debe seleccionar el comprobante de domicilio.');
+                    e.preventDefault();
+                    return false;
+                }
+            } else if (investmentType === 'company') {
+                const companyIdentityProof = document.getElementById('company_identity_proof');
+                const companyAddressProof = document.getElementById('company_address_proof');
+                const legalExistenceDoc = document.getElementById('legal_existence_doc');
+                if (companyIdentityProof && companyIdentityProof.required && companyIdentityProof.files.length === 0) {
+                    alert('Debe seleccionar el comprobante de identidad de la empresa.');
+                    e.preventDefault();
+                    return false;
+                }
+                if (companyAddressProof && companyAddressProof.required && companyAddressProof.files.length === 0) {
+                    alert('Debe seleccionar el comprobante de domicilio de la empresa.');
+                    e.preventDefault();
+                    return false;
+                }
+                if (legalExistenceDoc && legalExistenceDoc.required && legalExistenceDoc.files.length === 0) {
+                    alert('Debe seleccionar el documento de existencia legal.');
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        });
+    }
+});

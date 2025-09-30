@@ -1,0 +1,188 @@
+from odoo import http
+from odoo.http import request
+from odoo.exceptions import ValidationError
+import base64
+
+class KycPortal(http.Controller):
+
+    @http.route('/my/kyc', type='http', auth='user', website=True)
+    def kyc_form(self, **kwargs):
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        if not kyc_record:
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.uid})
+        return request.render('kyc_module.kyc_form_template', {
+            'kyc_record': kyc_record
+        })
+
+    @http.route('/my/kyc/submit', type='http', auth='user', website=True, methods=['POST'], csrf=False)
+    def submit_kyc(self, **post):
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        if not kyc_record:
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.uid})
+
+        # Validar que el estado permita envío
+        if kyc_record.state != 'draft':
+            raise ValidationError('No se puede enviar la solicitud en este estado. El formulario debe estar en modo borrador.')
+
+        # Validar que investment_type esté seleccionado (usar DB ya que se guarda en paso anterior)
+        investment_type = kyc_record.investment_type
+        if not investment_type or investment_type not in ['personal', 'company']:
+            raise ValidationError('Debe seleccionar un tipo de inversión válido.')
+
+        # Validar campos comunes obligatorios (usar DB)
+        if not kyc_record.name:
+            raise ValidationError('El nombre completo es obligatorio.')
+        if not kyc_record.email:
+            raise ValidationError('El correo electrónico es obligatorio.')
+
+        # Campos específicos desde post
+        if investment_type == 'personal':
+            # Validar campos obligatorios para personal (solo si no existen en DB)
+            if not post.get('wallet_address') and not kyc_record.wallet_address:
+                raise ValidationError('La dirección wallet es obligatoria para inversión personal.')
+            if not post.get('identity_proof') and not kyc_record.identity_proof:
+                raise ValidationError('El comprobante de identidad es obligatorio para inversión personal.')
+            if not post.get('selfie_with_id') and not kyc_record.selfie_with_id:
+                raise ValidationError('El selfie con documento es obligatorio para inversión personal.')
+            if not post.get('address_proof') and not kyc_record.address_proof:
+                raise ValidationError('El comprobante de domicilio es obligatorio para inversión personal.')
+
+            personal_fields = {
+                'wallet_address': post.get('wallet_address') or kyc_record.wallet_address,
+                'personal_comments': post.get('personal_comments') or kyc_record.personal_comments,
+            }
+            # Procesar archivos si fueron proporcionados
+            if post.get('selfie_with_id'):
+                processed = self._process_file(post.get('selfie_with_id'))
+                personal_fields['selfie_with_id'] = processed['data']
+                personal_fields['selfie_with_id_filename'] = processed['filename']
+            if post.get('identity_proof'):
+                processed = self._process_file(post.get('identity_proof'))
+                personal_fields['identity_proof'] = processed['data']
+                personal_fields['identity_proof_filename'] = processed['filename']
+            if post.get('address_proof'):
+                processed = self._process_file(post.get('address_proof'))
+                personal_fields['address_proof'] = processed['data']
+                personal_fields['address_proof_filename'] = processed['filename']
+            kyc_record.write(personal_fields)
+
+        elif investment_type == 'company':
+            # Validar campos obligatorios para company (solo si no existen en DB)
+            if not post.get('company_name') and not kyc_record.company_name:
+                raise ValidationError('El nombre de la empresa es obligatorio para inversión empresarial.')
+            if not post.get('company_registration') and not kyc_record.company_registration:
+                raise ValidationError('El número de registro es obligatorio para inversión empresarial.')
+            if not post.get('company_position') and not kyc_record.company_position:
+                raise ValidationError('El cargo en la empresa es obligatorio para inversión empresarial.')
+            if not post.get('company_address') and not kyc_record.company_address:
+                raise ValidationError('El domicilio de la empresa es obligatorio para inversión empresarial.')
+            if not post.get('company_identity_proof') and not kyc_record.company_identity_proof:
+                raise ValidationError('El comprobante de identidad es obligatorio para inversión empresarial.')
+            if not post.get('company_address_proof') and not kyc_record.company_address_proof:
+                raise ValidationError('El comprobante de domicilio es obligatorio para inversión empresarial.')
+            if not post.get('legal_existence_doc') and not kyc_record.legal_existence_doc:
+                raise ValidationError('El documento de existencia legal es obligatorio para inversión empresarial.')
+            if not post.get('company_wallet_address') and not kyc_record.company_wallet_address:
+                raise ValidationError('La dirección wallet es obligatoria para inversión empresarial.')
+
+            company_fields = {
+                'company_name': post.get('company_name') or kyc_record.company_name,
+                'company_registration': post.get('company_registration') or kyc_record.company_registration,
+                'company_position': post.get('company_position') or kyc_record.company_position,
+                'company_website': post.get('company_website') or kyc_record.company_website,
+                'company_address': post.get('company_address') or kyc_record.company_address,
+                'company_wallet_address': post.get('company_wallet_address') or kyc_record.company_wallet_address,
+                'company_comments': post.get('company_comments') or kyc_record.company_comments,
+            }
+            # Procesar archivos si fueron proporcionados
+            if post.get('company_identity_proof'):
+                processed = self._process_file(post.get('company_identity_proof'))
+                company_fields['company_identity_proof'] = processed['data']
+                company_fields['company_identity_proof_filename'] = processed['filename']
+            if post.get('company_address_proof'):
+                processed = self._process_file(post.get('company_address_proof'))
+                company_fields['company_address_proof'] = processed['data']
+                company_fields['company_address_proof_filename'] = processed['filename']
+            if post.get('legal_existence_doc'):
+                processed = self._process_file(post.get('legal_existence_doc'))
+                company_fields['legal_existence_doc'] = processed['data']
+                company_fields['legal_existence_doc_filename'] = processed['filename']
+            kyc_record.write(company_fields)
+
+        # Aceptaciones legales ya guardadas, validar desde DB
+        if not kyc_record.accepted_semilla_commitment or not kyc_record.accepted_confidentiality:
+            raise ValidationError('Debe aceptar ambos términos legales antes de enviar.')
+
+        # Cambiar estado a submitted
+        kyc_record.action_submit()
+
+        return request.render('kyc_module.kyc_submitted_template', {
+            'message': 'Su solicitud KYC ha sido enviada exitosamente para revisión.'
+        })
+
+    @http.route('/my/kyc/save_semilla', type='http', auth='user', methods=['POST'], csrf=False)
+    def save_semilla(self):
+        data = request.httprequest.get_json()
+        accepted = data.get('accepted')
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        if not kyc_record:
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.uid})
+        kyc_record.write({'accepted_semilla_commitment': accepted})
+        return request.make_response('{"success": true}', headers=[('Content-Type', 'application/json')])
+
+    @http.route('/my/kyc/save_confidentiality', type='http', auth='user', methods=['POST'], csrf=False)
+    def save_confidentiality(self):
+        data = request.httprequest.get_json()
+        accepted = data.get('accepted')
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        if not kyc_record:
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.uid})
+        kyc_record.write({'accepted_confidentiality': accepted})
+        return request.make_response('{"success": true}', headers=[('Content-Type', 'application/json')])
+
+    @http.route('/my/kyc/save_personal_data', type='http', auth='user', methods=['POST'], csrf=False)
+    def save_personal_data(self):
+        data = request.httprequest.get_json()
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        if not kyc_record:
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.uid})
+        kyc_record.write({
+            'name': data.get('name'),
+            'birth_date': data.get('birth_date'),
+            'marital_status': data.get('marital_status'),
+            'profession': data.get('profession'),
+            'phone': data.get('phone'),
+            'email': data.get('email'),
+            'id_type': data.get('id_type'),
+            'id_number': data.get('id_number'),
+            'address': data.get('address'),
+        })
+        return request.make_response('{"success": true}', headers=[('Content-Type', 'application/json')])
+
+    @http.route('/my/kyc/save_investment_type', type='http', auth='user', methods=['POST'], csrf=False)
+    def save_investment_type(self):
+        data = request.httprequest.get_json()
+        investment_type = data.get('investment_type')
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        if not kyc_record:
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.uid})
+        kyc_record.write({'investment_type': investment_type})
+        return request.make_response('{"success": true}', headers=[('Content-Type', 'application/json')])
+
+    @http.route('/my/kyc/reset_to_draft', type='http', auth='user', website=True)
+    def reset_to_draft(self, **kwargs):
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        if kyc_record and kyc_record.state == 'rejected':
+            kyc_record.write({'state': 'draft'})
+        return request.redirect('/my/kyc')
+
+    def _process_file(self, file_field):
+        if file_field and hasattr(file_field, 'filename'):
+            filename = file_field.filename
+            file_content = file_field.read()
+            data = base64.b64encode(file_content)
+            return {
+                'data': data,
+                'filename': filename,
+            }
+        return False
