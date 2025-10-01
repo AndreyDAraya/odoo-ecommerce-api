@@ -2,317 +2,319 @@
 <odoo>
     <template id="kyc_form_template" name="KYC Form Template">
         <t t-call="portal.portal_layout">
-            <div class="max-w-7xl mx-auto mt-5">
-                <div class="w-2/3 mx-auto">
-                    <h1 class="text-center text-blue-700 mb-4">Verificación de Identidad KYC</h1>
-                    <t t-if="kyc_record.rejection_reason and (kyc_record.state == 'draft' and kyc_record.rejection_reason)">
-                        <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded text-center">
-                            <strong>Motivo del último rechazo:</strong>
-                            <t t-esc="kyc_record.rejection_reason"/>
-                        </div>
-                    </t>
-                    <t t-if="kyc_record.state == 'approved'">
-                        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
-                            Su verificación KYC ha sido aprobada. Puede proceder con sus inversiones.
-                        </div>
-                    </t>
-                    <t t-elif="kyc_record.state == 'rejected'">
-                        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-                            <h4 class="font-bold">Su verificación KYC fue rechazada</h4>
-                            <p>Lo sentimos, su solicitud de verificación de identidad no pudo ser aprobada en este momento.</p>
-                            <t t-if="kyc_record.rejection_reason">
+            <div class="container mt-3">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <h1 class="text-center text-primary mb-4">Verificación de Identidad KYC</h1>
+                        <t t-if="kyc_record.rejection_reason and (kyc_record.state == 'draft' and kyc_record.rejection_reason)">
+                            <div class="alert alert-warning text-center">
+                                <strong>Motivo del último rechazo:</strong>
+                                <t t-esc="kyc_record.rejection_reason"/>
+                            </div>
+                        </t>
+                        <t t-if="kyc_record.state == 'approved'">
+                            <div class="alert alert-success">
+                                Su verificación KYC ha sido aprobada. Puede proceder con sus inversiones.
+                            </div>
+                        </t>
+                        <t t-elif="kyc_record.state == 'rejected'">
+                            <div class="alert alert-danger">
+                                <h4 class="fw-bold">Su verificación KYC fue rechazada</h4>
+                                <p>Lo sentimos, su solicitud de verificación de identidad no pudo ser aprobada en este momento.</p>
+                                <t t-if="kyc_record.rejection_reason">
+                                    <p>
+                                        <strong>Motivo del rechazo:</strong>
+                                        <t t-esc="kyc_record.rejection_reason"/>
+                                    </p>
+                                </t>
                                 <p>
-                                    <strong>Motivo del rechazo:</strong>
-                                    <t t-esc="kyc_record.rejection_reason"/>
+                                    <strong>¿Qué puede hacer?</strong>
                                 </p>
-                            </t>
-                            <p>
-                                <strong>¿Qué puede hacer?</strong>
-                            </p>
-                            <ul class="list-disc list-inside">
-                                <li>Revise cuidadosamente todos los documentos enviados</li>
-                                <li>Asegúrese de que las imágenes sean claras y legibles</li>
-                                <li>Verifique que toda la información personal sea correcta</li>
-                                <li>Si es necesario, proporcione documentos adicionales</li>
-                            </ul>
-                            <p>Para reenviar su solicitud, haga clic en el botón "Editar y Reenviar" a continuación.</p>
-                            <p>Si necesita asistencia adicional, contacte a nuestro equipo de soporte en
-                                <a href="mailto:soporte@semilla.com">soporte@semilla.com</a> o llame al +506 1234-5678.
-                            </p>
-                            <div class="mt-3">
-                                <a href="/my/kyc/reset_to_draft" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Editar y Reenviar</a>
+                                <ul class="list-disc list-inside">
+                                    <li>Revise cuidadosamente todos los documentos enviados</li>
+                                    <li>Asegúrese de que las imágenes sean claras y legibles</li>
+                                    <li>Verifique que toda la información personal sea correcta</li>
+                                    <li>Si es necesario, proporcione documentos adicionales</li>
+                                </ul>
+                                <p>Para reenviar su solicitud, haga clic en el botón "Editar y Reenviar" a continuación.</p>
+                                <p>Si necesita asistencia adicional, contacte a nuestro equipo de soporte en
+                                    <a href="mailto:soporte@semilla.com">soporte@semilla.com</a> o llame al +506 1234-5678.
+                                </p>
+                                <div class="mt-3">
+                                    <a href="/my/kyc/reset_to_draft" class="btn btn-primary">Editar y Reenviar</a>
+                                </div>
                             </div>
-                        </div>
-                    </t>
-                    <t t-elif="kyc_record.state == 'submitted'">
-                        <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded">
-                            Su solicitud KYC está en revisión.
-                        </div>
-                    </t>
-                    <t t-if="kyc_record.state == 'draft'">
-                        <!-- Wizard Steps -->
-                        <div id="kyc-wizard">
-                            <!-- Step 1: Semilla Commitment -->
-                            <div id="step-semilla" class="wizard-step">
-                                <div class="bg-white shadow-md rounded">
-                                    <div class="bg-gray-100 px-4 py-2 rounded-t">
-                                        <h3 class="text-lg font-semibold">Paso 1: Valores, Cualidades y Compromiso de Semilla</h3>
-                                    </div>
-                                    <div class="p-4">
-                                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-                                        <div class="flex items-center">
-                                            <input class="mr-2" type="checkbox" id="accepted_semilla_commitment" t-att-checked="kyc_record.accepted_semilla_commitment"/>
-                                            <label for="accepted_semilla_commitment">
-                                                Acepto los Valores, Cualidades y Compromiso de Semilla.
-                                            </label>
+                        </t>
+                        <t t-elif="kyc_record.state == 'submitted'">
+                            <div class="alert alert-info">
+                                Su solicitud KYC está en revisión.
+                            </div>
+                        </t>
+                        <t t-if="kyc_record.state == 'draft'">
+                            <!-- Wizard Steps -->
+                            <div id="kyc-wizard">
+                                <!-- Step 1: Semilla Commitment -->
+                                <div id="step-semilla" class="wizard-step">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Paso 1: Valores, Cualidades y Compromiso de Semilla</h3>
                                         </div>
-                                        <div class="text-center mt-3">
-                                            <button type="button" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" id="next-semilla_commitment" disabled="disabled">Siguiente</button>
+                                        <div class="card-body">
+                                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                                            <div class="form-check">
+                                                <input class="form-check-input me-2" type="checkbox" id="accepted_semilla_commitment" t-att-checked="kyc_record.accepted_semilla_commitment"/>
+                                                <label class="form-check-label" for="accepted_semilla_commitment">
+                                                    Acepto los Valores, Cualidades y Compromiso de Semilla.
+                                                </label>
+                                            </div>
+                                            <div class="text-center mt-3">
+                                                <button type="button" class="btn btn-primary" id="next-semilla_commitment" disabled="disabled">Siguiente</button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <!-- Step 2: Confidentiality Agreement -->
-                            <div id="step-confidentiality" class="wizard-step" style="display: none;">
-                                <div class="bg-white shadow-md rounded">
-                                    <div class="bg-gray-100 px-4 py-2 rounded-t">
-                                        <h3 class="text-lg font-semibold text-red">Paso 2: Acuerdo de Confidencialidad</h3>
-                                    </div>
-                                    <div class="p-4">
-                                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-                                        <div class="flex items-center">
-                                            <input class="mr-2" type="checkbox" id="accepted_confidentiality" t-att-checked="kyc_record.accepted_confidentiality"/>
-                                            <label for="accepted_confidentiality">
-                                                Acepto el Acuerdo de Confidencialidad.
-                                            </label>
+                                <!-- Step 2: Confidentiality Agreement -->
+                                <div id="step-confidentiality" class="wizard-step" style="display: none;">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Paso 2: Acuerdo de Confidencialidad</h3>
                                         </div>
-                                        <div class="text-center mt-3">
-                                            <button type="button" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded mr-2" id="prev-confidentiality">Anterior</button>
-                                            <button type="button" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" id="next-confidentiality" disabled="disabled">Siguiente</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Step 3: Datos Personales Comunes -->
-                            <div id="step-personal-data" class="wizard-step" style="display: none;">
-                                <div class="bg-white shadow-md rounded">
-                                    <div class="bg-gray-100 px-4 py-2 rounded-t">
-                                        <h3 class="text-lg font-semibold">Paso 3: Datos Personales Comunes</h3>
-                                    </div>
-                                    <div class="p-4">
-                                        <div class="flex flex-wrap -mx-2">
-                                            <div class="w-full md:w-1/2 px-2 mb-4">
-                                                <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Nombre Completo *</label>
-                                                <input type="text" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="name" id="name" t-att-value="kyc_record.name" required="required"/>
+                                        <div class="card-body">
+                                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                                            <div class="form-check">
+                                                <input class="form-check-input me-2" type="checkbox" id="accepted_confidentiality" t-att-checked="kyc_record.accepted_confidentiality"/>
+                                                <label class="form-check-label" for="accepted_confidentiality">
+                                                    Acepto el Acuerdo de Confidencialidad.
+                                                </label>
                                             </div>
-                                            <div class="w-full md:w-1/2 px-2 mb-4">
-                                                <label for="birth_date" class="block text-gray-700 text-sm font-bold mb-2">Fecha de Nacimiento</label>
-                                                <input type="date" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="birth_date" id="birth_date" t-att-value="kyc_record.birth_date"/>
+                                            <div class="text-center mt-3">
+                                                <button type="button" class="btn btn-secondary me-2" id="prev-confidentiality">Anterior</button>
+                                                <button type="button" class="btn btn-primary" id="next-confidentiality" disabled="disabled">Siguiente</button>
                                             </div>
-                                        </div>
-                                        <div class="flex flex-wrap -mx-2">
-                                            <div class="w-full md:w-1/2 px-2 mb-4">
-                                                <label for="marital_status" class="block text-gray-700 text-sm font-bold mb-2">Estado Civil</label>
-                                                <select class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="marital_status" id="marital_status">
-                                                    <option value="">Seleccione...</option>
-                                                    <option value="single" t-att-selected="kyc_record.marital_status == 'single'">Soltero</option>
-                                                    <option value="married" t-att-selected="kyc_record.marital_status == 'married'">Casado</option>
-                                                    <option value="divorced" t-att-selected="kyc_record.marital_status == 'divorced'">Divorciado</option>
-                                                    <option value="widowed" t-att-selected="kyc_record.marital_status == 'widowed'">Viudo</option>
-                                                </select>
-                                            </div>
-                                            <div class="w-full md:w-1/2 px-2 mb-4">
-                                                <label for="profession" class="block text-gray-700 text-sm font-bold mb-2">Profesión</label>
-                                                <input type="text" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="profession" id="profession" t-att-value="kyc_record.profession"/>
-                                            </div>
-                                        </div>
-                                        <div class="flex flex-wrap -mx-2">
-                                            <div class="w-full md:w-1/2 px-2 mb-4">
-                                                <label for="phone" class="block text-gray-700 text-sm font-bold mb-2">Número de Teléfono</label>
-                                                <input type="tel" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="phone" id="phone" t-att-value="kyc_record.phone"/>
-                                            </div>
-                                            <div class="w-full md:w-1/2 px-2 mb-4">
-                                                <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Correo Electrónico *</label>
-                                                <input type="email" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="email" id="email" t-att-value="kyc_record.email" required="required"/>
-                                            </div>
-                                        </div>
-                                        <div class="flex flex-wrap -mx-2">
-                                            <div class="w-full md:w-1/2 px-2 mb-4">
-                                                <label for="id_type" class="block text-gray-700 text-sm font-bold mb-2">Tipo de Identificación</label>
-                                                <select class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="id_type" id="id_type">
-                                                    <option value="">Seleccione...</option>
-                                                    <option value="cedula" t-att-selected="kyc_record.id_type == 'cedula'">Cédula</option>
-                                                    <option value="pasaporte" t-att-selected="kyc_record.id_type == 'pasaporte'">Pasaporte</option>
-                                                </select>
-                                            </div>
-                                            <div class="w-full md:w-1/2 px-2 mb-4">
-                                                <label for="id_number" class="block text-gray-700 text-sm font-bold mb-2">Número de Identificación</label>
-                                                <input type="text" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="id_number" id="id_number" t-att-value="kyc_record.id_number"/>
-                                            </div>
-                                        </div>
-                                        <div class="mb-4">
-                                            <label for="address" class="block text-gray-700 text-sm font-bold mb-2">Domicilio</label>
-                                            <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="address" id="address" rows="2">
-                                                <t t-esc="kyc_record.address"/>
-                                            </textarea>
-                                        </div>
-                                        <div class="text-center mt-3">
-                                            <button type="button" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded mr-2" id="prev-personal-data">Anterior</button>
-                                            <button type="button" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" id="next-personal-data">Siguiente</button>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <!-- Step 4: Tipo de Inversión -->
-                            <div id="step-investment-type" class="wizard-step" style="display: none;">
-                                <div class="bg-white shadow-md rounded">
-                                    <div class="bg-gray-100 px-4 py-2 rounded-t">
-                                        <h3 class="text-lg font-semibold">Paso 4: Tipo de Inversión</h3>
-                                    </div>
-                                    <div class="p-4">
-                                        <select class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="investment_type" id="investment_type" required="required">
-                                            <option value="">Seleccione...</option>
-                                            <option value="personal" t-att-selected="kyc_record.investment_type == 'personal'">Personal</option>
-                                            <option value="company" t-att-selected="kyc_record.investment_type == 'company'">Empresa</option>
-                                        </select>
-                                        <div class="text-center mt-3">
-                                            <button type="button" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded mr-2" id="prev-investment-type">Anterior</button>
-                                            <button type="button" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" id="next-investment-type">Siguiente</button>
+                                <!-- Step 3: Datos Personales Comunes -->
+                                <div id="step-personal-data" class="wizard-step" style="display: none;">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Paso 3: Datos Personales Comunes</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="name" class="form-label">Nombre Completo *</label>
+                                                    <input type="text" class="form-control" name="name" id="name" t-att-value="kyc_record.name" required="required"/>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="birth_date" class="form-label">Fecha de Nacimiento</label>
+                                                    <input type="date" class="form-control" name="birth_date" id="birth_date" t-att-value="kyc_record.birth_date"/>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="marital_status" class="form-label">Estado Civil</label>
+                                                    <select class="form-select" name="marital_status" id="marital_status">
+                                                        <option value="">Seleccione...</option>
+                                                        <option value="single" t-att-selected="kyc_record.marital_status == 'single'">Soltero</option>
+                                                        <option value="married" t-att-selected="kyc_record.marital_status == 'married'">Casado</option>
+                                                        <option value="divorced" t-att-selected="kyc_record.marital_status == 'divorced'">Divorciado</option>
+                                                        <option value="widowed" t-att-selected="kyc_record.marital_status == 'widowed'">Viudo</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="profession" class="form-label">Profesión</label>
+                                                    <input type="text" class="form-control" name="profession" id="profession" t-att-value="kyc_record.profession"/>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="phone" class="form-label">Número de Teléfono</label>
+                                                    <input type="tel" class="form-control" name="phone" id="phone" t-att-value="kyc_record.phone"/>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="email" class="form-label">Correo Electrónico *</label>
+                                                    <input type="email" class="form-control" name="email" id="email" t-att-value="kyc_record.email" required="required"/>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="id_type" class="form-label">Tipo de Identificación</label>
+                                                    <select class="form-select" name="id_type" id="id_type">
+                                                        <option value="">Seleccione...</option>
+                                                        <option value="cedula" t-att-selected="kyc_record.id_type == 'cedula'">Cédula</option>
+                                                        <option value="pasaporte" t-att-selected="kyc_record.id_type == 'pasaporte'">Pasaporte</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="id_number" class="form-label">Número de Identificación</label>
+                                                    <input type="text" class="form-control" name="id_number" id="id_number" t-att-value="kyc_record.id_number"/>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="address" class="form-label">Domicilio</label>
+                                                <textarea class="form-control" name="address" id="address" rows="2">
+                                                    <t t-esc="kyc_record.address"/>
+                                                </textarea>
+                                            </div>
+                                            <div class="text-center mt-3">
+                                                <button type="button" class="btn btn-secondary me-2" id="prev-personal-data">Anterior</button>
+                                                <button type="button" class="btn btn-primary" id="next-personal-data">Siguiente</button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
+                                <!-- Step 4: Tipo de Inversión -->
+                                <div id="step-investment-type" class="wizard-step" style="display: none;">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Paso 4: Tipo de Inversión</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <select class="form-select" name="investment_type" id="investment_type" required="required">
+                                                <option value="">Seleccione...</option>
+                                                <option value="personal" t-att-selected="kyc_record.investment_type == 'personal'">Personal</option>
+                                                <option value="company" t-att-selected="kyc_record.investment_type == 'company'">Empresa</option>
+                                            </select>
+                                            <div class="text-center mt-3">
+                                                <button type="button" class="btn btn-secondary me-2" id="prev-investment-type">Anterior</button>
+                                                <button type="button" class="btn btn-primary" id="next-investment-type">Siguiente</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Step 5: Datos Específicos -->
+                                <div id="step-specific-data" class="wizard-step" style="display: none;">
+                                    <form t-att-action="'/my/kyc/submit'" method="post" enctype="multipart/form-data" id="kyc-form">
+                                        <div class="card" id="personal-fields" style="display: none;">
+                                            <div class="card-header">
+                                                <h3 class="card-title">Datos para Inversión Personal</h3>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <label for="identity_proof" class="form-label">Comprobante de Identidad *</label>
+                                                    <input type="file" class="form-control" name="identity_proof" id="identity_proof" accept="image/*,application/pdf" required="required"/>
+                                                    <t t-if="kyc_record.identity_proof_filename">
+                                                        <small class="text-muted">Archivo actual:
+                                                            <t t-esc="kyc_record.identity_proof_filename"/>
+                                                        </small>
+                                                    </t>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="selfie_with_id" class="form-label">Selfie con Documento *</label>
+                                                    <input type="file" class="form-control" name="selfie_with_id" id="selfie_with_id" accept="image/*" required="required"/>
+                                                    <t t-if="kyc_record.selfie_with_id_filename">
+                                                        <small class="text-muted">Archivo actual:
+                                                            <t t-esc="kyc_record.selfie_with_id_filename"/>
+                                                        </small>
+                                                    </t>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="address_proof" class="form-label">Comprobante de Domicilio *</label>
+                                                    <input type="file" class="form-control" name="address_proof" id="address_proof" accept="image/*,application/pdf" required="required"/>
+                                                    <t t-if="kyc_record.address_proof_filename">
+                                                        <small class="text-muted">Archivo actual:
+                                                            <t t-esc="kyc_record.address_proof_filename"/>
+                                                        </small>
+                                                    </t>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="wallet_address" class="form-label">Address Wallet *</label>
+                                                    <input type="text" class="form-control" name="wallet_address" id="wallet_address" t-att-value="kyc_record.wallet_address" required="required"/>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="personal_comments" class="form-label">Comentarios</label>
+                                                    <textarea class="form-control" name="personal_comments" id="personal_comments" rows="2" t-att-value="kyc_record.personal_comments"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card" id="company-fields" style="display: none;">
+                                            <div class="card-header">
+                                                <h3 class="card-title">Datos para Inversión Empresarial</h3>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <label for="company_name" class="form-label">Nombre de la Empresa *</label>
+                                                    <input type="text" class="form-control" name="company_name" id="company_name" t-att-value="kyc_record.company_name" required="required"/>
+                                                </div>
+                                                <div class="row mb-3">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="company_registration" class="form-label">Número de Registro *</label>
+                                                        <input type="text" class="form-control" name="company_registration" id="company_registration" t-att-value="kyc_record.company_registration" required="required"/>
+                                                    </div>
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="company_position" class="form-label">Cargo en la Empresa *</label>
+                                                        <input type="text" class="form-control" name="company_position" id="company_position" t-att-value="kyc_record.company_position" required="required"/>
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-3">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="company_website" class="form-label">Sitio Web de la Empresa</label>
+                                                        <input type="url" class="form-control" name="company_website" id="company_website" t-att-value="kyc_record.company_website"/>
+                                                    </div>
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="company_address" class="form-label">Domicilio de la Empresa *</label>
+                                                        <textarea class="form-control" name="company_address" id="company_address" rows="2" t-att-value="kyc_record.company_address" required="required"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="company_identity_proof" class="form-label">Comprobante de Identidad *</label>
+                                                    <input type="file" class="form-control" name="company_identity_proof" id="company_identity_proof" accept="image/*,application/pdf" required="required"/>
+                                                    <t t-if="kyc_record.company_identity_proof_filename">
+                                                        <small class="text-muted">Archivo actual:
+                                                            <t t-esc="kyc_record.company_identity_proof_filename"/>
+                                                        </small>
+                                                    </t>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="company_address_proof" class="form-label">Comprobante de Domicilio *</label>
+                                                    <input type="file" class="form-control" name="company_address_proof" id="company_address_proof" accept="image/*,application/pdf" required="required"/>
+                                                    <t t-if="kyc_record.company_address_proof_filename">
+                                                        <small class="text-muted">Archivo actual:
+                                                            <t t-esc="kyc_record.company_address_proof_filename"/>
+                                                        </small>
+                                                    </t>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="legal_existence_doc" class="form-label">Documento de Existencia Legal *</label>
+                                                    <input type="file" class="form-control" name="legal_existence_doc" id="legal_existence_doc" accept="application/pdf" required="required"/>
+                                                    <t t-if="kyc_record.legal_existence_doc_filename">
+                                                        <small class="text-muted">Archivo actual:
+                                                            <t t-esc="kyc_record.legal_existence_doc_filename"/>
+                                                        </small>
+                                                    </t>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="company_wallet_address" class="form-label">Address Wallet *</label>
+                                                    <input type="text" class="form-control" name="company_wallet_address" id="company_wallet_address" t-att-value="kyc_record.company_wallet_address" required="required"/>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="company_comments" class="form-label">Comentarios</label>
+                                                    <textarea class="form-control" name="company_comments" id="company_comments" rows="2" t-att-value="kyc_record.company_comments"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="text-center mt-3">
+                                            <button type="button" class="btn btn-secondary me-2" id="prev-specific-data">Anterior</button>
+                                            <t t-if="kyc_record.state == 'draft'">
+                                                <button type="submit" class="btn btn-success" id="submit-btn">Enviar Información</button>
+                                            </t>
+                                            <t t-else="">
+                                                <div class="alert alert-info">
+                                                    <strong>Estado actual:</strong>
+                                                    <t t-if="kyc_record.state == 'submitted'">Su solicitud está en revisión</t>
+                                                    <t t-elif="kyc_record.state == 'approved'">Su solicitud ha sido aprobada</t>
+                                                    <t t-elif="kyc_record.state == 'rejected'">Su solicitud fue rechazada - use "Editar y Reenviar"</t>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </form>
+                                </div>
+                                <!-- End step-form -->
                             </div>
-                            <!-- Step 5: Datos Específicos -->
-                            <div id="step-specific-data" class="wizard-step" style="display: none;">
-                                <form t-att-action="'/my/kyc/submit'" method="post" enctype="multipart/form-data" id="kyc-form">
-                                    <div class="bg-white shadow-md rounded" id="personal-fields" style="display: none;">
-                                        <div class="bg-gray-100 px-4 py-2 rounded-t">
-                                            <h3 class="text-lg font-semibold">Datos para Inversión Personal</h3>
-                                        </div>
-                                        <div class="p-4">
-                                            <div class="mb-4">
-                                                <label for="identity_proof" class="block text-gray-700 text-sm font-bold mb-2">Comprobante de Identidad *</label>
-                                                <input type="file" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="identity_proof" id="identity_proof" accept="image/*,application/pdf" required="required"/>
-                                                <t t-if="kyc_record.identity_proof_filename">
-                                                    <small class="text-gray-500">Archivo actual:
-                                                        <t t-esc="kyc_record.identity_proof_filename"/>
-                                                    </small>
-                                                </t>
-                                            </div>
-                                            <div class="mb-4">
-                                                <label for="selfie_with_id" class="block text-gray-700 text-sm font-bold mb-2">Selfie con Documento *</label>
-                                                <input type="file" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="selfie_with_id" id="selfie_with_id" accept="image/*" required="required"/>
-                                                <t t-if="kyc_record.selfie_with_id_filename">
-                                                    <small class="text-gray-500">Archivo actual:
-                                                        <t t-esc="kyc_record.selfie_with_id_filename"/>
-                                                    </small>
-                                                </t>
-                                            </div>
-                                            <div class="mb-4">
-                                                <label for="address_proof" class="block text-gray-700 text-sm font-bold mb-2">Comprobante de Domicilio *</label>
-                                                <input type="file" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="address_proof" id="address_proof" accept="image/*,application/pdf" required="required"/>
-                                                <t t-if="kyc_record.address_proof_filename">
-                                                    <small class="text-gray-500">Archivo actual:
-                                                        <t t-esc="kyc_record.address_proof_filename"/>
-                                                    </small>
-                                                </t>
-                                            </div>
-                                            <div class="mb-4">
-                                                <label for="wallet_address" class="block text-gray-700 text-sm font-bold mb-2">Address Wallet *</label>
-                                                <input type="text" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="wallet_address" id="wallet_address" t-att-value="kyc_record.wallet_address" required="required"/>
-                                            </div>
-                                            <div class="mb-4">
-                                                <label for="personal_comments" class="block text-gray-700 text-sm font-bold mb-2">Comentarios</label>
-                                                <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="personal_comments" id="personal_comments" rows="2" t-att-value="kyc_record.personal_comments"></textarea>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="bg-white shadow-md rounded" id="company-fields" style="display: none;">
-                                        <div class="bg-gray-100 px-4 py-2 rounded-t">
-                                            <h3 class="text-lg font-semibold">Datos para Inversión Empresarial</h3>
-                                        </div>
-                                        <div class="p-4">
-                                            <div class="mb-4">
-                                                <label for="company_name" class="block text-gray-700 text-sm font-bold mb-2">Nombre de la Empresa *</label>
-                                                <input type="text" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="company_name" id="company_name" t-att-value="kyc_record.company_name" required="required"/>
-                                            </div>
-                                            <div class="flex flex-wrap -mx-2 mb-4">
-                                                <div class="w-full md:w-1/2 px-2 mb-4">
-                                                    <label for="company_registration" class="block text-gray-700 text-sm font-bold mb-2">Número de Registro *</label>
-                                                    <input type="text" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="company_registration" id="company_registration" t-att-value="kyc_record.company_registration" required="required"/>
-                                                </div>
-                                                <div class="w-full md:w-1/2 px-2 mb-4">
-                                                    <label for="company_position" class="block text-gray-700 text-sm font-bold mb-2">Cargo en la Empresa *</label>
-                                                    <input type="text" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="company_position" id="company_position" t-att-value="kyc_record.company_position" required="required"/>
-                                                </div>
-                                            </div>
-                                            <div class="flex flex-wrap -mx-2 mb-4">
-                                                <div class="w-full md:w-1/2 px-2 mb-4">
-                                                    <label for="company_website" class="block text-gray-700 text-sm font-bold mb-2">Sitio Web de la Empresa</label>
-                                                    <input type="url" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="company_website" id="company_website" t-att-value="kyc_record.company_website"/>
-                                                </div>
-                                                <div class="w-full md:w-1/2 px-2 mb-4">
-                                                    <label for="company_address" class="block text-gray-700 text-sm font-bold mb-2">Domicilio de la Empresa *</label>
-                                                    <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="company_address" id="company_address" rows="2" t-att-value="kyc_record.company_address" required="required"></textarea>
-                                                </div>
-                                            </div>
-                                            <div class="mb-4">
-                                                <label for="company_identity_proof" class="block text-gray-700 text-sm font-bold mb-2">Comprobante de Identidad *</label>
-                                                <input type="file" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="company_identity_proof" id="company_identity_proof" accept="image/*,application/pdf" required="required"/>
-                                                <t t-if="kyc_record.company_identity_proof_filename">
-                                                    <small class="text-gray-500">Archivo actual:
-                                                        <t t-esc="kyc_record.company_identity_proof_filename"/>
-                                                    </small>
-                                                </t>
-                                            </div>
-                                            <div class="mb-4">
-                                                <label for="company_address_proof" class="block text-gray-700 text-sm font-bold mb-2">Comprobante de Domicilio *</label>
-                                                <input type="file" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="company_address_proof" id="company_address_proof" accept="image/*,application/pdf" required="required"/>
-                                                <t t-if="kyc_record.company_address_proof_filename">
-                                                    <small class="text-gray-500">Archivo actual:
-                                                        <t t-esc="kyc_record.company_address_proof_filename"/>
-                                                    </small>
-                                                </t>
-                                            </div>
-                                            <div class="mb-4">
-                                                <label for="legal_existence_doc" class="block text-gray-700 text-sm font-bold mb-2">Documento de Existencia Legal *</label>
-                                                <input type="file" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="legal_existence_doc" id="legal_existence_doc" accept="application/pdf" required="required"/>
-                                                <t t-if="kyc_record.legal_existence_doc_filename">
-                                                    <small class="text-gray-500">Archivo actual:
-                                                        <t t-esc="kyc_record.legal_existence_doc_filename"/>
-                                                    </small>
-                                                </t>
-                                            </div>
-                                            <div class="mb-4">
-                                                <label for="company_wallet_address" class="block text-gray-700 text-sm font-bold mb-2">Address Wallet *</label>
-                                                <input type="text" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="company_wallet_address" id="company_wallet_address" t-att-value="kyc_record.company_wallet_address" required="required"/>
-                                            </div>
-                                            <div class="mb-4">
-                                                <label for="company_comments" class="block text-gray-700 text-sm font-bold mb-2">Comentarios</label>
-                                                <textarea class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" name="company_comments" id="company_comments" rows="2" t-att-value="kyc_record.company_comments"></textarea>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="text-center mt-4">
-                                        <button type="button" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded mr-2" id="prev-specific-data">Anterior</button>
-                                        <t t-if="kyc_record.state == 'draft'">
-                                            <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" id="submit-btn">Enviar Información</button>
-                                        </t>
-                                        <t t-else="">
-                                            <div class="bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded">
-                                                <strong>Estado actual:</strong>
-                                                <t t-if="kyc_record.state == 'submitted'">Su solicitud está en revisión</t>
-                                                <t t-elif="kyc_record.state == 'approved'">Su solicitud ha sido aprobada</t>
-                                                <t t-elif="kyc_record.state == 'rejected'">Su solicitud fue rechazada - use "Editar y Reenviar"</t>
-                                            </div>
-                                        </t>
-                                    </div>
-                                </form>
-                            </div>
-                            <!-- End step-form -->
-                        </div>
-                        <!-- End kyc-wizard -->
-                    </t>
+                            <!-- End kyc-wizard -->
+                        </t>
+                    </div>
                 </div>
             </div>
             <script src="/kyc_module/static/src/js/kyc_form.js"></script>
@@ -320,12 +322,14 @@
     </template>
     <template id="kyc_submitted_template" name="KYC Submitted Template">
         <t t-call="portal.portal_layout">
-            <div class="max-w-7xl mx-auto mt-5">
-                <div class="w-2/3 mx-auto">
-                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
-                        <h2 class="text-2xl font-bold">Su solicitud KYC ha sido enviada exitosamente para revisión.</h2>
-                        <p>Un administrador revisará su información y documentos en breve. Recibirá una notificación por email una vez que se tome una decisión.</p>
-                        <a href="/my" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Volver al Portal</a>
+            <div class="container mt-3">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="alert alert-success">
+                            <h2 class="h4 fw-bold">Su solicitud KYC ha sido enviada exitosamente para revisión.</h2>
+                            <p>Un administrador revisará su información y documentos en breve. Recibirá una notificación por email una vez que se tome una decisión.</p>
+                            <a href="/my" class="btn btn-primary">Volver al Portal</a>
+                        </div>
                     </div>
                 </div>
             </div>

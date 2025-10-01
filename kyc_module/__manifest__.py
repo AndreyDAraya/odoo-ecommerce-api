@@ -10,7 +10,7 @@
     'author': 'Andrey Delgado Araya',
     'license': 'LGPL-3',
     'website': 'https://www.semilla.com',
-    'depends': ['base', 'website', 'portal', 'web_tailwind'],
+    'depends': ['base', 'website', 'portal'],
     'data': [
         'security/ir.model.access.csv',
         'security/kyc_security.xml',
