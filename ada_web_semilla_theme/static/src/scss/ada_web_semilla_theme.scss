@@ -1,6 +1,42 @@
 /* Ada Semilla Web Theme - Main SCSS */
 /* Following Odoo 19 theming guidelines */
 
+// Import Google Fonts for professional typography
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* Pulsating Animation Keyframes */
+@keyframes pulsatingGradient {
+    0% {
+        background-position: 0% 50%;
+        opacity: 0.8;
+        transform: scaleY(1);
+    }
+
+    25% {
+        background-position: 50% 50%;
+        opacity: 1;
+        transform: scaleY(1.2);
+    }
+
+    50% {
+        background-position: 100% 50%;
+        opacity: 0.9;
+        transform: scaleY(1);
+    }
+
+    75% {
+        background-position: 50% 50%;
+        opacity: 1;
+        transform: scaleY(1.1);
+    }
+
+    100% {
+        background-position: 0% 50%;
+        opacity: 0.8;
+        transform: scaleY(1);
+    }
+}
+
 /* NAVBAR CUSTOMIZATION - Semilla Black Theme with Animated Border */
 .navbar,
 .o_main_navbar,
@@ -30,91 +66,65 @@ header .navbar::after {
     left: 0;
     right: 0;
     height: 6px;
-    background: linear-gradient(90deg, 
-        #00FF88 0%, 
-        #00d4aa 25%, 
-        #00b4d8 50%, 
-        #00d4aa 75%, 
-        #00FF88 100%);
+    background: linear-gradient(90deg,
+            #00FF88 0%,
+            #00d4aa 25%,
+            #00b4d8 50%,
+            #00d4aa 75%,
+            #00FF88 100%);
     background-size: 200% 100%;
     animation: pulsatingGradient 2s ease-in-out infinite !important;
 }
 
-/* Pulsating Animation Keyframes */
-@keyframes pulsatingGradient {
-    0% {
-        background-position: 0% 50%;
-        opacity: 0.8;
-        transform: scaleY(1);
-    }
-    25% {
-        background-position: 50% 50%;
-        opacity: 1;
-        transform: scaleY(1.2);
-    }
-    50% {
-        background-position: 100% 50%;
-        opacity: 0.9;
-        transform: scaleY(1);
-    }
-    75% {
-        background-position: 50% 50%;
-        opacity: 1;
-        transform: scaleY(1.1);
-    }
-    100% {
-        background-position: 0% 50%;
-        opacity: 0.8;
-        transform: scaleY(1);
+.navbar-brand {
+    color: #00FF88 !important;
+
+    &:hover {
+        color: #FFFFFF !important;
     }
 }
 
-    .navbar-brand {
-        color: #00FF88 !important;
-        &:hover {
-            color: #FFFFFF !important;
-        }
+.navbar-nav .nav-link {
+    color: #00FF88 !important;
+    font-weight: 500;
+    transition: all 0.3s ease !important;
+
+    &:hover,
+    &:focus {
+        color: #FFFFFF !important;
+        background-color: rgba(0, 255, 136, 0.15) !important;
+        border-radius: 25px !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3) !important;
     }
 
-    .navbar-nav .nav-link {
-        color: #00FF88 !important;
-        font-weight: 500;
+    &.active {
+        color: #FFFFFF !important;
+        background-color: rgba(0, 255, 136, 0.25) !important;
+        border-radius: 25px !important;
+    }
+}
+
+/* Logo Styling in Navbar - Logo Only */
+.navbar-brand {
+    display: flex !important;
+    align-items: center !important;
+    text-decoration: none !important;
+
+    .navbar-logo {
+        height: 100px !important;
+        width: auto !important;
+        object-fit: contain !important;
+        filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.3));
         transition: all 0.3s ease !important;
-        
-        &:hover,
-        &:focus {
-            color: #FFFFFF !important;
-            background-color: rgba(0, 255, 136, 0.15) !important;
-            border-radius: 25px !important;
-            transform: translateY(-2px) !important;
-            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3) !important;
-        }
-        
-        &.active {
-            color: #FFFFFF !important;
-            background-color: rgba(0, 255, 136, 0.25) !important;
-            border-radius: 25px !important;
-        }
     }
 
-    /* Logo Styling in Navbar - Logo Only */
-    .navbar-brand {
-        display: flex !important;
-        align-items: center !important;
-        text-decoration: none !important;
-        
-        .navbar-logo {
-            height: 100px !important;
-            width: auto !important;
-            object-fit: contain !important;
-            filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.3));
-            transition: all 0.3s ease !important;
-        }
-        
-        /* Logo hover animations removed for cleaner look */
-    }
+    /* Logo hover animations removed for cleaner look */
+}
 
-    /* Ensure all navbar states remain black with animated border */
+/* Ensure all navbar states remain black with animated border */
+& {
+
     &.scrolled,
     &.fixed-top,
     &.navbar-dark,
@@ -122,7 +132,7 @@ header .navbar::after {
         background: #000000 !important;
         background-color: #000000 !important;
         background-image: none !important;
-        
+
         &::after {
             animation: pulsatingGradient 1.5s ease-in-out infinite !important;
         }
@@ -140,12 +150,12 @@ body.semilla-theme {
 .semilla-footer,
 .ada-footer,
 footer {
-    background: linear-gradient(135deg, 
-        #000000 0%, 
-        #0a0a0a 25%, 
-        #001a0a 50%, 
-        #0a0a0a 75%, 
-        #000000 100%) !important;
+    background: linear-gradient(135deg,
+            #000000 0%,
+            #0a0a0a 25%,
+            #001a0a 50%,
+            #0a0a0a 75%,
+            #000000 100%) !important;
     background-color: #000000 !important;
     border-top: 3px solid transparent !important;
     color: #FFFFFF !important;
@@ -165,12 +175,12 @@ footer::after {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, 
-        #00FF88 0%, 
-        #00d4aa 25%, 
-        #00b4d8 50%, 
-        #00d4aa 75%, 
-        #00FF88 100%);
+    background: linear-gradient(90deg,
+            #00FF88 0%,
+            #00d4aa 25%,
+            #00b4d8 50%,
+            #00d4aa 75%,
+            #00FF88 100%);
     background-size: 200% 100%;
     animation: gradientFlow 3s ease-in-out infinite !important;
     z-index: 10;
@@ -181,9 +191,11 @@ footer::after {
     0% {
         background-position: 0% 50%;
     }
+
     50% {
         background-position: 100% 50%;
     }
+
     100% {
         background-position: 0% 50%;
     }
@@ -212,9 +224,11 @@ footer::before {
         opacity: 0;
         transform: translateX(-100%);
     }
+
     50% {
         opacity: 1;
     }
+
     100% {
         opacity: 0;
         transform: translateX(100%);
@@ -222,9 +236,9 @@ footer::before {
 }
 
 /* Ensure footer content stays above the overlay */
-.semilla-footer > *,
-.ada-footer > *,
-footer > * {
+.semilla-footer>*,
+.ada-footer>*,
+footer>* {
     position: relative;
     z-index: 4;
 }
@@ -291,10 +305,8 @@ footer .social-link:hover {
     box-shadow: 0 8px 25px rgba(0, 255, 136, 0.5);
     border: 2px solid #00FF88;
 }
-/* Following Odoo 19 theming guidelines */
 
-// Import Google Fonts for professional typography
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+/* Following Odoo 19 theming guidelines */
 
 /* GLOBAL BLACK NAVBAR OVERRIDE - Highest Priority */
 header,
@@ -323,27 +335,27 @@ nav *.bg-transparent {
 .o_navbar_website {
     background-color: #000000 !important;
     border-bottom: 2px solid #00FF88 !important;
-    
+
     .navbar-brand {
         color: #00FF88 !important;
-        
+
         &:hover {
             color: #FFFFFF !important;
         }
     }
-    
+
     .navbar-nav {
         .nav-item {
             .nav-link {
                 color: #00FF88 !important;
                 font-weight: 500;
-                
+
                 &:hover,
                 &:focus {
                     color: #FFFFFF !important;
                     background-color: rgba(0, 255, 136, 0.1) !important;
                 }
-                
+
                 &.active {
                     color: #FFFFFF !important;
                     background-color: rgba(0, 255, 136, 0.2) !important;
@@ -351,32 +363,32 @@ nav *.bg-transparent {
             }
         }
     }
-    
+
     .navbar-toggler {
         border-color: #00FF88 !important;
-        
+
         .navbar-toggler-icon {
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2300FF88' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='m4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
         }
     }
-    
+
     .btn {
         &.btn-primary {
             background-color: #00FF88 !important;
             border-color: #00FF88 !important;
             color: #000000 !important;
-            
+
             &:hover {
                 background-color: #00CC6A !important;
                 border-color: #00CC6A !important;
                 color: #000000 !important;
             }
         }
-        
+
         &.btn-outline-primary {
             border-color: #00FF88 !important;
             color: #00FF88 !important;
-            
+
             &:hover {
                 background-color: #00FF88 !important;
                 border-color: #00FF88 !important;
@@ -389,7 +401,7 @@ nav *.bg-transparent {
 /* HEADER CUSTOMIZATION */
 header {
     background-color: #000000 !important;
-    
+
     .container-fluid,
     .container {
         background-color: transparent !important;
@@ -400,10 +412,10 @@ header {
 .dropdown-menu {
     background-color: #1A1A1A !important;
     border: 1px solid #00FF88 !important;
-    
+
     .dropdown-item {
         color: #FFFFFF !important;
-        
+
         &:hover,
         &:focus {
             background-color: rgba(0, 255, 136, 0.1) !important;
@@ -420,7 +432,12 @@ body.semilla-theme {
 }
 
 /* HEADINGS */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     font-family: 'Space Grotesk', sans-serif !important;
     color: #FFFFFF !important;
 }
@@ -429,7 +446,7 @@ h1, h2, h3, h4, h5, h6 {
 a {
     color: #00FF88 !important;
     text-decoration: none !important;
-    
+
     &:hover {
         color: #00CC6A !important;
     }
@@ -442,18 +459,18 @@ a {
         border: none !important;
         color: #000000 !important;
         font-weight: 600 !important;
-        
+
         &:hover {
             background: linear-gradient(135deg, #00CC6A 0%, #00AA55 100%) !important;
             transform: translateY(-1px) !important;
         }
     }
-    
+
     &.btn-secondary {
         background-color: #1A1A1A !important;
         border: 2px solid #00FF88 !important;
         color: #00FF88 !important;
-        
+
         &:hover {
             background-color: #00FF88 !important;
             color: #000000 !important;
@@ -553,18 +570,24 @@ footer strong,
 
 /* Floating Animation Keyframes */
 @keyframes floatingWallet {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0px);
     }
+
     50% {
         transform: translateY(-8px);
     }
 }
 
 @keyframes floatingGlow {
-    0%, 100% {
+
+    0%,
+    100% {
         box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
     }
+
     50% {
         box-shadow: 0 8px 25px rgba(0, 255, 136, 0.5);
     }
@@ -576,8 +599,8 @@ footer strong,
 .wallet-floating,
 .semilla-pulse {
     animation: floatingWallet 2.5s ease-in-out infinite,
-               floatingGlow 2.5s ease-in-out infinite !important;
-    
+        floatingGlow 2.5s ease-in-out infinite !important;
+
     &:hover {
         animation-duration: 1.5s !important;
         transform: translateY(-12px) scale(1.05) !important;

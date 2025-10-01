@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Assets Backend -->
+        <template id="assets_backend" inherit_id="web.assets_backend" name="Web Tailwind Backend Assets">
+            <xpath expr="." position="inside">
+                <link rel="stylesheet" type="text/css" href="/web_tailwind/static/src/css/tailwind.output.css"/>
+            </xpath>
+        </template>
+        <!-- Assets Frontend -->
+        <template id="assets_frontend" inherit_id="web.assets_frontend" name="Web Tailwind Frontend Assets">
+            <xpath expr="." position="inside">
+                <link rel="stylesheet" type="text/css" href="/web_tailwind/static/src/css/tailwind.output.css"/>
+            </xpath>
+        </template>
+    </data>
+</odoo>
