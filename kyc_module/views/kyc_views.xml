@@ -74,6 +74,15 @@
                                 <field name="company_comments"/>
                             </group>
                         </page>
+                        <page string="Beneficiarios Finales" invisible="investment_type != 'company'">
+                            <field name="ubo_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                    <field name="ownership_percentage"/>
+                                </list>
+                            </field>
+                        </page>
                         <page string="Aceptaciones Legales">
                             <group>
                                 <field name="accepted_semilla_commitment" readonly="1"/>

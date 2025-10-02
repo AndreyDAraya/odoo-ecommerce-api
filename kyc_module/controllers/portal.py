@@ -109,6 +109,25 @@ class KycPortal(http.Controller):
                 company_fields['legal_existence_doc_filename'] = processed['filename']
             kyc_record.write(company_fields)
 
+            # Eliminar UBOs existentes y crear los nuevos del post
+            kyc_record.ubo_ids.unlink()
+            ubos_created = False
+            for key, value in post.items():
+                if key.startswith('ubo_name_') and value:
+                    index = key.split('_')[-1]
+                    email_key = f'ubo_email_{index}'
+                    percentage_key = f'ubo_percentage_{index}'
+                    if post.get(email_key) and post.get(percentage_key):
+                        kyc_record.env['kyc.ubo'].create({
+                            'kyc_id': kyc_record.id,
+                            'name': value,
+                            'email': post[email_key],
+                            'ownership_percentage': float(post[percentage_key]),
+                        })
+                        ubos_created = True
+            if not ubos_created:
+                raise ValidationError('Debe proporcionar al menos un Beneficiario Final con participación mayor al 10% para inversión empresarial.')
+
         # Aceptaciones legales ya guardadas, validar desde DB
         if not kyc_record.accepted_semilla_commitment or not kyc_record.accepted_confidentiality:
             raise ValidationError('Debe aceptar ambos términos legales antes de enviar.')

@@ -2,3 +2,5 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_kyc_kyc_user,kyc.kyc.user,model_kyc_kyc,base.group_user,1,1,1,0
 access_kyc_kyc_admin,kyc.kyc.admin,model_kyc_kyc,base.group_system,1,1,1,1
 access_kyc_rejection_wizard_admin,kyc.rejection.wizard.admin,model_kyc_rejection_wizard,base.group_system,1,1,1,1
+access_kyc_ubo_user,kyc.ubo.user,model_kyc_ubo,base.group_user,1,1,1,0
+access_kyc_ubo_admin,kyc.ubo.admin,model_kyc_ubo,base.group_system,1,1,1,1

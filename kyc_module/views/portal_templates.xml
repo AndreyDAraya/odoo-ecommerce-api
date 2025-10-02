@@ -224,7 +224,9 @@
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="personal_comments" class="form-label">Comentarios</label>
-                                                    <textarea class="form-control" name="personal_comments" id="personal_comments" rows="2" t-att-value="kyc_record.personal_comments"></textarea>
+                                                    <textarea class="form-control" name="personal_comments" id="personal_comments" rows="2">
+                                                        <t t-esc="kyc_record.personal_comments"/>
+                                                    </textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -254,7 +256,9 @@
                                                     </div>
                                                     <div class="col-md-6 mb-3">
                                                         <label for="company_address" class="form-label">Domicilio de la Empresa *</label>
-                                                        <textarea class="form-control" name="company_address" id="company_address" rows="2" t-att-value="kyc_record.company_address" required="required"></textarea>
+                                                        <textarea class="form-control" name="company_address" id="company_address" rows="2" required="required">
+                                                            <t t-esc="kyc_record.company_address"/>
+                                                        </textarea>
                                                     </div>
                                                 </div>
                                                 <div class="mb-3">
@@ -290,8 +294,14 @@
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="company_comments" class="form-label">Comentarios</label>
-                                                    <textarea class="form-control" name="company_comments" id="company_comments" rows="2" t-att-value="kyc_record.company_comments"></textarea>
+                                                    <textarea class="form-control" name="company_comments" id="company_comments" rows="2">
+                                                        <t t-esc="kyc_record.company_comments"/>
+                                                    </textarea>
                                                 </div>
+                                                <h5>Beneficiarios Finales (UBO)</h5>
+                                                <p class="text-muted">Debe agregar todos los UBO con participación mayor al 10%.</p>
+                                                <div id="ubo-container" t-att-data-ubos="json.dumps(kyc_record.ubo_ids.mapped(lambda u: {'name': u.name, 'email': u.email, 'percentage': u.ownership_percentage}))"></div>
+                                                <button type="button" class="btn btn-secondary" id="add-ubo">+ Agregar UBO</button>
                                             </div>
                                         </div>
                                         <div class="text-center mt-3">

@@ -1,3 +1,63 @@
+// Función para crear entrada UBO
+function createUBOEntry(index) {
+    const uboDiv = document.createElement('div');
+    uboDiv.className = 'ubo-entry mb-4 border p-3 rounded';
+    uboDiv.setAttribute('data-index', index);
+    uboDiv.innerHTML = `
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="mb-0">UBO ${index + 1}</h6>
+            <button type="button" class="btn btn-sm btn-danger remove-ubo" data-index="${index}">Eliminar</button>
+        </div>
+        <div class="mb-3">
+            <label for="ubo_name_${index}" class="form-label">Nombre del UBO *</label>
+            <input type="text" class="form-control" name="ubo_name_${index}" id="ubo_name_${index}" required="required"/>
+        </div>
+        <div class="mb-3">
+            <label for="ubo_email_${index}" class="form-label">Correo Electrónico del UBO *</label>
+            <input type="email" class="form-control" name="ubo_email_${index}" id="ubo_email_${index}" required="required"/>
+        </div>
+        <div class="mb-3">
+            <label for="ubo_percentage_${index}" class="form-label">Porcentaje de Propiedad *</label>
+            <input type="number" class="form-control" name="ubo_percentage_${index}" id="ubo_percentage_${index}" min="0" max="100" required="required"/>
+        </div>
+    `;
+    return uboDiv;
+}
+
+// Función para agregar UBO
+function addUBO() {
+    const container = document.getElementById('ubo-container');
+    if (!container) return;
+    const currentCount = container.children.length;
+    const uboEntry = createUBOEntry(currentCount);
+    container.appendChild(uboEntry);
+}
+
+// Función para remover UBO
+function removeUBO(index) {
+    const uboEntry = document.querySelector(`.ubo-entry[data-index="${index}"]`);
+    if (uboEntry) {
+        uboEntry.remove();
+        // Reindexar los restantes
+        const entries = document.querySelectorAll('.ubo-entry');
+        entries.forEach((entry, i) => {
+            entry.setAttribute('data-index', i);
+            entry.querySelector('h6').textContent = `UBO ${i + 1}`;
+            entry.querySelector('.remove-ubo').setAttribute('data-index', i);
+            // Actualizar IDs y names
+            const inputs = entry.querySelectorAll('input');
+            inputs.forEach(input => {
+                const name = input.name.replace(/\d+$/, i);
+                const id = input.id.replace(/\d+$/, i);
+                input.name = name;
+                input.id = id;
+                const label = entry.querySelector(`label[for="${input.id.replace(i, i-1)}"]`);
+                if (label) label.setAttribute('for', id);
+            });
+        });
+    }
+}
+
 // Función para alternar campos basados en tipo de inversión
 function toggleInvestmentType() {
     const investmentType = document.getElementById('investment_type').value;
@@ -176,6 +236,24 @@ function showSpecificFields(investmentType) {
     } else if (investmentType === 'company') {
         if (personalFields) personalFields.style.display = 'none';
         if (companyFields) companyFields.style.display = 'block';
+        // Inicializar UBOs
+        const uboContainer = document.getElementById('ubo-container');
+        if (uboContainer) {
+            // Cargar UBOs existentes
+            const existingUbos = JSON.parse(uboContainer.dataset.ubos || '[]');
+            existingUbos.forEach(ubo => {
+                const index = uboContainer.children.length;
+                const uboEntry = createUBOEntry(index);
+                uboContainer.appendChild(uboEntry);
+                // Llenar los campos
+                document.getElementById(`ubo_name_${index}`).value = ubo.name || '';
+                document.getElementById(`ubo_email_${index}`).value = ubo.email || '';
+                document.getElementById(`ubo_percentage_${index}`).value = ubo.percentage || '';
+            });
+            if (existingUbos.length === 0) {
+                addUBO();
+            }
+        }
     } else {
         if (personalFields) personalFields.style.display = 'none';
         if (companyFields) companyFields.style.display = 'none';
@@ -430,6 +508,20 @@ document.addEventListener('DOMContentLoaded', function() {
     // Validar campos iniciales
     validatePhone();
     validateEmail();
+
+    // Event listeners para UBO
+    const addUboBtn = document.getElementById('add-ubo');
+    if (addUboBtn) {
+        addUboBtn.addEventListener('click', addUBO);
+    }
+
+    // Event delegation para remove UBO
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('remove-ubo')) {
+            const index = parseInt(e.target.getAttribute('data-index'));
+            removeUBO(index);
+        }
+    });
 
     // Validación de archivos en submit
     const form = document.getElementById('kyc-form');
