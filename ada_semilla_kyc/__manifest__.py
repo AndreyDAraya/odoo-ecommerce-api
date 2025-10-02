@@ -1,7 +1,7 @@
 {
     'name': 'KYC Module',
     'version': '1.0.0',
-    'category': 'Tools',
+    'category': 'ADA Tools',
     'summary': 'Sistema de verificación KYC para usuarios individuales y empresariales',
     'description': """
         Este módulo implementa un sistema KYC completo con soporte para tipos personal y empresarial,
@@ -9,7 +9,7 @@
     """,
     'author': 'Andrey Delgado Araya',
     'license': 'LGPL-3',
-    'website': 'https://www.semilla.com',
+    'website': 'https://www.semilla.cr',
     'depends': ['base', 'website', 'portal'],
     'data': [
         'security/ir.model.access.csv',

@@ -153,9 +153,7 @@
                                             </div>
                                             <div class="mb-3">
                                                 <label for="address" class="form-label">Domicilio</label>
-                                                <textarea class="form-control" name="address" id="address" rows="2">
-                                                    <t t-esc="kyc_record.address"/>
-                                                </textarea>
+                                                <input type="text" class="form-control" name="address" id="address" t-att-value="kyc_record.address"/>
                                             </div>
                                             <div class="text-center mt-3">
                                                 <button type="button" class="btn btn-secondary me-2" id="prev-personal-data">Anterior</button>
@@ -224,9 +222,7 @@
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="personal_comments" class="form-label">Comentarios</label>
-                                                    <textarea class="form-control" name="personal_comments" id="personal_comments" rows="2">
-                                                        <t t-esc="kyc_record.personal_comments"/>
-                                                    </textarea>
+                                                    <input type="text" class="form-control" name="personal_comments" id="personal_comments" t-att-value="kyc_record.personal_comments"/>
                                                 </div>
                                             </div>
                                         </div>
@@ -256,9 +252,7 @@
                                                     </div>
                                                     <div class="col-md-6 mb-3">
                                                         <label for="company_address" class="form-label">Domicilio de la Empresa *</label>
-                                                        <textarea class="form-control" name="company_address" id="company_address" rows="2" required="required">
-                                                            <t t-esc="kyc_record.company_address"/>
-                                                        </textarea>
+                                                        <input type="text" class="form-control" name="company_address" id="company_address" t-att-value="kyc_record.company_address" required="required"/>
                                                     </div>
                                                 </div>
                                                 <div class="mb-3">
@@ -294,9 +288,7 @@
                                                 </div>
                                                 <div class="mb-3">
                                                     <label for="company_comments" class="form-label">Comentarios</label>
-                                                    <textarea class="form-control" name="company_comments" id="company_comments" rows="2">
-                                                        <t t-esc="kyc_record.company_comments"/>
-                                                    </textarea>
+                                                    <input type="text" class="form-control" name="company_comments" id="company_comments" t-att-value="kyc_record.company_comments"/>
                                                 </div>
                                                 <h5>Beneficiarios Finales (UBO)</h5>
                                                 <p class="text-muted">Debe agregar todos los UBO con participación mayor al 10%.</p>
@@ -327,7 +319,7 @@
                     </div>
                 </div>
             </div>
-            <script src="/kyc_module/static/src/js/kyc_form.js"></script>
+            <script src="/ada_semilla_kyc/static/src/js/kyc_form.js"></script>
         </t>
     </template>
     <template id="kyc_submitted_template" name="KYC Submitted Template">

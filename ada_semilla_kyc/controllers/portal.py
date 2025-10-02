@@ -10,7 +10,7 @@ class KycPortal(http.Controller):
         kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
         if not kyc_record:
             kyc_record = request.env['kyc.kyc'].create({'user_id': request.uid})
-        return request.render('kyc_module.kyc_form_template', {
+        return request.render('ada_semilla_kyc.kyc_form_template', {
             'kyc_record': kyc_record
         })
 
@@ -135,7 +135,7 @@ class KycPortal(http.Controller):
         # Cambiar estado a submitted
         kyc_record.action_submit()
 
-        return request.render('kyc_module.kyc_submitted_template', {
+        return request.render('ada_semilla_kyc.kyc_submitted_template', {
             'message': 'Su solicitud KYC ha sido enviada exitosamente para revisión.'
         })
 

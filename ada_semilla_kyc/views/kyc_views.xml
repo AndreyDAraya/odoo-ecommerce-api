@@ -140,6 +140,6 @@
         </field>
     </record>
     <!-- Menú -->
-    <menuitem id="menu_kyc_root" name="KYC" sequence="50"/>
+    <menuitem id="menu_kyc_root" name="KYC" sequence="50" web_icon="ada_semilla_kyc,static/description/icon.png"/>
     <menuitem id="menu_kyc_kyc" name="Solicitudes" parent="menu_kyc_root" action="action_kyc_kyc" sequence="10"/>
 </odoo>
