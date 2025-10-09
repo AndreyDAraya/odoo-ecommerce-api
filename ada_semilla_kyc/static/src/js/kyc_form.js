@@ -1,3 +1,19 @@
+// Global function for investment selection
+window.selectInvestment = function(value) {
+    const cards = document.querySelectorAll('.investment-card');
+    cards.forEach(c => c.classList.remove('selected'));
+    const card = document.querySelector(`input[name="investment_type"][value="${value}"]`).closest('.investment-card');
+    if (card) card.classList.add('selected');
+    const radio = document.querySelector(`input[name="investment_type"][value="${value}"]`);
+    if (radio) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change'));
+    }
+    const hidden = document.getElementById('investment_type_hidden');
+    if (hidden) hidden.value = value;
+    toggleNextInvestmentType();
+};
+
 // Función para crear entrada UBO
 function createUBOEntry(index) {
     const uboDiv = document.createElement('div');
@@ -60,7 +76,7 @@ function removeUBO(index) {
 
 // Función para alternar campos basados en tipo de inversión
 function toggleInvestmentType() {
-    const investmentType = document.getElementById('investment_type').value;
+    const investmentType = document.querySelector('input[name="investment_type"]:checked')?.value;
     const personalFields = document.getElementById('personal-fields');
     const companyFields = document.getElementById('company-fields');
 
@@ -119,9 +135,50 @@ function toggleInvestmentType() {
 // Función para mostrar un paso del wizard
 function showStep(stepId) {
     const steps = document.querySelectorAll('.wizard-step');
-    steps.forEach(step => step.style.display = 'none');
+    steps.forEach(step => {
+        step.classList.add('d-none');
+        step.style.display = ''; // reset inline style
+    });
     const step = document.getElementById(stepId);
-    if (step) step.style.display = 'block';
+    if (step) {
+        step.classList.remove('d-none');
+    }
+    // Actualizar stepper
+    updateStepper(getStepNumber(stepId));
+}
+
+// Función para obtener el número del paso
+function getStepNumber(stepId) {
+    const stepMap = {
+        'step-semilla': 1,
+        'step-confidentiality': 2,
+        'step-personal-data': 3,
+        'step-investment-type': 4,
+        'step-specific-data': 5
+    };
+    return stepMap[stepId] || 1;
+}
+
+// Función para actualizar el stepper
+function updateStepper(currentStep) {
+    const stepItems = document.querySelectorAll('.step-item');
+    const progressFill = document.getElementById('progress-fill');
+    const totalSteps = 5;
+    const progressPercent = ((currentStep - 1) / (totalSteps - 1)) * 100;
+
+    stepItems.forEach((item, index) => {
+        const stepNum = index + 1;
+        item.classList.remove('active', 'completed');
+        if (stepNum < currentStep) {
+            item.classList.add('completed');
+        } else if (stepNum === currentStep) {
+            item.classList.add('active');
+        }
+    });
+
+    if (progressFill) {
+        progressFill.style.width = progressPercent + '%';
+    }
 }
 
 // Función para habilitar/deshabilitar botones next
@@ -154,10 +211,14 @@ function toggleNextPersonalData() {
 
 // Función para habilitar/deshabilitar botón next-investment-type
 function toggleNextInvestmentType() {
-    const select = document.getElementById('investment_type');
+    const radios = document.querySelectorAll('input[name="investment_type"]');
     const button = document.getElementById('next-investment-type');
-    if (select && button) {
-        button.disabled = !select.value;
+    let checked = false;
+    radios.forEach(radio => {
+        if (radio.checked) checked = true;
+    });
+    if (button) {
+        button.disabled = !checked;
     }
 }
 
@@ -271,7 +332,7 @@ function initializeWizard() {
     const idType = document.getElementById('id_type').value;
     const idNumber = document.getElementById('id_number').value.trim();
     const address = document.getElementById('address').value.trim();
-    const investmentType = document.getElementById('investment_type').value;
+    const investmentType = document.querySelector('input[name="investment_type"]:checked')?.value;
 
     if (!semillaAccepted) {
         showStep('step-semilla');
@@ -282,6 +343,10 @@ function initializeWizard() {
     } else if (!investmentType) {
         showStep('step-investment-type');
     } else {
+        // Reflejar la selección inicial en la UI
+        selectInvestment(investmentType);
+        const hidden = document.getElementById('investment_type_hidden');
+        if (hidden) hidden.value = investmentType;
         showStep('step-specific-data');
         showSpecificFields(investmentType);
     }
@@ -336,13 +401,13 @@ document.addEventListener('DOMContentLoaded', function() {
     toggleInvestmentType();
 
     // Listener para cambio de tipo de inversión
-    const investmentSelect = document.getElementById('investment_type');
-    if (investmentSelect) {
-        investmentSelect.addEventListener('change', () => {
+    const investmentRadios = document.querySelectorAll('input[name="investment_type"]');
+    investmentRadios.forEach(radio => {
+        radio.addEventListener('change', () => {
             toggleInvestmentType();
             toggleNextInvestmentType();
         });
-    }
+    });
 
     // Inicializar wizard
     initializeWizard();
@@ -429,7 +494,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const nextInvestmentType = document.getElementById('next-investment-type');
     if (nextInvestmentType) {
         nextInvestmentType.addEventListener('click', async () => {
-            const investmentType = document.getElementById('investment_type').value;
+            const investmentType = document.querySelector('input[name="investment_type"]:checked')?.value;
             if (investmentType) {
                 const success = await saveInvestmentType(investmentType);
                 if (success) {
