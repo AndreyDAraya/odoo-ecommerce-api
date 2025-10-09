@@ -10,8 +10,14 @@ class KycPortal(http.Controller):
         kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.env.uid)], limit=1)
         if not kyc_record:
             kyc_record = request.env['kyc.kyc'].create({'user_id': request.env.uid})
-        return request.render('ada_semilla_kyc.kyc_form_template', {
-            'kyc_record': kyc_record
+        state = kyc_record.state
+        if state == 'draft':
+            template = 'ada_semilla_kyc.kyc_form_template'
+        else:
+            template = 'ada_semilla_kyc.kyc_state_template'
+        return request.render(template, {
+            'kyc_record': kyc_record,
+            'state': state
         })
 
     @http.route('/my/kyc/submit', type='http', auth='user', website=True, methods=['POST'], csrf=False)
