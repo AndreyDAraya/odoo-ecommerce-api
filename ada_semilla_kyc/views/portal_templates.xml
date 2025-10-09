@@ -28,7 +28,7 @@ header, footer { display: none !important; }
                             <div>
                                 <strong>Motivo del rechazo:</strong>
                                 <br/>
-                                <t t-esc="kyc_record.rejection_reason"/>
+                                <t t-out="kyc_record.rejection_reason"/>
                             </div>
                         </div>
                     </t>
@@ -54,7 +54,7 @@ header, footer { display: none !important; }
                                 <t t-if="kyc_record.rejection_reason">
                                     <p style="margin:.75rem 0">
                                         <strong>Motivo:</strong>
-                                        <t t-esc="kyc_record.rejection_reason"/>
+                                        <t t-out="kyc_record.rejection_reason"/>
                                     </p>
                                 </t>
                                 <div style="margin-top:1.25rem">
@@ -279,7 +279,7 @@ header, footer { display: none !important; }
                                         <input type="file" class="form-control" id="identity_proof" name="identity_proof" accept="image/*,application/pdf"/>
                                         <t t-if="kyc_record.identity_proof_filename">
                                             <small class="form-text">Archivo actual:
-                                                <t t-esc="kyc_record.identity_proof_filename"/>
+                                                <t t-out="kyc_record.identity_proof_filename"/>
                                             </small>
                                         </t>
                                     </div>
@@ -288,7 +288,7 @@ header, footer { display: none !important; }
                                         <input type="file" class="form-control" id="selfie_with_id" name="selfie_with_id" accept="image/*"/>
                                         <t t-if="kyc_record.selfie_with_id_filename">
                                             <small class="form-text">Archivo actual:
-                                                <t t-esc="kyc_record.selfie_with_id_filename"/>
+                                                <t t-out="kyc_record.selfie_with_id_filename"/>
                                             </small>
                                         </t>
                                     </div>
@@ -297,7 +297,7 @@ header, footer { display: none !important; }
                                         <input type="file" class="form-control" id="address_proof" name="address_proof" accept="image/*,application/pdf"/>
                                         <t t-if="kyc_record.address_proof_filename">
                                             <small class="form-text">Archivo actual:
-                                                <t t-esc="kyc_record.address_proof_filename"/>
+                                                <t t-out="kyc_record.address_proof_filename"/>
                                             </small>
                                         </t>
                                     </div>
@@ -308,7 +308,7 @@ header, footer { display: none !important; }
                                     <div class="form-group">
                                         <label class="form-label" for="personal_comments">Comentarios</label>
                                         <textarea class="form-control" id="personal_comments" name="personal_comments" rows="3">
-                                            <t t-esc="kyc_record.personal_comments"/>
+                                            <t t-out="kyc_record.personal_comments"/>
                                         </textarea>
                                     </div>
                                 </div>
@@ -346,7 +346,7 @@ header, footer { display: none !important; }
                                         <input type="file" class="form-control" id="company_identity_proof" name="company_identity_proof" accept="image/*,application/pdf"/>
                                         <t t-if="kyc_record.company_identity_proof_filename">
                                             <small class="form-text">Archivo actual:
-                                                <t t-esc="kyc_record.company_identity_proof_filename"/>
+                                                <t t-out="kyc_record.company_identity_proof_filename"/>
                                             </small>
                                         </t>
                                     </div>
@@ -355,7 +355,7 @@ header, footer { display: none !important; }
                                         <input type="file" class="form-control" id="company_address_proof" name="company_address_proof" accept="image/*,application/pdf"/>
                                         <t t-if="kyc_record.company_address_proof_filename">
                                             <small class="form-text">Archivo actual:
-                                                <t t-esc="kyc_record.company_address_proof_filename"/>
+                                                <t t-out="kyc_record.company_address_proof_filename"/>
                                             </small>
                                         </t>
                                     </div>
@@ -364,7 +364,7 @@ header, footer { display: none !important; }
                                         <input type="file" class="form-control" id="legal_existence_doc" name="legal_existence_doc" accept="application/pdf"/>
                                         <t t-if="kyc_record.legal_existence_doc_filename">
                                             <small class="form-text">Archivo actual:
-                                                <t t-esc="kyc_record.legal_existence_doc_filename"/>
+                                                <t t-out="kyc_record.legal_existence_doc_filename"/>
                                             </small>
                                         </t>
                                     </div>
@@ -375,7 +375,7 @@ header, footer { display: none !important; }
                                     <div class="form-group">
                                         <label class="form-label" for="company_comments">Comentarios</label>
                                         <textarea class="form-control" id="company_comments" name="company_comments" rows="3">
-                                            <t t-esc="kyc_record.company_comments"/>
+                                            <t t-out="kyc_record.company_comments"/>
                                         </textarea>
                                     </div>
                                     <div class="form-group">

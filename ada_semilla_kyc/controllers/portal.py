@@ -7,18 +7,18 @@ class KycPortal(http.Controller):
 
     @http.route('/my/kyc', type='http', auth='user', website=True)
     def kyc_form(self, **kwargs):
-        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.env.uid)], limit=1)
         if not kyc_record:
-            kyc_record = request.env['kyc.kyc'].create({'user_id': request.uid})
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.env.uid})
         return request.render('ada_semilla_kyc.kyc_form_template', {
             'kyc_record': kyc_record
         })
 
     @http.route('/my/kyc/submit', type='http', auth='user', website=True, methods=['POST'], csrf=False)
     def submit_kyc(self, **post):
-        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.env.uid)], limit=1)
         if not kyc_record:
-            kyc_record = request.env['kyc.kyc'].create({'user_id': request.uid})
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.env.uid})
 
         # Validar que el estado permita envío
         if kyc_record.state != 'draft':
@@ -143,9 +143,9 @@ class KycPortal(http.Controller):
     def save_semilla(self):
         data = request.httprequest.get_json()
         accepted = data.get('accepted')
-        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.env.uid)], limit=1)
         if not kyc_record:
-            kyc_record = request.env['kyc.kyc'].create({'user_id': request.uid})
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.env.uid})
         kyc_record.write({'accepted_semilla_commitment': accepted})
         return request.make_response('{"success": true}', headers=[('Content-Type', 'application/json')])
 
@@ -153,18 +153,18 @@ class KycPortal(http.Controller):
     def save_confidentiality(self):
         data = request.httprequest.get_json()
         accepted = data.get('accepted')
-        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.env.uid)], limit=1)
         if not kyc_record:
-            kyc_record = request.env['kyc.kyc'].create({'user_id': request.uid})
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.env.uid})
         kyc_record.write({'accepted_confidentiality': accepted})
         return request.make_response('{"success": true}', headers=[('Content-Type', 'application/json')])
 
     @http.route('/my/kyc/save_personal_data', type='http', auth='user', methods=['POST'], csrf=False)
     def save_personal_data(self):
         data = request.httprequest.get_json()
-        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.env.uid)], limit=1)
         if not kyc_record:
-            kyc_record = request.env['kyc.kyc'].create({'user_id': request.uid})
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.env.uid})
         kyc_record.write({
             'name': data.get('name'),
             'birth_date': data.get('birth_date'),
@@ -182,15 +182,15 @@ class KycPortal(http.Controller):
     def save_investment_type(self):
         data = request.httprequest.get_json()
         investment_type = data.get('investment_type')
-        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.env.uid)], limit=1)
         if not kyc_record:
-            kyc_record = request.env['kyc.kyc'].create({'user_id': request.uid})
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.env.uid})
         kyc_record.write({'investment_type': investment_type})
         return request.make_response('{"success": true}', headers=[('Content-Type', 'application/json')])
 
     @http.route('/my/kyc/reset_to_draft', type='http', auth='user', website=True)
     def reset_to_draft(self, **kwargs):
-        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.uid)], limit=1)
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.env.uid)], limit=1)
         if kyc_record and kyc_record.state == 'rejected':
             kyc_record.write({'state': 'draft'})
         return request.redirect('/my/kyc')
