@@ -93,8 +93,8 @@ function toggleInvestmentType() {
             const el = document.getElementById(id);
             if (el) {
                 // Verificar si ya hay un archivo existente
-                const container = el.closest('.row');
-                const hasExistingFile = container && container.querySelector('small.text-muted');
+                const container = el.closest('.form-group');
+                const hasExistingFile = container && container.querySelector('small.form-text');
                 el.required = !hasExistingFile;
             }
         });
@@ -116,8 +116,8 @@ function toggleInvestmentType() {
             const el = document.getElementById(id);
             if (el) {
                 // Verificar si ya hay un archivo existente
-                const container = el.closest('.row');
-                const hasExistingFile = container && container.querySelector('small.text-muted');
+                const container = el.closest('.form-group');
+                const hasExistingFile = container && container.querySelector('small.form-text');
                 el.required = !hasExistingFile;
             }
         });

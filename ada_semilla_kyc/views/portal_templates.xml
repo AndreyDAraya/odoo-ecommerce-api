@@ -275,7 +275,7 @@
                                         <p class="step-description">Suba los documentos requeridos.</p>
                                     </div>
                                     <div class="form-group">
-                                        <label class="form-label" for="identity_proof">Comprobante de Identidad *</label>
+                                        <label class="form-label" for="identity_proof">Comprobante de Identidad<t t-if="not kyc_record.identity_proof_filename"> *</t></label>
                                         <input type="file" class="form-control" id="identity_proof" name="identity_proof" accept="image/*,application/pdf"/>
                                         <t t-if="kyc_record.identity_proof_filename">
                                             <small class="form-text">Archivo actual:
@@ -284,7 +284,7 @@
                                         </t>
                                     </div>
                                     <div class="form-group">
-                                        <label class="form-label" for="selfie_with_id">Selfie con Documento *</label>
+                                        <label class="form-label" for="selfie_with_id">Selfie con Documento<t t-if="not kyc_record.selfie_with_id_filename"> *</t></label>
                                         <input type="file" class="form-control" id="selfie_with_id" name="selfie_with_id" accept="image/*"/>
                                         <t t-if="kyc_record.selfie_with_id_filename">
                                             <small class="form-text">Archivo actual:
@@ -293,7 +293,7 @@
                                         </t>
                                     </div>
                                     <div class="form-group">
-                                        <label class="form-label" for="address_proof">Comprobante de Domicilio *</label>
+                                        <label class="form-label" for="address_proof">Comprobante de Domicilio<t t-if="not kyc_record.address_proof_filename"> *</t></label>
                                         <input type="file" class="form-control" id="address_proof" name="address_proof" accept="image/*,application/pdf"/>
                                         <t t-if="kyc_record.address_proof_filename">
                                             <small class="form-text">Archivo actual:
@@ -340,7 +340,7 @@
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label class="form-label" for="company_identity_proof">Comprobante de Identidad *</label>
+                                        <label class="form-label" for="company_identity_proof">Comprobante de Identidad<t t-if="not kyc_record.company_identity_proof_filename"> *</t></label>
                                         <input type="file" class="form-control" id="company_identity_proof" name="company_identity_proof" accept="image/*,application/pdf"/>
                                         <t t-if="kyc_record.company_identity_proof_filename">
                                             <small class="form-text">Archivo actual:
@@ -349,7 +349,7 @@
                                         </t>
                                     </div>
                                     <div class="form-group">
-                                        <label class="form-label" for="company_address_proof">Comprobante de Domicilio *</label>
+                                        <label class="form-label" for="company_address_proof">Comprobante de Domicilio<t t-if="not kyc_record.company_address_proof_filename"> *</t></label>
                                         <input type="file" class="form-control" id="company_address_proof" name="company_address_proof" accept="image/*,application/pdf"/>
                                         <t t-if="kyc_record.company_address_proof_filename">
                                             <small class="form-text">Archivo actual:
@@ -358,7 +358,7 @@
                                         </t>
                                     </div>
                                     <div class="form-group">
-                                        <label class="form-label" for="legal_existence_doc">Documento de Existencia Legal *</label>
+                                        <label class="form-label" for="legal_existence_doc">Documento de Existencia Legal<t t-if="not kyc_record.legal_existence_doc_filename"> *</t></label>
                                         <input type="file" class="form-control" id="legal_existence_doc" name="legal_existence_doc" accept="application/pdf"/>
                                         <t t-if="kyc_record.legal_existence_doc_filename">
                                             <small class="form-text">Archivo actual:
