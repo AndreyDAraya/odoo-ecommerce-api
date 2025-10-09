@@ -60,9 +60,48 @@ class Kyc(models.Model):
         return record
 
     def write(self, vals):
+        # Store old state for comparison
+        old_states = {record.id: record.state for record in self}
+
         if vals.get('state') == 'submitted':
             vals['submission_date'] = fields.Datetime.now()
-        return super(Kyc, self).write(vals)
+
+        result = super(Kyc, self).write(vals)
+
+        # Send email notifications for state changes
+        for record in self:
+            new_state = vals.get('state')
+            if new_state and new_state != old_states.get(record.id):
+                record._send_state_change_email(new_state)
+
+        return result
+
+    def _send_state_change_email(self, new_state):
+        """Send email notification when KYC state changes"""
+        self.ensure_one()
+        template_mapping = {
+            'submitted': 'ada_semilla_kyc.mail_template_kyc_submitted',
+            'approved': 'ada_semilla_kyc.mail_template_kyc_approved',
+            'rejected': 'ada_semilla_kyc.mail_template_kyc_rejected',
+        }
+
+        template_ref = template_mapping.get(new_state)
+        if template_ref:
+            template = self.env.ref(template_ref, raise_if_not_found=False)
+            if template:
+                # Set language context from user if available
+                lang = self.user_id.lang if self.user_id and self.user_id.lang else self.env.lang
+                
+                # Optionally override email_from if user has an email
+                email_values = {}
+                if self.user_id and self.user_id.email:
+                    email_values['email_from'] = self.user_id.email
+                
+                template.with_context(lang=lang).send_mail(
+                    self.id,
+                    force_send=True,
+                    email_values=email_values
+                )
 
     def action_submit(self):
         self.ensure_one()

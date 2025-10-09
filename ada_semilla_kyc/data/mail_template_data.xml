@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Email template for KYC submitted -->
+        <record id="mail_template_kyc_submitted" model="mail.template">
+            <field name="name">KYC: Application Submitted</field>
+            <field name="model_id" ref="model_kyc_kyc"/>
+            <field name="email_from">${object.user_id.email or "hola@innovationlab.cr"}</field>
+            <field name="email_to">${object.email}</field>
+            <field name="subject">Your KYC application has been submitted - Semilla</field>
+            <field name="body_html"><![CDATA[
+<div style="margin: 0px; padding: 0px;">
+    <p>Dear <t t-out="object.name"/>,</p>
+    <p>We inform you that your KYC verification application has been successfully submitted.</p>
+    <p><strong>Current Status:</strong> Submitted</p>
+    <p>You will receive an email notification once your application is reviewed.</p>
+    <p>Best regards,<br/>
+    The Semilla Team</p>
+</div>
+            ]]></field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- Email template for KYC approved -->
+        <record id="mail_template_kyc_approved" model="mail.template">
+            <field name="name">KYC: Application Approved</field>
+            <field name="model_id" ref="model_kyc_kyc"/>
+            <field name="email_from">${object.user_id.email or "hola@innovationlab.cr"}</field>
+            <field name="email_to">${object.email}</field>
+            <field name="subject">Congratulations! Your KYC application has been approved - Semilla</field>
+            <field name="body_html"><![CDATA[
+<div style="margin: 0px; padding: 0px;">
+    <p>Dear <t t-out="object.name"/>,</p>
+    <p>Congratulations! Your KYC verification application has been approved.</p>
+    <p><strong>Current Status:</strong> Approved</p>
+    <p>You can now proceed with your investments on the Semilla platform.</p>
+    <p>Best regards,<br/>
+    The Semilla Team</p>
+</div>
+            ]]></field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- Email template for KYC rejected -->
+        <record id="mail_template_kyc_rejected" model="mail.template">
+            <field name="name">KYC: Application Rejected</field>
+            <field name="model_id" ref="model_kyc_kyc"/>
+            <field name="email_from">${object.user_id.email or "hola@innovationlab.cr"}</field>
+            <field name="email_to">${object.email}</field>
+            <field name="subject">Your KYC application has been rejected - Semilla</field>
+            <field name="body_html"><![CDATA[
+<div style="margin: 0px; padding: 0px;">
+    <p>Dear <t t-out="object.name"/>,</p>
+    <p>We regret to inform you that your KYC verification application has been rejected.</p>
+    <p><strong>Current Status:</strong> Rejected</p>
+    <t t-if="object.rejection_reason">
+    <p><strong>Rejection Reason:</strong> <t t-out="object.rejection_reason"/></p>
+    </t>
+    <p>You can correct the documents and submit a new application.</p>
+    <p>Best regards,<br/>
+    The Semilla Team</p>
+</div>
+            ]]></field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

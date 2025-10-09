@@ -14,6 +14,7 @@
     'data': [
         'security/ir.model.access.csv',
         'security/kyc_security.xml',
+        'data/mail_template_data.xml',
         'views/kyc_views.xml',
         'views/portal_templates.xml',
         'views/menu_web.xml',
