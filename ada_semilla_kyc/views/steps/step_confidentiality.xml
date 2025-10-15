@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="step_confidentiality_template" name="Step Confidentiality Template">
+        <div id="step-confidentiality" class="wizard-step d-none">
+            <div class="kyc-card">
+                <div class="step-header">
+                    <h2 class="step-title">Acuerdo de Confidencialidad</h2>
+                    <p class="step-description">Proteja la información sensible.</p>
+                </div>
+                <div class="content-box">
+                    <p>Este acuerdo protege la información privada compartida entre usted y Semilla.
+                        Toda información relacionada con proyectos de inversión debe mantenerse
+                        confidencial.</p>
+                    <p>El incumplimiento puede resultar en acciones legales.</p>
+                </div>
+                <div class="checkbox-card">
+                    <input type="checkbox" id="accepted_confidentiality"
+                        t-att-checked="'checked' if kyc_record.accepted_confidentiality else None" />
+                    <label for="accepted_confidentiality">Acepto el Acuerdo de Confidencialidad.</label>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn-modern btn-secondary" id="prev-confidentiality">
+                        <svg style="width:20px;height:20px" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        Anterior </button>
+                    <button type="button" class="btn-modern btn-primary" id="next-confidentiality"
+                        disabled="disabled">Continuar <svg style="width:20px;height:20px"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+</odoo>

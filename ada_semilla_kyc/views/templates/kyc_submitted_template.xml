@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="kyc_submitted_template" name="KYC Submitted Template">
+        <t t-call="portal.portal_layout">
+            <div class="kyc-wrapper">
+                <div class="kyc-container">
+                    <div class="kyc-card" style="text-align:center">
+                        <svg style="width:80px;height:80px;margin:0 auto 2rem;color:#34c759"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <h2 style="font-size:2rem;font-weight:700;margin-bottom:1rem">Solicitud
+                            Enviada</h2>
+                        <p style="color:#86868b;font-size:1.125rem;margin-bottom:2rem">Su solicitud
+                            KYC ha sido enviada exitosamente para revisión. Le notificaremos por
+                            email.</p>
+                        <a href="/my" class="btn-modern btn-primary">Volver al Portal</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
