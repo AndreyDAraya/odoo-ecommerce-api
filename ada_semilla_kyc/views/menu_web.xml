@@ -1,9 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="menu_equity_main" model="website.menu">
-        <field name="name">KYC</field>
-        <field name="url">/my/kyc/</field>
-        <field name="parent_id" ref="website.main_menu"/>
-        <field name="sequence" type="int">10</field>
-    </record>
+    <!-- Agregar el card de KYC al portal home -->
+    <template id="portal_my_home_kyc" name="Portal My Home: KYC"
+        inherit_id="portal.portal_my_home"
+        priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/ada_semilla_kyc/static/description/icon.svg'" />
+                <t t-set="title">KYC Verification</t>
+                <t t-set="text">Complete your KYC verification process to access all services</t>
+                <t t-set="url" t-value="'/my/kyc'" />
+                <t t-set="placeholder_count" t-value="'kyc_count'" />
+                <t t-set="config_card" t-value="True" />
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Modificar el tamaño del icono para KYC -->
+    <template id="portal_docs_entry_kyc" inherit_id="portal.portal_docs_entry" active="True"
+        priority="10">
+        <xpath expr="//img" position="attributes">
+            <attribute name="width">50</attribute>
+            <attribute name="height">50</attribute>
+        </xpath>
+    </template>
+
+    <!--
+    Breadcrumbs para página de KYC
+
+    Este template extiende el sistema de breadcrumbs del portal de Odoo para agregar
+    navegación contextual cuando el usuario está en la página de verificación KYC.
+
+    Qué es: Un breadcrumb es un elemento de navegación que muestra la jerarquía
+    de páginas visitadas, permitiendo al usuario entender su ubicación actual
+    en el sitio y navegar fácilmente hacia atrás.
+
+    Para qué sirve: Proporciona navegación contextual en la página KYC (/my/kyc),
+    mostrando un rastro como: Home > My Account > KYC Verification
+
+    Dónde se ve: Aparece en la parte superior de la página KYC del portal de cliente,
+    dentro del contenedor con clase 'o_portal_submenu', cuando la variable
+    'page_name' del contexto es igual a 'kyc'.
+    -->
+    <template
+        id="portal_breadcrumbs_kyc" name="Portal Breadcrumbs: KYC"
+        inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'kyc'" class="breadcrumb-item active">
+                <t>KYC Verification</t>
+            </li>
+        </xpath>
+    </template>
 </odoo>

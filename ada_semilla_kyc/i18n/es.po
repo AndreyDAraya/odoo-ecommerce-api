@@ -1,0 +1,21 @@
+# Translation file for Spanish
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: ada_semilla_kyc
+#: model_terms:ir.ui.view,arch_db:ada_semilla_kyc.portal_my_home_kyc
+msgid "KYC Verification"
+msgstr "Verificación KYC"
+
+#. module: ada_semilla_kyc
+#: model_terms:ir.ui.view,arch_db:ada_semilla_kyc.portal_my_home_kyc
+msgid "Complete your KYC verification process to access all services"
+msgstr "Complete su proceso de verificación KYC para acceder a todos los servicios"
+
+#. module: ada_semilla_kyc
+#: model_terms:ir.ui.view,arch_db:ada_semilla_kyc.portal_breadcrumbs_kyc
+msgid "KYC Verification"
+msgstr "Verificación KYC"

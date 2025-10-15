@@ -1,7 +1,34 @@
 from odoo import http
 from odoo.http import request
 from odoo.exceptions import ValidationError
+from odoo.addons.portal.controllers.portal import CustomerPortal
 import base64
+
+class KycCustomerPortal(CustomerPortal):
+    
+    def _prepare_home_portal_values(self, counters):
+        """
+        Prepara los valores para la página principal del portal, incluyendo el contador de KYC.
+
+        Este método extiende la funcionalidad del portal base para agregar el contador
+        de solicitudes KYC del usuario actual cuando se solicita en los contadores.
+
+        Args:
+            counters (list): Lista de contadores solicitados para mostrar en el portal.
+
+        Returns:
+            dict: Diccionario con los valores preparados para el template del portal,
+                  incluyendo el contador 'kyc_count' si fue solicitado.
+
+        Nota:
+            El contador 'kyc_count' representa el número total de registros KYC
+            asociados al usuario actual, independientemente de su estado.
+        """
+        values = super()._prepare_home_portal_values(counters)
+        if 'kyc_count' in counters:
+            kyc_count = request.env['kyc.kyc'].search_count([('user_id', '=', request.env.uid)])
+            values['kyc_count'] = kyc_count
+        return values
 
 class KycPortal(http.Controller):
 

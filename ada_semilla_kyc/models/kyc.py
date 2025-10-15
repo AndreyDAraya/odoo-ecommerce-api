@@ -87,17 +87,19 @@ class Kyc(models.Model):
 
         template_ref = template_mapping.get(new_state)
         if template_ref:
+            # Use sudo() to bypass access restrictions for email sending
             template = self.env.ref(template_ref, raise_if_not_found=False)
             if template:
                 # Set language context from user if available
                 lang = self.user_id.lang if self.user_id and self.user_id.lang else self.env.lang
-                
+
                 # Optionally override email_from if user has an email
                 email_values = {}
                 if self.user_id and self.user_id.email:
                     email_values['email_from'] = self.user_id.email
-                
-                template.with_context(lang=lang).send_mail(
+
+                # Use sudo() to send email with admin privileges
+                template.sudo().with_context(lang=lang).send_mail(
                     self.id,
                     force_send=True,
                     email_values=email_values

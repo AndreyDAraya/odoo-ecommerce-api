@@ -1,25 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Reglas de Acceso para Usuarios -->
+    <!-- Reglas de Acceso para Portal Users -->
+    <record id="kyc_kyc_portal_rule" model="ir.rule">
+        <field name="name">KYC Portal User Rule</field>
+        <field name="model_id" ref="model_kyc_kyc" />
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+
+    <!-- Reglas de Acceso para UBO - Portal Users -->
+    <record id="kyc_ubo_portal_rule" model="ir.rule">
+        <field name="name">KYC UBO Portal User Rule</field>
+        <field name="model_id" ref="model_kyc_ubo" />
+        <field name="domain_force">[('kyc_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="True" />
+    </record>
+
+    <!-- Reglas de Acceso para Usuarios Internos -->
     <record id="kyc_kyc_user_rule" model="ir.rule">
         <field name="name">KYC User Rule</field>
-        <field name="model_id" ref="model_kyc_kyc"/>
+        <field name="model_id" ref="model_kyc_kyc" />
         <field name="domain_force">[('user_id', '=', user.id)]</field>
-        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
-        <field name="perm_read" eval="True"/>
-        <field name="perm_write" eval="True"/>
-        <field name="perm_create" eval="True"/>
-        <field name="perm_unlink" eval="False"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="False" />
     </record>
+
     <!-- Reglas de Acceso para Admins -->
     <record id="kyc_kyc_admin_rule" model="ir.rule">
         <field name="name">KYC Admin Rule</field>
-        <field name="model_id" ref="model_kyc_kyc"/>
+        <field name="model_id" ref="model_kyc_kyc" />
         <field name="domain_force">[(1, '=', 1)]</field>
-        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
-        <field name="perm_read" eval="True"/>
-        <field name="perm_write" eval="True"/>
-        <field name="perm_create" eval="True"/>
-        <field name="perm_unlink" eval="True"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="True" />
     </record>
 </odoo>
