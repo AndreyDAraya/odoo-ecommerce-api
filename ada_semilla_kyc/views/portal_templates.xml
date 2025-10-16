@@ -189,12 +189,18 @@
                                 <div class="step-circle">5</div>
                                 <span class="step-label">Documentos</span>
                             </div>
+                            <div class="step-item" data-step="6" id="step-6-item"
+                                style="display:none">
+                                <div class="step-circle">6</div>
+                                <span class="step-label">UBO</span>
+                            </div>
                         </div>
                         <t t-call="ada_semilla_kyc.step_semilla_template" />
                         <t t-call="ada_semilla_kyc.step_confidentiality_template" />
                         <t t-call="ada_semilla_kyc.step_personal_data_template" />
                         <t t-call="ada_semilla_kyc.step_investment_type_template" />
                         <t t-call="ada_semilla_kyc.step_specific_data_template" />
+                        <t t-call="ada_semilla_kyc.step_ubo_template" />
                     </t>
                 </div>
             </div>

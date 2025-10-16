@@ -154,7 +154,9 @@ function getStepNumber(stepId) {
         'step-confidentiality': 2,
         'step-personal-data': 3,
         'step-investment-type': 4,
-        'step-specific-data': 5
+        'step-specific-data': 5,
+        'step-specific-data-company': 5,
+        'step-ubo': 6
     };
     return stepMap[stepId] || 1;
 }
@@ -163,7 +165,8 @@ function getStepNumber(stepId) {
 function updateStepper(currentStep) {
     const stepItems = document.querySelectorAll('.step-item');
     const progressFill = document.getElementById('progress-fill');
-    const totalSteps = 5;
+    const investmentType = document.querySelector('input[name="investment_type"]:checked')?.value;
+    const totalSteps = investmentType === 'company' ? 6 : 5;
     const progressPercent = ((currentStep - 1) / (totalSteps - 1)) * 100;
 
     stepItems.forEach((item, index) => {
@@ -173,6 +176,10 @@ function updateStepper(currentStep) {
             item.classList.add('completed');
         } else if (stepNum === currentStep) {
             item.classList.add('active');
+        }
+        // Mostrar/ocultar paso 6 basado en tipo de inversión
+        if (stepNum === 6) {
+            item.style.display = investmentType === 'company' ? 'block' : 'none';
         }
     });
 
@@ -219,6 +226,43 @@ function toggleNextInvestmentType() {
     });
     if (button) {
         button.disabled = !checked;
+    }
+}
+
+// Función para validar datos de empresa
+function validateCompanyData() {
+    const companyName = document.getElementById('company_name')?.value.trim();
+    const companyRegistration = document.getElementById('company_registration')?.value.trim();
+    const companyPosition = document.getElementById('company_position')?.value.trim();
+    const companyAddress = document.getElementById('company_address')?.value.trim();
+    const companyWalletAddress = document.getElementById('company_wallet_address')?.value.trim();
+    
+    // Check for existing files or new file uploads
+    const identityProofInput = document.getElementById('company_identity_proof');
+    const identityProofContainer = identityProofInput?.closest('.form-group');
+    const hasIdentityProof = (identityProofContainer && identityProofContainer.querySelector('small.form-text')) ||
+                             (identityProofInput && identityProofInput.files.length > 0);
+    
+    const addressProofInput = document.getElementById('company_address_proof');
+    const addressProofContainer = addressProofInput?.closest('.form-group');
+    const hasAddressProof = (addressProofContainer && addressProofContainer.querySelector('small.form-text')) ||
+                            (addressProofInput && addressProofInput.files.length > 0);
+    
+    const legalDocInput = document.getElementById('legal_existence_doc');
+    const legalDocContainer = legalDocInput?.closest('.form-group');
+    const hasLegalDoc = (legalDocContainer && legalDocContainer.querySelector('small.form-text')) ||
+                        (legalDocInput && legalDocInput.files.length > 0);
+    
+    return companyName && companyRegistration && companyPosition &&
+           companyAddress && companyWalletAddress &&
+           hasIdentityProof && hasAddressProof && hasLegalDoc;
+}
+
+// Función para habilitar/deshabilitar botón next-specific-data (company)
+function toggleNextCompanyData() {
+    const button = document.getElementById('next-specific-data');
+    if (button) {
+        button.disabled = !validateCompanyData();
     }
 }
 
@@ -289,35 +333,50 @@ async function saveInvestmentType(investmentType) {
 
 // Función para mostrar campos específicos basados en tipo de inversión
 function showSpecificFields(investmentType) {
-    const personalFields = document.getElementById('personal-fields');
-    const companyFields = document.getElementById('company-fields');
+    const personalFields = document.getElementById('step-specific-data');
+    const companyFields = document.getElementById('step-specific-data-company');
+    const nextBtn = document.getElementById('next-specific-data');
+    const submitBtn = document.getElementById('submit-btn');
+
     if (investmentType === 'personal') {
-        if (personalFields) personalFields.style.display = 'block';
-        if (companyFields) companyFields.style.display = 'none';
+        if (personalFields) personalFields.classList.remove('d-none');
+        if (companyFields) companyFields.classList.add('d-none');
+        if (nextBtn) nextBtn.style.display = 'none';
+        if (submitBtn) submitBtn.style.display = 'inline-flex';
     } else if (investmentType === 'company') {
-        if (personalFields) personalFields.style.display = 'none';
-        if (companyFields) companyFields.style.display = 'block';
-        // Inicializar UBOs
-        const uboContainer = document.getElementById('ubo-container');
-        if (uboContainer) {
-            // Cargar UBOs existentes
-            const existingUbos = JSON.parse(uboContainer.dataset.ubos || '[]');
-            existingUbos.forEach(ubo => {
-                const index = uboContainer.children.length;
-                const uboEntry = createUBOEntry(index);
-                uboContainer.appendChild(uboEntry);
-                // Llenar los campos
-                document.getElementById(`ubo_name_${index}`).value = ubo.name || '';
-                document.getElementById(`ubo_email_${index}`).value = ubo.email || '';
-                document.getElementById(`ubo_percentage_${index}`).value = ubo.percentage || '';
-            });
-            if (existingUbos.length === 0) {
-                addUBO();
-            }
-        }
+        if (personalFields) personalFields.classList.add('d-none');
+        if (companyFields) companyFields.classList.remove('d-none');
+        if (nextBtn) nextBtn.style.display = 'inline-flex';
+        if (submitBtn) submitBtn.style.display = 'none';
+        // Validate and enable/disable button based on current data
+        toggleNextCompanyData();
     } else {
-        if (personalFields) personalFields.style.display = 'none';
-        if (companyFields) companyFields.style.display = 'none';
+        if (personalFields) personalFields.classList.add('d-none');
+        if (companyFields) companyFields.classList.add('d-none');
+        if (nextBtn) nextBtn.style.display = 'none';
+        if (submitBtn) submitBtn.style.display = 'none';
+    }
+}
+
+// Función para inicializar UBOs en el paso específico
+function initializeUBOs() {
+    const uboContainer = document.getElementById('ubo-container');
+    if (uboContainer && uboContainer.children.length === 0) {
+        // Solo inicializar si no hay UBOs ya creados
+        // Cargar UBOs existentes
+        const existingUbos = JSON.parse(uboContainer.dataset.ubos || '[]');
+        console.log('Existing UBOs:', existingUbos); // Debug log
+        existingUbos.forEach((ubo, index) => {
+            const uboEntry = createUBOEntry(index);
+            uboContainer.appendChild(uboEntry);
+            // Llenar los campos
+            document.getElementById(`ubo_name_${index}`).value = ubo.name || '';
+            document.getElementById(`ubo_email_${index}`).value = ubo.email || '';
+            document.getElementById(`ubo_percentage_${index}`).value = ubo.percentage || '';
+        });
+        if (existingUbos.length === 0) {
+            addUBO();
+        }
     }
 }
 
@@ -342,8 +401,46 @@ function initializeWizard() {
         showStep('step-personal-data');
     } else if (!investmentType) {
         showStep('step-investment-type');
+    } else if (investmentType === 'company') {
+        // Check if company data is complete
+        const companyName = document.getElementById('company_name')?.value.trim();
+        const companyRegistration = document.getElementById('company_registration')?.value.trim();
+        const companyPosition = document.getElementById('company_position')?.value.trim();
+        const companyAddress = document.getElementById('company_address')?.value.trim();
+        const companyWalletAddress = document.getElementById('company_wallet_address')?.value.trim();
+
+        // Check for existing files by looking for specific filename indicators
+        const identityProofContainer = document.getElementById('company_identity_proof')?.closest('.form-group');
+        const hasIdentityProof = identityProofContainer && identityProofContainer.querySelector('small.form-text');
+
+        const addressProofContainer = document.getElementById('company_address_proof')?.closest('.form-group');
+        const hasAddressProof = addressProofContainer && addressProofContainer.querySelector('small.form-text');
+
+        const legalDocContainer = document.getElementById('legal_existence_doc')?.closest('.form-group');
+        const hasLegalDoc = legalDocContainer && legalDocContainer.querySelector('small.form-text');
+
+        const companyDataComplete = companyName && companyRegistration && companyPosition &&
+                                   companyAddress && companyWalletAddress &&
+                                   hasIdentityProof && hasAddressProof && hasLegalDoc;
+
+        if (companyDataComplete) {
+            // Company data is complete, show UBO step
+            selectInvestment(investmentType);
+            const hidden = document.getElementById('investment_type_hidden');
+            if (hidden) hidden.value = investmentType;
+            showStep('step-ubo');
+            updateStepper(6);
+        } else {
+            // Company data not complete, show specific data step
+            selectInvestment(investmentType);
+            const hidden = document.getElementById('investment_type_hidden');
+            if (hidden) hidden.value = investmentType;
+            const stepId = investmentType === 'company' ? 'step-specific-data-company' : 'step-specific-data';
+            showStep(stepId);
+            showSpecificFields(investmentType);
+        }
     } else {
-        // Reflejar la selección inicial en la UI
+        // Personal investment - show specific data step
         selectInvestment(investmentType);
         const hidden = document.getElementById('investment_type_hidden');
         if (hidden) hidden.value = investmentType;
@@ -412,6 +509,25 @@ document.addEventListener('DOMContentLoaded', function() {
     // Inicializar wizard
     initializeWizard();
 
+    // Inicializar UBOs cuando se llegue al paso UBO
+    const uboStep = document.getElementById('step-ubo');
+    if (uboStep) {
+        // Initialize UBOs immediately if step is already visible
+        if (!uboStep.classList.contains('d-none')) {
+            initializeUBOs();
+        }
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                    if (!uboStep.classList.contains('d-none')) {
+                        initializeUBOs();
+                    }
+                }
+            });
+        });
+        observer.observe(uboStep, { attributes: true });
+    }
+
     // Listeners para checkboxes en wizard
     const semillaCheckbox = document.getElementById('accepted_semilla_commitment');
     const confidentialityCheckbox = document.getElementById('accepted_confidentiality');
@@ -445,10 +561,19 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    const prevSpecificData = document.getElementById('prev-specific-data');
-    if (prevSpecificData) {
-        prevSpecificData.addEventListener('click', () => {
+    // Handle both prev-specific-data buttons (personal and company)
+    const prevSpecificDataButtons = document.querySelectorAll('#prev-specific-data');
+    prevSpecificDataButtons.forEach(button => {
+        button.addEventListener('click', () => {
             showStep('step-investment-type');
+        });
+    });
+
+    const prevUbo = document.getElementById('prev-ubo');
+    if (prevUbo) {
+        prevUbo.addEventListener('click', () => {
+            // UBO step is only for company, so go back to company form
+            showStep('step-specific-data-company');
         });
     }
 
@@ -499,8 +624,71 @@ document.addEventListener('DOMContentLoaded', function() {
                 const success = await saveInvestmentType(investmentType);
                 if (success) {
                     showSpecificFields(investmentType);
-                    showStep('step-specific-data');
+                    // Show the correct step based on investment type
+                    const stepId = investmentType === 'company' ? 'step-specific-data-company' : 'step-specific-data';
+                    showStep(stepId);
+                    updateStepper(5); // Update stepper to show step 6 if company
+                    // Update hidden input for form submission
+                    const hidden = document.getElementById('investment_type_hidden');
+                    if (hidden) hidden.value = investmentType;
                 }
+            }
+        });
+    }
+
+    const nextSpecificData = document.getElementById('next-specific-data');
+    if (nextSpecificData) {
+        nextSpecificData.addEventListener('click', async () => {
+            // Save company data before proceeding to UBO step
+            const investmentType = document.querySelector('input[name="investment_type"]:checked')?.value;
+            if (investmentType === 'company') {
+                // Use FormData to handle files
+                const formData = new FormData();
+
+                // Add text fields
+                formData.append('company_name', document.getElementById('company_name')?.value || '');
+                formData.append('company_registration', document.getElementById('company_registration')?.value || '');
+                formData.append('company_position', document.getElementById('company_position')?.value || '');
+                formData.append('company_website', document.getElementById('company_website')?.value || '');
+                formData.append('company_address', document.getElementById('company_address')?.value || '');
+                formData.append('company_wallet_address', document.getElementById('company_wallet_address')?.value || '');
+                formData.append('company_comments', document.getElementById('company_comments')?.value || '');
+
+                // Add file fields
+                const companyIdentityProof = document.getElementById('company_identity_proof');
+                if (companyIdentityProof && companyIdentityProof.files.length > 0) {
+                    formData.append('company_identity_proof', companyIdentityProof.files[0]);
+                }
+
+                const companyAddressProof = document.getElementById('company_address_proof');
+                if (companyAddressProof && companyAddressProof.files.length > 0) {
+                    formData.append('company_address_proof', companyAddressProof.files[0]);
+                }
+
+                const legalExistenceDoc = document.getElementById('legal_existence_doc');
+                if (legalExistenceDoc && legalExistenceDoc.files.length > 0) {
+                    formData.append('legal_existence_doc', legalExistenceDoc.files[0]);
+                }
+
+                try {
+                    const response = await fetch('/my/kyc/save_company_data', {
+                        method: 'POST',
+                        body: formData,
+                    });
+                    const result = await response.json();
+                    if (result.success) {
+                        showStep('step-ubo');
+                        updateStepper(6);
+                    } else {
+                        alert('Error al guardar los datos de la empresa.');
+                    }
+                } catch (error) {
+                    console.error('Error saving company data:', error);
+                    alert('Error al guardar los datos de la empresa.');
+                }
+            } else {
+                // For personal investment, this button shouldn't be visible, but just in case
+                console.warn('Continue button clicked for personal investment type');
             }
         });
     }
@@ -564,11 +752,53 @@ document.addEventListener('DOMContentLoaded', function() {
         addressInput.addEventListener('input', toggleNextPersonalData);
     }
 
+    // Event listeners para campos de empresa
+    const companyNameInput = document.getElementById('company_name');
+    if (companyNameInput) {
+        companyNameInput.addEventListener('input', toggleNextCompanyData);
+    }
+    
+    const companyRegistrationInput = document.getElementById('company_registration');
+    if (companyRegistrationInput) {
+        companyRegistrationInput.addEventListener('input', toggleNextCompanyData);
+    }
+    
+    const companyPositionInput = document.getElementById('company_position');
+    if (companyPositionInput) {
+        companyPositionInput.addEventListener('input', toggleNextCompanyData);
+    }
+    
+    const companyAddressInput = document.getElementById('company_address');
+    if (companyAddressInput) {
+        companyAddressInput.addEventListener('input', toggleNextCompanyData);
+    }
+    
+    const companyWalletAddressInput = document.getElementById('company_wallet_address');
+    if (companyWalletAddressInput) {
+        companyWalletAddressInput.addEventListener('input', toggleNextCompanyData);
+    }
+    
+    const companyIdentityProofInput = document.getElementById('company_identity_proof');
+    if (companyIdentityProofInput) {
+        companyIdentityProofInput.addEventListener('change', toggleNextCompanyData);
+    }
+    
+    const companyAddressProofInput = document.getElementById('company_address_proof');
+    if (companyAddressProofInput) {
+        companyAddressProofInput.addEventListener('change', toggleNextCompanyData);
+    }
+    
+    const legalExistenceDocInput = document.getElementById('legal_existence_doc');
+    if (legalExistenceDocInput) {
+        legalExistenceDocInput.addEventListener('change', toggleNextCompanyData);
+    }
+
     // Inicializar botones next
     toggleNextButton('semilla_commitment');
     toggleNextButton('confidentiality');
     toggleNextPersonalData();
     toggleNextInvestmentType();
+    toggleNextCompanyData();
 
     // Validar campos iniciales
     validatePhone();
@@ -600,7 +830,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 return false;
             }
 
-            const investmentType = document.getElementById('investment_type').value;
+            const investmentType = document.getElementById('investment_type_hidden').value;
             if (investmentType === 'personal') {
                 const identityProof = document.getElementById('identity_proof');
                 const selfieWithId = document.getElementById('selfie_with_id');
@@ -639,6 +869,34 @@ document.addEventListener('DOMContentLoaded', function() {
                     e.preventDefault();
                     return false;
                 }
+                // UBO validation is now handled in step 6, not here
+            }
+        });
+    }
+
+    // Validación del formulario UBO
+    const uboForm = document.getElementById('kyc-form-ubo');
+    if (uboForm) {
+        uboForm.addEventListener('submit', function(e) {
+            const uboEntries = document.querySelectorAll('.ubo-entry');
+            if (uboEntries.length === 0) {
+                alert('Debe agregar al menos un Beneficiario Final (UBO).');
+                e.preventDefault();
+                return false;
+            }
+            let hasValidUbo = false;
+            uboEntries.forEach(entry => {
+                const name = entry.querySelector('input[name^="ubo_name_"]').value.trim();
+                const email = entry.querySelector('input[name^="ubo_email_"]').value.trim();
+                const percentage = entry.querySelector('input[name^="ubo_percentage_"]').value;
+                if (name && email && percentage) {
+                    hasValidUbo = true;
+                }
+            });
+            if (!hasValidUbo) {
+                alert('Debe completar al menos un Beneficiario Final (UBO) con nombre, email y porcentaje.');
+                e.preventDefault();
+                return false;
             }
         });
     }

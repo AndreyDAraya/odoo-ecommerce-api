@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="step_specific_data_template" name="Step Specific Data Template">
+    <template id="personal_fields_template" name="Personal Fields Template">
         <div id="step-specific-data" class="wizard-step d-none">
+
             <form action="/my/kyc/submit" method="post" enctype="multipart/form-data" id="kyc-form">
                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
-                <input type="hidden" name="investment_type" id="investment_type_hidden" value="" />
-                <div class="kyc-card" id="personal-fields" style="display:none">
+                <input type="hidden" name="investment_type" id="investment_type_hidden"
+                    value="personal" />
+                <div class="kyc-card" id="personal-fields">
                     <div class="step-header">
                         <h2 class="step-title">Documentos Personales</h2>
                         <p class="step-description">Suba los documentos requeridos.</p>
@@ -51,7 +53,34 @@
                             name="personal_comments" t-att-value="kyc_record.personal_comments" />
                     </div>
                 </div>
-                <div class="kyc-card" id="company-fields" style="display:none">
+                <div class="btn-group">
+                    <button type="button" class="btn-modern btn-secondary" id="prev-specific-data">
+                        <svg style="width:20px;height:20px" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        Anterior </button>
+                    <button type="submit" class="btn-modern btn-success" id="submit-btn">Enviar
+                        Información <svg style="width:20px;height:20px" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M5 13l4 4L19 7" />
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </template>
+    <template id="company_fields_template" name="Company Fields Template">
+        <div id="step-specific-data-company" class="wizard-step d-none">
+
+            <form action="/my/kyc/save_company_data" method="post" enctype="multipart/form-data"
+                id="kyc-form-company">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
+                <input type="hidden" name="investment_type" id="investment_type_hidden"
+                    value="company" />
+                <div class="kyc-card" id="company-fields">
                     <div class="step-header">
                         <h2 class="step-title">Documentos Empresariales</h2>
                         <p class="step-description">Suba los documentos de su empresa.</p>
@@ -89,7 +118,8 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="company_identity_proof">Comprobante de
-                            Identidad<t t-if="not kyc_record.company_identity_proof_filename"> *</t></label>
+                            Identidad<t
+                                t-if="not kyc_record.company_identity_proof_filename"> *</t></label>
                         <input type="file" class="form-control" id="company_identity_proof"
                             name="company_identity_proof" accept="image/*,application/pdf" />
                         <t t-if="kyc_record.company_identity_proof_filename">
@@ -99,7 +129,8 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="company_address_proof">Comprobante de
-                            Domicilio<t t-if="not kyc_record.company_address_proof_filename"> *</t></label>
+                            Domicilio<t
+                                t-if="not kyc_record.company_address_proof_filename"> *</t></label>
                         <input type="file" class="form-control" id="company_address_proof"
                             name="company_address_proof" accept="image/*,application/pdf" />
                         <t t-if="kyc_record.company_address_proof_filename">
@@ -128,14 +159,6 @@
                         <input type="text" class="form-control" id="company_comments"
                             name="company_comments" t-att-value="kyc_record.company_comments" />
                     </div>
-                    <div class="form-group">
-                        <h5 style="font-weight:700;margin-bottom:1rem">Beneficiarios Finales (UBO)</h5>
-                        <p class="form-text" style="margin-bottom:1.5rem">Agregue todos los UBO con
-                            participación mayor al 10%.</p>
-                        <div id="ubo-container"></div>
-                        <button type="button" class="btn-modern btn-secondary" id="add-ubo"
-                            style="margin-top:1rem">+ Agregar UBO</button>
-                    </div>
                 </div>
                 <div class="btn-group">
                     <button type="button" class="btn-modern btn-secondary" id="prev-specific-data">
@@ -145,15 +168,19 @@
                                 d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                         </svg>
                         Anterior </button>
-                    <button type="submit" class="btn-modern btn-success" id="submit-btn">Enviar
-                        Información <svg style="width:20px;height:20px" fill="none"
-                            stroke="currentColor" viewBox="0 0 24 24">
+                    <button type="button" class="btn-modern btn-primary" id="next-specific-data"
+                        disabled="disabled">Continuar <svg style="width:20px;height:20px"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M5 13l4 4L19 7" />
+                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
                     </button>
                 </div>
             </form>
         </div>
+    </template>
+    <template id="step_specific_data_template" name="Step Specific Data Template">
+        <t t-call="ada_semilla_kyc.personal_fields_template" />
+        <t t-call="ada_semilla_kyc.company_fields_template" />
     </template>
 </odoo>

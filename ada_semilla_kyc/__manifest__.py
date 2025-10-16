@@ -22,6 +22,7 @@
         'views/steps/step_personal_data.xml',
         'views/steps/step_investment_type.xml',
         'views/steps/step_specific_data.xml',
+        'views/steps/step_ubo.xml',
         'views/templates/kyc_state_template.xml',
         'views/templates/kyc_submitted_template.xml',
         'views/menu_web.xml',

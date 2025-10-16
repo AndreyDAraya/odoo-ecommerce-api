@@ -142,24 +142,26 @@ class KycPortal(http.Controller):
                 company_fields['legal_existence_doc_filename'] = processed['filename']
             kyc_record.write(company_fields)
 
-            # Eliminar UBOs existentes y crear los nuevos del post
-            kyc_record.ubo_ids.unlink()
-            ubos_created = False
-            for key, value in post.items():
-                if key.startswith('ubo_name_') and value:
-                    index = key.split('_')[-1]
-                    email_key = f'ubo_email_{index}'
-                    percentage_key = f'ubo_percentage_{index}'
-                    if post.get(email_key) and post.get(percentage_key):
-                        kyc_record.env['kyc.ubo'].create({
-                            'kyc_id': kyc_record.id,
-                            'name': value,
-                            'email': post[email_key],
-                            'ownership_percentage': float(post[percentage_key]),
-                        })
-                        ubos_created = True
-            if not ubos_created:
-                raise ValidationError('Debe proporcionar al menos un Beneficiario Final con participación mayor al 10% para inversión empresarial.')
+            # Procesar UBOs desde el paso 6 si se enviaron
+            if any(key.startswith('ubo_name_') for key in post.keys()):
+                # Eliminar UBOs existentes y crear los nuevos del post
+                kyc_record.ubo_ids.unlink()
+                ubos_created = False
+                for key, value in post.items():
+                    if key.startswith('ubo_name_') and value:
+                        index = key.split('_')[-1]
+                        email_key = f'ubo_email_{index}'
+                        percentage_key = f'ubo_percentage_{index}'
+                        if post.get(email_key) and post.get(percentage_key):
+                            kyc_record.env['kyc.ubo'].create({
+                                'kyc_id': kyc_record.id,
+                                'name': value,
+                                'email': post[email_key],
+                                'ownership_percentage': float(post[percentage_key]),
+                            })
+                            ubos_created = True
+                if not ubos_created:
+                    raise ValidationError('Debe proporcionar al menos un Beneficiario Final con participación mayor al 10% para inversión empresarial.')
 
         # Aceptaciones legales ya guardadas, validar desde DB
         if not kyc_record.accepted_semilla_commitment or not kyc_record.accepted_confidentiality:
@@ -219,6 +221,121 @@ class KycPortal(http.Controller):
         if not kyc_record:
             kyc_record = request.env['kyc.kyc'].create({'user_id': request.env.uid})
         kyc_record.write({'investment_type': investment_type})
+        return request.make_response('{"success": true}', headers=[('Content-Type', 'application/json')])
+
+    @http.route('/my/kyc/save_ubos', type='http', auth='user', methods=['POST'], csrf=False)
+    def save_ubos(self):
+        data = request.httprequest.get_json()
+        ubos = data.get('ubos', [])
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.env.uid)], limit=1)
+        if not kyc_record:
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.env.uid})
+
+        # Eliminar UBOs existentes
+        kyc_record.ubo_ids.unlink()
+
+        # Crear nuevos UBOs
+        for ubo_data in ubos:
+            if ubo_data.get('name') and ubo_data.get('email') and ubo_data.get('percentage'):
+                kyc_record.env['kyc.ubo'].create({
+                    'kyc_id': kyc_record.id,
+                    'name': ubo_data['name'],
+                    'email': ubo_data['email'],
+                    'ownership_percentage': float(ubo_data['percentage']),
+                })
+
+        return request.make_response('{"success": true}', headers=[('Content-Type', 'application/json')])
+
+    @http.route('/my/kyc/submit_ubos', type='http', auth='user', website=True, methods=['POST'], csrf=False)
+    def submit_ubos(self, **post):
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.env.uid)], limit=1)
+        if not kyc_record:
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.env.uid})
+
+        # Validar que el estado permita envío
+        if kyc_record.state != 'draft':
+            raise ValidationError('No se puede enviar la solicitud en este estado. El formulario debe estar en modo borrador.')
+
+        # Validar que investment_type sea company
+        investment_type = kyc_record.investment_type
+        if investment_type != 'company':
+            raise ValidationError('Esta ruta solo es válida para inversiones empresariales.')
+
+        # Eliminar UBOs existentes y crear los nuevos del post
+        kyc_record.ubo_ids.unlink()
+        ubos_created = False
+        for key, value in post.items():
+            if key.startswith('ubo_name_') and value:
+                index = key.split('_')[-1]
+                email_key = f'ubo_email_{index}'
+                percentage_key = f'ubo_percentage_{index}'
+                if post.get(email_key) and post.get(percentage_key):
+                    kyc_record.env['kyc.ubo'].create({
+                        'kyc_id': kyc_record.id,
+                        'name': value,
+                        'email': post[email_key],
+                        'ownership_percentage': float(post[percentage_key]),
+                    })
+                    ubos_created = True
+        if not ubos_created:
+            raise ValidationError('Debe proporcionar al menos un Beneficiario Final con participación mayor al 10%.')
+
+        # Cambiar estado a submitted
+        kyc_record.action_submit()
+
+        return request.render('ada_semilla_kyc.kyc_submitted_template', {
+            'message': 'Su solicitud KYC ha sido enviada exitosamente para revisión.'
+        })
+
+    @http.route('/my/kyc/save_company_data', type='http', auth='user', methods=['POST'], csrf=False)
+    def save_company_data(self):
+        kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.env.uid)], limit=1)
+        if not kyc_record:
+            kyc_record = request.env['kyc.kyc'].create({'user_id': request.env.uid})
+
+        # Handle both JSON and FormData
+        if request.httprequest.content_type.startswith('multipart/form-data'):
+            # Handle FormData
+            company_fields = {
+                'company_name': request.httprequest.form.get('company_name'),
+                'company_registration': request.httprequest.form.get('company_registration'),
+                'company_position': request.httprequest.form.get('company_position'),
+                'company_website': request.httprequest.form.get('company_website'),
+                'company_address': request.httprequest.form.get('company_address'),
+                'company_wallet_address': request.httprequest.form.get('company_wallet_address'),
+                'company_comments': request.httprequest.form.get('company_comments'),
+            }
+
+            # Process files
+            if request.httprequest.files.get('company_identity_proof'):
+                processed = self._process_file(request.httprequest.files.get('company_identity_proof'))
+                company_fields['company_identity_proof'] = processed['data']
+                company_fields['company_identity_proof_filename'] = processed['filename']
+
+            if request.httprequest.files.get('company_address_proof'):
+                processed = self._process_file(request.httprequest.files.get('company_address_proof'))
+                company_fields['company_address_proof'] = processed['data']
+                company_fields['company_address_proof_filename'] = processed['filename']
+
+            if request.httprequest.files.get('legal_existence_doc'):
+                processed = self._process_file(request.httprequest.files.get('legal_existence_doc'))
+                company_fields['legal_existence_doc'] = processed['data']
+                company_fields['legal_existence_doc_filename'] = processed['filename']
+        else:
+            # Handle JSON (fallback)
+            data = request.httprequest.get_json()
+            company_fields = {
+                'company_name': data.get('company_name'),
+                'company_registration': data.get('company_registration'),
+                'company_position': data.get('company_position'),
+                'company_website': data.get('company_website'),
+                'company_address': data.get('company_address'),
+                'company_wallet_address': data.get('company_wallet_address'),
+                'company_comments': data.get('company_comments'),
+            }
+
+        kyc_record.write(company_fields)
+
         return request.make_response('{"success": true}', headers=[('Content-Type', 'application/json')])
 
     @http.route('/my/kyc/reset_to_draft', type='http', auth='user', website=True)
