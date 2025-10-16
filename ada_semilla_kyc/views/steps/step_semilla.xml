@@ -4,25 +4,26 @@
         <div id="step-semilla" class="wizard-step">
             <div class="kyc-card">
                 <div class="step-header">
-                    <h2 class="step-title">Valores y Compromiso de Semilla</h2>
-                    <p class="step-description">Lea y acepte nuestros valores fundamentales.</p>
+                    <h2 class="step-title">Semilla Values and Commitment</h2>
+                    <p class="step-description">Read and accept our fundamental values.</p>
                 </div>
                 <div class="content-box">
-                    <p>En Semilla, nos comprometemos con la transparencia, innovación y el
-                        desarrollo sostenible. Nuestros inversores son socios estratégicos que
-                        comparten nuestra visión de crear un futuro mejor.</p>
-                    <p>Al aceptar estos valores, usted se compromete a mantener los más altos
-                        estándares de ética profesional.</p>
+                    <p>At Semilla, we are committed to transparency, innovation, and sustainable
+                        development. Our investors are strategic partners who share our vision
+                        of creating a better future.</p>
+                    <p>By accepting these values, you commit to maintaining the highest standards
+                        of professional ethics.</p>
                 </div>
                 <div class="checkbox-card">
                     <input type="checkbox" id="accepted_semilla_commitment"
                         t-att-checked="'checked' if kyc_record.accepted_semilla_commitment else None" />
-                    <label for="accepted_semilla_commitment">Acepto los Valores, Cualidades y
-                        Compromiso de Semilla.</label>
+                    <label for="accepted_semilla_commitment">I accept Semilla's Values, Qualities
+                        and
+                        Commitment.</label>
                 </div>
                 <div class="btn-group">
                     <button type="button" class="btn-modern btn-primary"
-                        id="next-semilla_commitment" disabled="disabled">Continuar <svg
+                        id="next-semilla_commitment" disabled="disabled">Continue <svg
                             style="width:20px;height:20px" fill="none" stroke="currentColor"
                             viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

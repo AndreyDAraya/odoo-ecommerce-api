@@ -33,8 +33,6 @@
                     domain="[('investment_type', '=', 'personal')]" />
                 <filter string="Company Investment" name="company"
                     domain="[('investment_type', '=', 'company')]" />
-
-
             </search>
         </field>
     </record>

@@ -8,37 +8,37 @@ class Kyc(models.Model):
     _order = 'submission_date desc'
     _inherit = ['kyc.personal.mixin', 'kyc.company.mixin']
 
-    # Campos comunes
-    name = fields.Char(string='Nombre Completo')
-    birth_date = fields.Date(string='Fecha de Nacimiento')
-    marital_status = fields.Selection(MARITAL_STATUS_SELECTION, string='Estado Civil')
-    profession = fields.Char(string='Profesión')
-    phone = fields.Char(string='Número de Teléfono')
-    email = fields.Char(string='Correo Electrónico')
-    id_type = fields.Selection(ID_TYPE_SELECTION, string='Tipo de Identificación')
-    id_number = fields.Char(string='Número de Identificación')
-    address = fields.Text(string='Domicilio')
+    # Common fields
+    name = fields.Char(string='Full Name')
+    birth_date = fields.Date(string='Birth Date')
+    marital_status = fields.Selection(MARITAL_STATUS_SELECTION, string='Marital Status')
+    profession = fields.Char(string='Profession')
+    phone = fields.Char(string='Phone Number')
+    email = fields.Char(string='Email Address')
+    id_type = fields.Selection(ID_TYPE_SELECTION, string='ID Type')
+    id_number = fields.Char(string='ID Number')
+    address = fields.Text(string='Address')
 
-    # Tipo de inversión
-    investment_type = fields.Selection(INVESTMENT_TYPE_SELECTION, string='Tipo de Inversión')
+    # Investment type
+    investment_type = fields.Selection(INVESTMENT_TYPE_SELECTION, string='Investment Type')
 
-    # Aceptaciones Legales
+    # Legal acceptances
     accepted_semilla_commitment = fields.Boolean(
-        string='Acepto los Valores, Cualidades y Compromiso de Semilla',
-        help='Aceptación electrónica de los términos de Semilla',
+        string='I accept SEMILLA Values, Qualities and Commitment',
+        help='Electronic acceptance of SEMILLA terms',
         default=False
     )
     accepted_confidentiality = fields.Boolean(
-        string='Acepto el Acuerdo de Confidencialidad',
-        help='Aceptación del acuerdo de no divulgación',
+        string='I accept the Confidentiality Agreement',
+        help='Acceptance of the non-disclosure agreement',
         default=False
     )
 
-    # Estado y metadatos
-    state = fields.Selection(STATE_SELECTION, string='Estado', default='draft')
-    rejection_reason = fields.Text(string='Motivo del Rechazo', readonly=True)
-    user_id = fields.Many2one('res.users', string='Usuario', default=lambda self: self.env.user)
-    submission_date = fields.Datetime(string='Fecha de Envío', readonly=True)
+    # State and metadata
+    state = fields.Selection(STATE_SELECTION, string='State', default='draft')
+    rejection_reason = fields.Text(string='Rejection Reason', readonly=True)
+    user_id = fields.Many2one('res.users', string='User', default=lambda self: self.env.user)
+    submission_date = fields.Datetime(string='Submission Date', readonly=True)
 
     @api.constrains('email')
     def _check_email(self):

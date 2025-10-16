@@ -5,15 +5,15 @@ class KycPersonalMixin(models.AbstractModel):
     _name = 'kyc.personal.mixin'
     _description = 'Mixin for Personal Investment KYC Fields'
 
-    # Campos para inversión personal
-    identity_proof = fields.Binary(string='Comprobante de Identidad')
+    # Personal investment fields
+    identity_proof = fields.Binary(string='Identity Proof')
     identity_proof_filename = fields.Char()
-    selfie_with_id = fields.Binary(string='Selfie con Documento')
+    selfie_with_id = fields.Binary(string='Selfie with ID')
     selfie_with_id_filename = fields.Char()
-    address_proof = fields.Binary(string='Comprobante de Domicilio')
+    address_proof = fields.Binary(string='Address Proof')
     address_proof_filename = fields.Char()
-    wallet_address = fields.Char(string='Address Wallet')
-    personal_comments = fields.Text(string='Comentarios')
+    wallet_address = fields.Char(string='Wallet Address')
+    personal_comments = fields.Text(string='Comments')
 
     @api.constrains('wallet_address')
     def _check_wallet_unique(self):

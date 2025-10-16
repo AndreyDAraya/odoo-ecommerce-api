@@ -4,81 +4,81 @@
         <div id="step-personal-data" class="wizard-step d-none">
             <div class="kyc-card">
                 <div class="step-header">
-                    <h2 class="step-title">Datos Personales</h2>
-                    <p class="step-description">Proporcione su información personal.</p>
+                    <h2 class="step-title">Personal Data</h2>
+                    <p class="step-description">Provide your personal information.</p>
                 </div>
                 <div class="row">
                     <div class="col-md-6 form-group">
-                        <label class="form-label" for="name">Nombre Completo *</label>
+                        <label class="form-label" for="name">Full Name *</label>
                         <input type="text" class="form-control" id="name" name="name"
                             t-att-value="kyc_record.name" required="required" />
-                        <small class="form-text">Nombre como aparece en su documento.</small>
+                        <small class="form-text">Name as it appears on your document.</small>
                     </div>
                     <div class="col-md-6 form-group">
-                        <label class="form-label" for="birth_date">Fecha de Nacimiento</label>
+                        <label class="form-label" for="birth_date">Date of Birth</label>
                         <input type="date" class="form-control" id="birth_date" name="birth_date"
                             t-att-value="kyc_record.birth_date" />
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 form-group">
-                        <label class="form-label" for="marital_status">Estado Civil</label>
+                        <label class="form-label" for="marital_status">Marital Status</label>
                         <select class="form-select" id="marital_status" name="marital_status">
-                            <option value="">Seleccione...</option>
+                            <option value="">Select...</option>
                             <option value="single"
                                 t-att-selected="'selected' if kyc_record.marital_status=='single' else None">
-                                Soltero</option>
+                                Single</option>
                             <option value="married"
                                 t-att-selected="'selected' if kyc_record.marital_status=='married' else None">
-                                Casado</option>
+                                Married</option>
                             <option value="divorced"
                                 t-att-selected="'selected' if kyc_record.marital_status=='divorced' else None">
-                                Divorciado</option>
+                                Divorced</option>
                             <option value="widowed"
                                 t-att-selected="'selected' if kyc_record.marital_status=='widowed' else None">
-                                Viudo</option>
+                                Widowed</option>
                         </select>
                     </div>
                     <div class="col-md-6 form-group">
-                        <label class="form-label" for="profession">Profesión</label>
+                        <label class="form-label" for="profession">Profession</label>
                         <input type="text" class="form-control" id="profession" name="profession"
                             t-att-value="kyc_record.profession" />
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 form-group">
-                        <label class="form-label" for="phone">Teléfono</label>
+                        <label class="form-label" for="phone">Phone</label>
                         <input type="tel" class="form-control" id="phone" name="phone"
                             t-att-value="kyc_record.phone" />
-                        <small class="form-text">Ej: +506 8888-8888</small>
+                        <small class="form-text">E.g: +506 8888-8888</small>
                     </div>
                     <div class="col-md-6 form-group">
-                        <label class="form-label" for="email">Correo Electrónico *</label>
+                        <label class="form-label" for="email">Email *</label>
                         <input type="email" class="form-control" id="email" name="email"
                             t-att-value="kyc_record.email" required="required" />
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 form-group">
-                        <label class="form-label" for="id_type">Tipo de Identificación</label>
+                        <label class="form-label" for="id_type">Identification Type</label>
                         <select class="form-select" id="id_type" name="id_type">
                             <option value="">Seleccione...</option>
                             <option value="cedula"
                                 t-att-selected="'selected' if kyc_record.id_type=='cedula' else None">
-                                Cédula</option>
+                                ID Card</option>
                             <option value="pasaporte"
                                 t-att-selected="'selected' if kyc_record.id_type=='pasaporte' else None">
-                                Pasaporte</option>
+                                Passport</option>
                         </select>
                     </div>
                     <div class="col-md-6 form-group">
-                        <label class="form-label" for="id_number">Número de Identificación</label>
+                        <label class="form-label" for="id_number">Identification Number</label>
                         <input type="text" class="form-control" id="id_number" name="id_number"
                             t-att-value="kyc_record.id_number" />
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="address">Domicilio</label>
+                    <label class="form-label" for="address">Address</label>
                     <input type="text" class="form-control" id="address" name="address"
                         t-att-value="kyc_record.address" />
                 </div>
@@ -89,9 +89,9 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                         </svg>
-                        Anterior </button>
+                        Previous </button>
                     <button type="button" class="btn-modern btn-primary" id="next-personal-data">
-                        Continuar <svg style="width:20px;height:20px" fill="none"
+                        Continue <svg style="width:20px;height:20px" fill="none"
                             stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M14 5l7 7m0 0l-7 7m7-7H3" />

@@ -4,8 +4,8 @@
         <div id="step-investment-type" class="wizard-step d-none">
             <div class="kyc-card">
                 <div class="step-header">
-                    <h2 class="step-title">Tipo de Inversión</h2>
-                    <p class="step-description">Seleccione cómo desea invertir.</p>
+                    <h2 class="step-title">Investment Type</h2>
+                    <p class="step-description">Select how you want to invest.</p>
                 </div>
                 <div class="investment-options">
                     <div class="investment-card" onclick="selectInvestment('personal')">
@@ -17,7 +17,7 @@
                             style="cursor:pointer;width:100%;display:flex;flex-direction:column;align-items:center;">
                             <div class="investment-icon">👤</div>
                             <div class="investment-title">Personal</div>
-                            <div class="investment-desc">Inversión a título personal</div>
+                            <div class="investment-desc">Personal investment</div>
                         </label>
                     </div>
                     <div class="investment-card" onclick="selectInvestment('company')">
@@ -28,8 +28,8 @@
                         <label for="investment_company"
                             style="cursor:pointer;width:100%;display:flex;flex-direction:column;align-items:center;">
                             <div class="investment-icon">🏢</div>
-                            <div class="investment-title">Empresa</div>
-                            <div class="investment-desc">Inversión a través de una empresa</div>
+                            <div class="investment-title">Company</div>
+                            <div class="investment-desc">Investment through a company</div>
                         </label>
                     </div>
                 </div>
@@ -40,9 +40,9 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                         </svg>
-                        Anterior </button>
+                        Previous </button>
                     <button type="button" class="btn-modern btn-primary" id="next-investment-type"
-                        disabled="disabled">Continuar <svg style="width:20px;height:20px"
+                        disabled="disabled">Continue <svg style="width:20px;height:20px"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M14 5l7 7m0 0l-7 7m7-7H3" />

@@ -1,25 +1,25 @@
 # Constants for KYC module selections
 
 MARITAL_STATUS_SELECTION = [
-    ('single', 'Soltero'),
-    ('married', 'Casado'),
-    ('divorced', 'Divorciado'),
-    ('widowed', 'Viudo')
+    ('single', 'Single'),
+    ('married', 'Married'),
+    ('divorced', 'Divorced'),
+    ('widowed', 'Widowed')
 ]
 
 ID_TYPE_SELECTION = [
-    ('cedula', 'Cédula'),
-    ('pasaporte', 'Pasaporte')
+    ('cedula', 'ID Card'),
+    ('pasaporte', 'Passport')
 ]
 
 INVESTMENT_TYPE_SELECTION = [
     ('personal', 'Personal'),
-    ('company', 'Empresa')
+    ('company', 'Company')
 ]
 
 STATE_SELECTION = [
-    ('draft', 'Borrador'),
-    ('submitted', 'Enviado'),
-    ('approved', 'Aprobado'),
-    ('rejected', 'Rechazado')
+    ('draft', 'Draft'),
+    ('submitted', 'Submitted'),
+    ('approved', 'Approved'),
+    ('rejected', 'Rejected')
 ]

@@ -5,23 +5,23 @@ class KycCompanyMixin(models.AbstractModel):
     _name = 'kyc.company.mixin'
     _description = 'Mixin for Company Investment KYC Fields'
 
-    # Campos para inversión empresarial
-    company_name = fields.Char(string='Nombre de la Empresa')
-    company_registration = fields.Char(string='Número de Registro')
-    company_position = fields.Char(string='Cargo en la Empresa')
-    company_website = fields.Char(string='Sitio Web de la Empresa')
-    company_address = fields.Text(string='Domicilio de la Empresa')
-    company_identity_proof = fields.Binary(string='Comprobante de Identidad de la Empresa')
+    # Company investment fields
+    company_name = fields.Char(string='Company Name')
+    company_registration = fields.Char(string='Registration Number')
+    company_position = fields.Char(string='Position in Company')
+    company_website = fields.Char(string='Company Website')
+    company_address = fields.Text(string='Company Address')
+    company_identity_proof = fields.Binary(string='Company Identity Proof')
     company_identity_proof_filename = fields.Char()
-    company_address_proof = fields.Binary(string='Comprobante de Domicilio de la Empresa')
+    company_address_proof = fields.Binary(string='Company Address Proof')
     company_address_proof_filename = fields.Char()
-    legal_existence_doc = fields.Binary(string='Documento de Existencia Legal')
+    legal_existence_doc = fields.Binary(string='Legal Existence Document')
     legal_existence_doc_filename = fields.Char()
-    company_wallet_address = fields.Char(string='Dirección Wallet de la Empresa')
-    company_comments = fields.Text(string='Comentarios de la Empresa')
+    company_wallet_address = fields.Char(string='Company Wallet Address')
+    company_comments = fields.Text(string='Company Comments')
 
     # Ultimate Beneficial Owners
-    ubo_ids = fields.One2many('kyc.ubo', 'kyc_id', string='Beneficiarios Finales')
+    ubo_ids = fields.One2many('kyc.ubo', 'kyc_id', string='Ultimate Beneficial Owners')
 
     @api.constrains('company_wallet_address')
     def _check_company_wallet_unique(self):

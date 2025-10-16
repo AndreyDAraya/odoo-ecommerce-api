@@ -7,9 +7,9 @@ class KycUbo(models.Model):
     _order = 'name'
 
     kyc_id = fields.Many2one('kyc.kyc', string='KYC Application', required=True, ondelete='cascade')
-    name = fields.Char(string='Nombre Completo', required=True)
-    email = fields.Char(string='Correo Electrónico')
-    ownership_percentage = fields.Float(string='Porcentaje de Propiedad', required=True)
+    name = fields.Char(string='Full Name', required=True)
+    email = fields.Char(string='Email Address')
+    ownership_percentage = fields.Float(string='Ownership Percentage', required=True)
 
     @api.constrains('ownership_percentage')
     def _check_ownership_percentage(self):

@@ -36,7 +36,7 @@
                                         <field name="name" />
                                     </strong>
                                     <div class="o_kanban_record_subtitle text-muted small mt-1">
-                                        <i class="fa fa-envelope-o me-1" />
+                                        <i class="fa fa-envelope-o me-1" title="Email" />
                                         <field name="email" />
                                     </div>
                                 </div>
@@ -91,7 +91,7 @@
                             <!-- Footer -->
                             <div class="o_kanban_record_bottom">
                                 <div class="oe_kanban_bottom_left text-muted small">
-                                    <i class="fa fa-clock-o me-1" />
+                                    <i class="fa fa-clock-o me-1" title="Date" />
                                     <field name="submission_date" widget="date" />
                                 </div>
                             </div>

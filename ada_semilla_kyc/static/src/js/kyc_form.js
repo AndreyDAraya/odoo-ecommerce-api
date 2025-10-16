@@ -14,7 +14,7 @@ window.selectInvestment = function(value) {
     toggleNextInvestmentType();
 };
 
-// Función para crear entrada UBO
+// Function to create UBO entry
 function createUBOEntry(index) {
     const uboDiv = document.createElement('div');
     uboDiv.className = 'ubo-entry mb-4 border p-3 rounded';
@@ -22,25 +22,25 @@ function createUBOEntry(index) {
     uboDiv.innerHTML = `
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h6 class="mb-0">UBO ${index + 1}</h6>
-            <button type="button" class="btn btn-sm btn-danger remove-ubo" data-index="${index}">Eliminar</button>
+            <button type="button" class="btn btn-sm btn-danger remove-ubo" data-index="${index}">Remove</button>
         </div>
         <div class="mb-3">
-            <label for="ubo_name_${index}" class="form-label">Nombre del UBO *</label>
+            <label for="ubo_name_${index}" class="form-label">UBO Name *</label>
             <input type="text" class="form-control" name="ubo_name_${index}" id="ubo_name_${index}" required="required"/>
         </div>
         <div class="mb-3">
-            <label for="ubo_email_${index}" class="form-label">Correo Electrónico del UBO *</label>
+            <label for="ubo_email_${index}" class="form-label">UBO Email *</label>
             <input type="email" class="form-control" name="ubo_email_${index}" id="ubo_email_${index}" required="required"/>
         </div>
         <div class="mb-3">
-            <label for="ubo_percentage_${index}" class="form-label">Porcentaje de Propiedad *</label>
+            <label for="ubo_percentage_${index}" class="form-label">Ownership Percentage *</label>
             <input type="number" class="form-control" name="ubo_percentage_${index}" id="ubo_percentage_${index}" min="0" max="100" required="required"/>
         </div>
     `;
     return uboDiv;
 }
 
-// Función para agregar UBO
+// Function to add UBO
 function addUBO() {
     const container = document.getElementById('ubo-container');
     if (!container) return;
@@ -49,18 +49,18 @@ function addUBO() {
     container.appendChild(uboEntry);
 }
 
-// Función para remover UBO
+// Function to remove UBO
 function removeUBO(index) {
     const uboEntry = document.querySelector(`.ubo-entry[data-index="${index}"]`);
     if (uboEntry) {
         uboEntry.remove();
-        // Reindexar los restantes
+        // Reindex the remaining
         const entries = document.querySelectorAll('.ubo-entry');
         entries.forEach((entry, i) => {
             entry.setAttribute('data-index', i);
             entry.querySelector('h6').textContent = `UBO ${i + 1}`;
             entry.querySelector('.remove-ubo').setAttribute('data-index', i);
-            // Actualizar IDs y names
+            // Update IDs and names
             const inputs = entry.querySelectorAll('input');
             inputs.forEach(input => {
                 const name = input.name.replace(/\d+$/, i);
@@ -74,21 +74,21 @@ function removeUBO(index) {
     }
 }
 
-// Función para alternar campos basados en tipo de inversión
+// Function to toggle fields based on investment type
 function toggleInvestmentType() {
     const investmentType = document.querySelector('input[name="investment_type"]:checked')?.value;
     const personalFields = document.getElementById('personal-fields');
     const companyFields = document.getElementById('company-fields');
 
-    // Campos personales
+    // Personal fields
     const personalInputs = ['identity_proof', 'selfie_with_id', 'address_proof', 'wallet_address'];
-    // Campos empresariales
+    // Company fields
     const companyInputs = ['company_name', 'company_registration', 'company_position', 'company_address', 'company_identity_proof', 'company_address_proof', 'legal_existence_doc', 'company_wallet_address'];
 
     if (investmentType === 'personal') {
         if (personalFields) personalFields.style.display = 'block';
         if (companyFields) companyFields.style.display = 'none';
-        // Agregar required a campos personales solo si no tienen archivo existente
+        // Add required to personal fields only if they don't have existing file
         personalInputs.forEach(id => {
             const el = document.getElementById(id);
             if (el) {
@@ -98,7 +98,7 @@ function toggleInvestmentType() {
                 el.required = !hasExistingFile;
             }
         });
-        // Quitar required de campos empresariales
+        // Remove required from company fields
         companyInputs.forEach(id => {
             const el = document.getElementById(id);
             if (el) el.required = false;
@@ -106,16 +106,16 @@ function toggleInvestmentType() {
     } else if (investmentType === 'company') {
         if (personalFields) personalFields.style.display = 'none';
         if (companyFields) companyFields.style.display = 'block';
-        // Quitar required de campos personales
+        // Remove required from personal fields
         personalInputs.forEach(id => {
             const el = document.getElementById(id);
             if (el) el.required = false;
         });
-        // Agregar required a campos empresariales solo si no tienen archivo existente
+        // Add required to company fields only if they don't have existing file
         companyInputs.forEach(id => {
             const el = document.getElementById(id);
             if (el) {
-                // Verificar si ya hay un archivo existente
+                // Check if there is already an existing file
                 const container = el.closest('.form-group');
                 const hasExistingFile = container && container.querySelector('small.form-text');
                 el.required = !hasExistingFile;
@@ -124,7 +124,7 @@ function toggleInvestmentType() {
     } else {
         if (personalFields) personalFields.style.display = 'none';
         if (companyFields) companyFields.style.display = 'none';
-        // Quitar required de todos
+        // Remove required from all
         personalInputs.concat(companyInputs).forEach(id => {
             const el = document.getElementById(id);
             if (el) el.required = false;
@@ -132,7 +132,7 @@ function toggleInvestmentType() {
     }
 }
 
-// Función para mostrar un paso del wizard
+// Function to show a wizard step
 function showStep(stepId) {
     const steps = document.querySelectorAll('.wizard-step');
     steps.forEach(step => {
@@ -143,11 +143,11 @@ function showStep(stepId) {
     if (step) {
         step.classList.remove('d-none');
     }
-    // Actualizar stepper
+    // Update stepper
     updateStepper(getStepNumber(stepId));
 }
 
-// Función para obtener el número del paso
+// Function to get the step number
 function getStepNumber(stepId) {
     const stepMap = {
         'step-semilla': 1,
@@ -161,7 +161,7 @@ function getStepNumber(stepId) {
     return stepMap[stepId] || 1;
 }
 
-// Función para actualizar el stepper
+// Function to update the stepper
 function updateStepper(currentStep) {
     const stepItems = document.querySelectorAll('.step-item');
     const progressFill = document.getElementById('progress-fill');
@@ -177,7 +177,7 @@ function updateStepper(currentStep) {
         } else if (stepNum === currentStep) {
             item.classList.add('active');
         }
-        // Mostrar/ocultar paso 6 basado en tipo de inversión
+        // Show/hide step 6 based on investment type
         if (stepNum === 6) {
             item.style.display = investmentType === 'company' ? 'block' : 'none';
         }
@@ -188,7 +188,7 @@ function updateStepper(currentStep) {
     }
 }
 
-// Función para habilitar/deshabilitar botones next
+// Function to enable/disable next buttons
 function toggleNextButton(step) {
     const checkbox = document.getElementById(`accepted_${step}`);
     const button = document.getElementById(`next-${step}`);
@@ -197,7 +197,7 @@ function toggleNextButton(step) {
     }
 }
 
-// Función para validar campos personales
+// Function to validate personal fields
 function validatePersonalData() {
     const name = document.getElementById('name').value.trim();
     const email = document.getElementById('email').value.trim();
@@ -208,7 +208,7 @@ function validatePersonalData() {
     return name && email && phone && id_type && id_number && address;
 }
 
-// Función para habilitar/deshabilitar botón next-personal-data
+// Function to enable/disable next-personal-data button
 function toggleNextPersonalData() {
     const button = document.getElementById('next-personal-data');
     if (button) {
@@ -216,7 +216,7 @@ function toggleNextPersonalData() {
     }
 }
 
-// Función para habilitar/deshabilitar botón next-investment-type
+// Function to enable/disable next-investment-type button
 function toggleNextInvestmentType() {
     const radios = document.querySelectorAll('input[name="investment_type"]');
     const button = document.getElementById('next-investment-type');
@@ -229,7 +229,7 @@ function toggleNextInvestmentType() {
     }
 }
 
-// Función para validar datos de empresa
+// Function to validate company data
 function validateCompanyData() {
     const companyName = document.getElementById('company_name')?.value.trim();
     const companyRegistration = document.getElementById('company_registration')?.value.trim();
@@ -258,7 +258,7 @@ function validateCompanyData() {
            hasIdentityProof && hasAddressProof && hasLegalDoc;
 }
 
-// Función para habilitar/deshabilitar botón next-specific-data (company)
+// Function to enable/disable next-specific-data button (company)
 function toggleNextCompanyData() {
     const button = document.getElementById('next-specific-data');
     if (button) {
@@ -266,7 +266,7 @@ function toggleNextCompanyData() {
     }
 }
 
-// Función para guardar aceptación vía AJAX
+// Function to save acceptance via AJAX
 async function saveAcceptance(step, accepted) {
     try {
         const response = await fetch(`/my/kyc/save_${step}`, {
@@ -284,7 +284,7 @@ async function saveAcceptance(step, accepted) {
     }
 }
 
-// Función para guardar datos personales vía AJAX
+// Function to save personal data via AJAX
 async function savePersonalData() {
     const data = {
         name: document.getElementById('name').value,
@@ -313,7 +313,7 @@ async function savePersonalData() {
     }
 }
 
-// Función para guardar tipo de inversión vía AJAX
+// Function to save investment type via AJAX
 async function saveInvestmentType(investmentType) {
     try {
         const response = await fetch('/my/kyc/save_investment_type', {
@@ -331,7 +331,7 @@ async function saveInvestmentType(investmentType) {
     }
 }
 
-// Función para mostrar campos específicos basados en tipo de inversión
+// Function to show specific fields based on investment type
 function showSpecificFields(investmentType) {
     const personalFields = document.getElementById('step-specific-data');
     const companyFields = document.getElementById('step-specific-data-company');
@@ -358,18 +358,18 @@ function showSpecificFields(investmentType) {
     }
 }
 
-// Función para inicializar UBOs en el paso específico
+// Function to initialize UBOs in the specific step
 function initializeUBOs() {
     const uboContainer = document.getElementById('ubo-container');
     if (uboContainer && uboContainer.children.length === 0) {
-        // Solo inicializar si no hay UBOs ya creados
-        // Cargar UBOs existentes
+        // Only initialize if there are no UBOs already created
+        // Load existing UBOs
         const existingUbos = JSON.parse(uboContainer.dataset.ubos || '[]');
         console.log('Existing UBOs:', existingUbos); // Debug log
         existingUbos.forEach((ubo, index) => {
             const uboEntry = createUBOEntry(index);
             uboContainer.appendChild(uboEntry);
-            // Llenar los campos
+            // Fill the fields
             document.getElementById(`ubo_name_${index}`).value = ubo.name || '';
             document.getElementById(`ubo_email_${index}`).value = ubo.email || '';
             document.getElementById(`ubo_percentage_${index}`).value = ubo.percentage || '';
@@ -380,9 +380,9 @@ function initializeUBOs() {
     }
 }
 
-// Función para inicializar wizard basado en progreso
+// Function to initialize wizard based on progress
 function initializeWizard() {
-    // Verificar el progreso basado en los datos guardados
+    // Check progress based on saved data
     const semillaAccepted = document.getElementById('accepted_semilla_commitment').checked;
     const confidentialityAccepted = document.getElementById('accepted_confidentiality').checked;
     const name = document.getElementById('name').value.trim();
@@ -449,7 +449,7 @@ function initializeWizard() {
     }
 }
 
-// Función para crear div de error
+// Function to create error div
 function createErrorDiv(inputElement) {
     const errorDiv = document.createElement('div');
     errorDiv.className = 'text-danger small mt-1';
@@ -459,14 +459,14 @@ function createErrorDiv(inputElement) {
     return errorDiv;
 }
 
-// Función para validar teléfono
+// Function to validate phone
 function validatePhone() {
     const phoneInput = document.getElementById('phone');
     if (!phoneInput) return;
     const phone = phoneInput.value;
     const errorDiv = document.getElementById('phone-error') || createErrorDiv(phoneInput);
     if (phone && (phone.length < 6 || phone.length > 14)) {
-        errorDiv.textContent = 'El número de teléfono debe tener entre 6 y 14 dígitos.';
+        errorDiv.textContent = 'The phone number must have between 6 and 14 digits.';
         errorDiv.style.display = 'block';
         return false;
     } else {
@@ -475,7 +475,7 @@ function validatePhone() {
     }
 }
 
-// Función para validar email
+// Function to validate email
 function validateEmail() {
     const emailInput = document.getElementById('email');
     if (!emailInput) return;
@@ -483,7 +483,7 @@ function validateEmail() {
     const errorDiv = document.getElementById('email-error') || createErrorDiv(emailInput);
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (email && !emailRegex.test(email)) {
-        errorDiv.textContent = 'El correo electrónico debe tener un formato válido.';
+        errorDiv.textContent = 'The email must have a valid format.';
         errorDiv.style.display = 'block';
         return false;
     } else {
@@ -494,10 +494,10 @@ function validateEmail() {
 
 // Event listeners
 document.addEventListener('DOMContentLoaded', function() {
-    // Inicializar toggle
+    // Initialize toggle
     toggleInvestmentType();
 
-    // Listener para cambio de tipo de inversión
+    // Listener for investment type change
     const investmentRadios = document.querySelectorAll('input[name="investment_type"]');
     investmentRadios.forEach(radio => {
         radio.addEventListener('change', () => {
@@ -506,10 +506,10 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Inicializar wizard
+    // Initialize wizard
     initializeWizard();
 
-    // Inicializar UBOs cuando se llegue al paso UBO
+    // Initialize UBOs when reaching the UBO step
     const uboStep = document.getElementById('step-ubo');
     if (uboStep) {
         // Initialize UBOs immediately if step is already visible
@@ -528,7 +528,7 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(uboStep, { attributes: true });
     }
 
-    // Listeners para checkboxes en wizard
+    // Listeners for checkboxes in wizard
     const semillaCheckbox = document.getElementById('accepted_semilla_commitment');
     const confidentialityCheckbox = document.getElementById('accepted_confidentiality');
     if (semillaCheckbox) {
@@ -538,7 +538,7 @@ document.addEventListener('DOMContentLoaded', function() {
         confidentialityCheckbox.addEventListener('change', () => toggleNextButton('confidentiality'));
     }
 
-    // Listeners para botones prev
+    // Listeners for prev buttons
     const prevConfidentiality = document.getElementById('prev-confidentiality');
     if (prevConfidentiality) {
         prevConfidentiality.addEventListener('click', () => {
@@ -577,7 +577,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Listeners para botones next
+    // Listeners for next buttons
     const nextSemilla = document.getElementById('next-semilla_commitment');
     if (nextSemilla) {
         nextSemilla.addEventListener('click', async () => {
@@ -605,7 +605,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Listeners para nuevos pasos
+    // Listeners for new steps
     const nextPersonalData = document.getElementById('next-personal-data');
     if (nextPersonalData) {
         nextPersonalData.addEventListener('click', async () => {
@@ -680,11 +680,11 @@ document.addEventListener('DOMContentLoaded', function() {
                         showStep('step-ubo');
                         updateStepper(6);
                     } else {
-                        alert('Error al guardar los datos de la empresa.');
+                        alert('Error saving company data.');
                     }
                 } catch (error) {
                     console.error('Error saving company data:', error);
-                    alert('Error al guardar los datos de la empresa.');
+                    alert('Error saving company data.');
                 }
             } else {
                 // For personal investment, this button shouldn't be visible, but just in case
@@ -693,7 +693,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Listeners para validación en tiempo real
+    // Listeners for real-time validation
     const phoneInput = document.getElementById('phone');
     if (phoneInput) {
         phoneInput.addEventListener('input', validatePhone);
@@ -752,7 +752,7 @@ document.addEventListener('DOMContentLoaded', function() {
         addressInput.addEventListener('input', toggleNextPersonalData);
     }
 
-    // Event listeners para campos de empresa
+    // Event listeners for company fields
     const companyNameInput = document.getElementById('company_name');
     if (companyNameInput) {
         companyNameInput.addEventListener('input', toggleNextCompanyData);
@@ -793,24 +793,24 @@ document.addEventListener('DOMContentLoaded', function() {
         legalExistenceDocInput.addEventListener('change', toggleNextCompanyData);
     }
 
-    // Inicializar botones next
+    // Initialize next buttons
     toggleNextButton('semilla_commitment');
     toggleNextButton('confidentiality');
     toggleNextPersonalData();
     toggleNextInvestmentType();
     toggleNextCompanyData();
 
-    // Validar campos iniciales
+    // Validate initial fields
     validatePhone();
     validateEmail();
 
-    // Event listeners para UBO
+    // Event listeners for UBO
     const addUboBtn = document.getElementById('add-ubo');
     if (addUboBtn) {
         addUboBtn.addEventListener('click', addUBO);
     }
 
-    // Event delegation para remove UBO
+    // Event delegation for remove UBO
     document.addEventListener('click', function(e) {
         if (e.target.classList.contains('remove-ubo')) {
             const index = parseInt(e.target.getAttribute('data-index'));
@@ -818,7 +818,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // Validación de archivos en submit
+    // File validation on submit
     const form = document.getElementById('kyc-form');
     if (form) {
         form.addEventListener('submit', function(e) {
@@ -836,17 +836,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 const selfieWithId = document.getElementById('selfie_with_id');
                 const addressProof = document.getElementById('address_proof');
                 if (identityProof && identityProof.required && identityProof.files.length === 0) {
-                    alert('Debe seleccionar el comprobante de identidad.');
+                    alert('You must select the proof of identity.');
                     e.preventDefault();
                     return false;
                 }
                 if (selfieWithId && selfieWithId.required && selfieWithId.files.length === 0) {
-                    alert('Debe seleccionar el selfie con documento.');
+                    alert('You must select the selfie with ID.');
                     e.preventDefault();
                     return false;
                 }
                 if (addressProof && addressProof.required && addressProof.files.length === 0) {
-                    alert('Debe seleccionar el comprobante de domicilio.');
+                    alert('You must select the proof of address.');
                     e.preventDefault();
                     return false;
                 }
@@ -855,17 +855,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 const companyAddressProof = document.getElementById('company_address_proof');
                 const legalExistenceDoc = document.getElementById('legal_existence_doc');
                 if (companyIdentityProof && companyIdentityProof.required && companyIdentityProof.files.length === 0) {
-                    alert('Debe seleccionar el comprobante de identidad de la empresa.');
+                    alert('You must select the company proof of identity.');
                     e.preventDefault();
                     return false;
                 }
                 if (companyAddressProof && companyAddressProof.required && companyAddressProof.files.length === 0) {
-                    alert('Debe seleccionar el comprobante de domicilio de la empresa.');
+                    alert('You must select the company proof of address.');
                     e.preventDefault();
                     return false;
                 }
                 if (legalExistenceDoc && legalExistenceDoc.required && legalExistenceDoc.files.length === 0) {
-                    alert('Debe seleccionar el documento de existencia legal.');
+                    alert('You must select the legal existence document.');
                     e.preventDefault();
                     return false;
                 }
@@ -874,13 +874,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Validación del formulario UBO
+    // UBO form validation
     const uboForm = document.getElementById('kyc-form-ubo');
     if (uboForm) {
         uboForm.addEventListener('submit', function(e) {
             const uboEntries = document.querySelectorAll('.ubo-entry');
             if (uboEntries.length === 0) {
-                alert('Debe agregar al menos un Beneficiario Final (UBO).');
+                alert('You must add at least one Ultimate Beneficial Owner (UBO).');
                 e.preventDefault();
                 return false;
             }
@@ -894,7 +894,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
             if (!hasValidUbo) {
-                alert('Debe completar al menos un Beneficiario Final (UBO) con nombre, email y porcentaje.');
+                alert('You must complete at least one Ultimate Beneficial Owner (UBO) with name, email and percentage.');
                 e.preventDefault();
                 return false;
             }

@@ -10,14 +10,14 @@
                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
                 <div class="kyc-card">
                     <div class="step-header">
-                        <h2 class="step-title">Beneficiarios Finales (UBO)</h2>
-                        <p class="step-description">Agregue todos los UBO con participación mayor al
+                        <h2 class="step-title">Ultimate Beneficial Owners (UBO)</h2>
+                        <p class="step-description">Add all UBOs with ownership greater than
                             10%.</p>
                     </div>
                     <div id="ubo-container"
                         t-att-data-ubos="kyc_record.ubo_ids and json.dumps([{'name': ubo.name, 'email': ubo.email, 'percentage': ubo.ownership_percentage} for ubo in kyc_record.ubo_ids]) or '[]'"></div>
                     <button type="button" class="btn-modern btn-secondary" id="add-ubo"
-                        style="margin-top:1rem">+ Agregar UBO</button>
+                        style="margin-top:1rem">+ Add UBO</button>
                 </div>
                 <div class="btn-group">
                     <button type="button" class="btn-modern btn-secondary" id="prev-ubo">
@@ -26,9 +26,9 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                         </svg>
-                        Anterior </button>
-                    <button type="submit" class="btn-modern btn-success" id="submit-btn-ubo">Enviar
-                        Información <svg style="width:20px;height:20px" fill="none"
+                        Previous </button>
+                    <button type="submit" class="btn-modern btn-success" id="submit-btn-ubo">Submit
+                        Information <svg style="width:20px;height:20px" fill="none"
                             stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M5 13l4 4L19 7" />

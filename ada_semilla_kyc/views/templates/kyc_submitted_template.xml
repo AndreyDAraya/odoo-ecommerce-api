@@ -10,12 +10,13 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
-                        <h2 style="font-size:2rem;font-weight:700;margin-bottom:1rem">Solicitud
-                            Enviada</h2>
-                        <p style="color:#86868b;font-size:1.125rem;margin-bottom:2rem">Su solicitud
-                            KYC ha sido enviada exitosamente para revisión. Le notificaremos por
+                        <h2 style="font-size:2rem;font-weight:700;margin-bottom:1rem">Application
+                            Submitted</h2>
+                        <p style="color:#86868b;font-size:1.125rem;margin-bottom:2rem">Your
+                            KYC application has been successfully submitted for review. We will
+                            notify you by
                             email.</p>
-                        <a href="/my" class="btn-modern btn-primary">Volver al Portal</a>
+                        <a href="/my" class="btn-modern btn-primary">Back to Portal</a>
                     </div>
                 </div>
             </div>

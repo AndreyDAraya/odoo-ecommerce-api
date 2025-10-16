@@ -3,7 +3,7 @@
     <template id="kyc_form_template" name="KYC Form Template">
         <t t-call="web.basic_layout">
             <t t-set="page_name" t-value="'kyc'" />
-            <t t-set="additional_title">Verificación KYC</t>
+            <t t-set="additional_title">KYC Verification</t>
             <!-- Inline CSS for Modern Apple/Shopify Design -->
             <style>
                 .kyc-wrapper{min-height:100vh;background:linear-gradient(135deg,#f5f7fa 0%,#c3cfe2
@@ -88,12 +88,12 @@
                         <div
                             style="display:flex;justify-content:space-between;align-items:flex-start">
                             <div>
-                                <h1 class="kyc-title">Verificación de Identidad</h1>
-                                <p class="kyc-subtitle">Complete su perfil KYC para comenzar a
-                                    invertir</p>
+                                <h1 class="kyc-title">Identity Verification</h1>
+                                <p class="kyc-subtitle">Complete your KYC profile to start
+                                    investing</p>
                             </div>
                             <a href="/my" class="btn-modern btn-secondary" style="margin-top:0">
-                                Salir</a>
+                                Exit</a>
                         </div>
                     </div>
                     <t t-if="kyc_record.rejection_reason and kyc_record.state == 'draft'">
@@ -105,7 +105,7 @@
                                     d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                             </svg>
                             <div>
-                                <strong>Motivo del rechazo:</strong>
+                                <strong>Rejection reason:</strong>
                                 <br />
                                 <t t-out="kyc_record.rejection_reason" />
                             </div>
@@ -120,9 +120,9 @@
                                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             <div>
-                                <strong>¡Verificación aprobada!</strong>
-                                <br />Su verificación KYC ha
-                                sido aprobada. </div>
+                                <strong>Verification approved!</strong>
+                                <br />Your KYC verification
+                                has sido aprobada. </div>
                         </div>
                     </t>
                     <t t-elif="kyc_record.state == 'rejected'">
@@ -134,18 +134,19 @@
                                     d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             <div style="flex:1">
-                                <h4 style="margin:0 0 1rem 0;font-weight:700;font-size:1.125rem">Verificación
-                                    Rechazada</h4>
-                                <p style="margin:0 0 .75rem 0">Su solicitud no pudo ser aprobada.</p>
+                                <h4 style="margin:0 0 1rem 0;font-weight:700;font-size:1.125rem">Verification
+                                    Rejected</h4>
+                                <p style="margin:0 0 .75rem 0">Your application could not be
+                                    approved.</p>
                                 <t t-if="kyc_record.rejection_reason">
                                     <p style="margin:.75rem 0">
-                                        <strong>Motivo:</strong>
+                                        <strong>Reason:</strong>
                                         <t t-out="kyc_record.rejection_reason" />
                                     </p>
                                 </t>
                                 <div style="margin-top:1.25rem">
-                                    <a href="/my/kyc/reset_to_draft" class="btn-modern btn-primary">Editar
-                                        y Reenviar</a>
+                                    <a href="/my/kyc/reset_to_draft" class="btn-modern btn-primary">Edit
+                                        and Resubmit</a>
                                 </div>
                             </div>
                         </div>
@@ -159,9 +160,9 @@
                                     d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             <div>
-                                <strong>Solicitud en revisión</strong>
-                                <br />Su solicitud está siendo
-                                revisada. </div>
+                                <strong>Application under review</strong>
+                                <br />Your application is
+                                being revisada. </div>
                         </div>
                     </t>
                     <t t-if="kyc_record.state == 'draft'">
@@ -171,23 +172,23 @@
                             </div>
                             <div class="step-item active" data-step="1">
                                 <div class="step-circle">1</div>
-                                <span class="step-label">Valores</span>
+                                <span class="step-label">Values</span>
                             </div>
                             <div class="step-item" data-step="2">
                                 <div class="step-circle">2</div>
-                                <span class="step-label">Confidencialidad</span>
+                                <span class="step-label">Confidentiality</span>
                             </div>
                             <div class="step-item" data-step="3">
                                 <div class="step-circle">3</div>
-                                <span class="step-label">Datos</span>
+                                <span class="step-label">Data</span>
                             </div>
                             <div class="step-item" data-step="4">
                                 <div class="step-circle">4</div>
-                                <span class="step-label">Inversión</span>
+                                <span class="step-label">Investment</span>
                             </div>
                             <div class="step-item" data-step="5">
                                 <div class="step-circle">5</div>
-                                <span class="step-label">Documentos</span>
+                                <span class="step-label">Documents</span>
                             </div>
                             <div class="step-item" data-step="6" id="step-6-item"
                                 style="display:none">
