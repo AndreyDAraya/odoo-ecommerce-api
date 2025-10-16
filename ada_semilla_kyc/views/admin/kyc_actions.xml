@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ========================================== -->
+    <!-- ACTION - Main Window Action                -->
+    <!-- ========================================== -->
+    <record id="action_kyc_kyc" model="ir.actions.act_window">
+        <field name="name">KYC Applications</field>
+        <field name="res_model">kyc.kyc</field>
+        <field name="view_mode">kanban,list,form,graph,calendar</field>
+        <field name="view_id" ref="kyc_kyc_view_kanban" />
+        <field name="search_view_id" ref="kyc_kyc_view_search" />
+        <field name="context">{
+            'search_default_submitted': 1,
+            }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No KYC applications found
+            </p>
+            <p>
+                KYC (Know Your Customer) applications will appear here once users submit them.
+                Use the filters above to search and manage applications efficiently.
+            </p>
+        </field>
+    </record>
+
+    <!-- Additional Actions for Different Views -->
+    <record id="action_kyc_pending" model="ir.actions.act_window">
+        <field name="name">Pending KYC Applications</field>
+        <field name="res_model">kyc.kyc</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('state', '=', 'submitted')]</field>
+        <field name="context">{'search_default_submitted': 1}</field>
+    </record>
+
+    <record id="action_kyc_approved" model="ir.actions.act_window">
+        <field name="name">Approved Applications</field>
+        <field name="res_model">kyc.kyc</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'approved')]</field>
+        <field name="context">{'search_default_approved': 1}</field>
+    </record>
+
+    <record id="action_kyc_analytics" model="ir.actions.act_window">
+        <field name="name">KYC Analytics</field>
+        <field name="res_model">kyc.kyc</field>
+        <field name="view_mode">graph</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- ========================================== -->
+    <!-- REJECTION WIZARD VIEW                      -->
+    <!-- ========================================== -->
+    <record id="kyc_rejection_wizard_view_form" model="ir.ui.view">
+        <field name="name">kyc.rejection.wizard.form</field>
+        <field name="model">kyc.rejection.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reject KYC Application">
+                <div class="alert alert-warning mb-3" role="alert">
+                    <i class="fa fa-exclamation-triangle" title="Warning" />
+                <strong>Important:</strong>
+                    Please provide a detailed reason for rejection. This will be communicated to the
+                    applicant. </div>
+                <group>
+                    <field name="rejection_reason" widget="text"
+                        placeholder="Provide a clear and detailed explanation for the rejection...&#10;&#10;Examples:&#10;- Documents are not legible&#10;- ID information does not match provided details&#10;- Address proof is older than 3 months&#10;- Missing required documentation"
+                        required="1" />
+                </group>
+                <footer>
+                    <button name="action_confirm_rejection" string="Confirm Rejection"
+                        type="object" class="btn-danger" />
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

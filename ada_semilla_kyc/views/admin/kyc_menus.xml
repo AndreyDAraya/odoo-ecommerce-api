@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ========================================== -->
+    <!-- MENU ITEMS                                 -->
+    <!-- ========================================== -->
+    <menuitem id="menu_kyc_root"
+        name="KYC"
+        sequence="50"
+        web_icon="ada_semilla_kyc,static/description/icon.png"
+        groups="base.group_user" />
+
+    <menuitem id="menu_kyc_applications"
+        name="Applications"
+        parent="menu_kyc_root"
+        sequence="10" />
+
+    <menuitem id="menu_kyc_all"
+        name="All Applications"
+        parent="menu_kyc_applications"
+        action="action_kyc_kyc"
+        sequence="10" />
+
+    <menuitem id="menu_kyc_pending"
+        name="Pending Review"
+        parent="menu_kyc_applications"
+        action="action_kyc_pending"
+        sequence="20" />
+
+    <menuitem id="menu_kyc_approved"
+        name="Approved"
+        parent="menu_kyc_applications"
+        action="action_kyc_approved"
+        sequence="30" />
+
+    <menuitem id="menu_kyc_reporting"
+        name="Reporting"
+        parent="menu_kyc_root"
+        sequence="20" />
+
+    <menuitem id="menu_kyc_analytics"
+        name="Analytics"
+        parent="menu_kyc_reporting"
+        action="action_kyc_analytics"
+        sequence="10" />
+</odoo>
