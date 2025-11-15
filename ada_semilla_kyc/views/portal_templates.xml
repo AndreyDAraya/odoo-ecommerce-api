@@ -4,82 +4,614 @@
         <t t-call="web.basic_layout">
             <t t-set="page_name" t-value="'kyc'" />
             <t t-set="additional_title">KYC Verification</t>
-            <!-- Inline CSS for Modern Apple/Shopify Design -->
+            <!-- Odoo 19 Native Theme Integration -->
             <style>
-                .kyc-wrapper{min-height:100vh;background:linear-gradient(135deg,#f5f7fa 0%,#c3cfe2
-                100%);padding:1.5rem 0}.kyc-container{max-width:900px;margin:0 auto;padding:0
-                1.5rem}.kyc-header{text-align:center;margin-bottom:2rem;animation:fadeInDown .6s
-                ease}.kyc-title{font-size:2.75rem;font-weight:700;color:#1d1d1f;margin-bottom:.75rem;letter-spacing:-.03em}.kyc-subtitle{font-size:1.25rem;color:#86868b;font-weight:400}.progress-stepper{display:flex;justify-content:space-between;align-items:center;margin:2rem
-                auto;max-width:700px;position:relative;padding:0
-                1rem}.progress-line-bg{position:absolute;top:24px;left:1rem;right:1rem;height:4px;background:rgba(0,0,0,.1);z-index:0;border-radius:2px}.progress-line-fill{height:100%;background:linear-gradient(90deg,#007aff,#0051d5);transition:width
-                .5s cubic-bezier(.4,0,.2,1);border-radius:2px;box-shadow:0 2px 8px
-                rgba(0,122,255,.3)}.step-item{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}.step-circle{width:48px;height:48px;border-radius:50%;background:#fff;border:3px
-                solid
-                #e0e0e0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#999;transition:all
-                .3s ease;font-size:1.1rem;box-shadow:0 2px 8px rgba(0,0,0,.08)}.step-item.active
-                .step-circle{border-color:#007aff;color:#007aff;background:#e3f2ff;box-shadow:0 4px
-                16px rgba(0,122,255,.25);transform:scale(1.1)}.step-item.completed
-                .step-circle{border-color:#007aff;background:#007aff;color:#fff}.step-item.completed
-                .step-circle::before{content:"";font-size:1.3rem}.step-label{margin-top:.75rem;font-size:.8125rem;color:#86868b;font-weight:500;text-align:center;max-width:140px;line-height:1.3}.step-item.active
-                .step-label{color:#007aff;font-weight:600}.kyc-card{background:#fff;border-radius:20px;box-shadow:0
-                10px 40px rgba(0,0,0,.08);padding:2rem;margin-bottom:1.5rem;animation:fadeInUp .5s
-                ease}.step-header{margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid
-                #f0f0f0}.step-title{font-size:2rem;font-weight:700;color:#1d1d1f;margin-bottom:.5rem;letter-spacing:-.02em}.step-description{color:#86868b;font-size:1.0625rem;line-height:1.6}.form-group{margin-bottom:1.25rem}.form-label{display:block;font-size:.9375rem;font-weight:600;color:#1d1d1f;margin-bottom:.5rem}.form-control,.form-select{width:100%;padding:.875rem
-                1.125rem;font-size:1rem;border:2px solid #e8e8ed;border-radius:12px;transition:all
-                .2s
-                ease;background:#fff;color:#1d1d1f;font-family:inherit}.form-control:focus,.form-select:focus{outline:0;border-color:#007aff;box-shadow:0
-                0 0 4px
-                rgba(0,122,255,.1)}.form-control::placeholder{color:#c7c7cc}.form-text{display:block;margin-top:.5rem;font-size:.875rem;color:#86868b;line-height:1.5}.checkbox-card{display:flex;align-items:flex-start;padding:1.75rem;background:#fafafa;border-radius:16px;border:2px
-                solid #f0f0f0;cursor:pointer;transition:all .3s ease;margin:1.5rem
-                0}.checkbox-card:hover{background:#f5f5f5;border-color:#007aff;transform:translateY(-2px);box-shadow:0
-                4px 12px rgba(0,0,0,.08)}.checkbox-card
-                input[type=checkbox]{width:22px;height:22px;margin-right:1.25rem;margin-top:.25rem;cursor:pointer;accent-color:#007aff;flex-shrink:0}.checkbox-card
-                label{flex:1;cursor:pointer;font-size:1rem;color:#1d1d1f;line-height:1.7;margin:0}.investment-options{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.5rem
-                0}.investment-card{padding:1.5rem;border:3px solid
-                #e8e8ed;border-radius:20px;cursor:pointer;transition:all .3s
-                cubic-bezier(.4,0,.2,1);background:#fff;text-align:center;position:relative}.investment-card:hover{border-color:#007aff;transform:translateY(-4px);box-shadow:0
-                12px 24px
-                rgba(0,122,255,.15)}.investment-card.selected{border-color:#007aff;background:linear-gradient(135deg,#e3f2ff
-                0%,#f0f8ff 100%);box-shadow:0 8px 20px
-                rgba(0,122,255,.2)}.investment-card.selected::before{content:"";position:absolute;top:1rem;right:1rem;width:28px;height:28px;background:#007aff;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}.investment-icon{font-size:3.5rem;margin-bottom:1.25rem;line-height:1}.investment-title{font-size:1.5rem;font-weight:700;color:#1d1d1f;margin-bottom:.5rem}.investment-desc{font-size:.9375rem;color:#86868b;line-height:1.5}.file-upload{position:relative;padding:2rem;border:2px
-                dashed #d1d1d6;border-radius:16px;background:#fafafa;cursor:pointer;transition:all
-                .3s
-                ease;text-align:center}.file-upload:hover{border-color:#007aff;background:#f0f8ff}.file-upload
-                input[type=file]{position:absolute;width:100%;height:100%;top:0;left:0;opacity:0;cursor:pointer}.file-upload-icon{font-size:2.5rem;color:#86868b;margin-bottom:.75rem}.file-upload-text{color:#86868b;font-size:.9375rem}.file-upload-text
-                strong{color:#007aff;font-weight:600}.btn-modern{padding:1rem
-                2.5rem;font-size:1.0625rem;font-weight:600;border-radius:12px;border:none;cursor:pointer;transition:all
-                .3s
-                cubic-bezier(.4,0,.2,1);display:inline-flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none;letter-spacing:.01em}.btn-primary{background:linear-gradient(135deg,#007aff,#0051d5);color:#fff;box-shadow:0
-                4px 14px
-                rgba(0,122,255,.3)}.btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0
-                6px 20px
-                rgba(0,122,255,.4);color:#fff}.btn-secondary{background:#f5f5f7;color:#1d1d1f;border:2px
-                solid
-                #e8e8ed}.btn-secondary:hover{background:#e8e8ed}.btn-success{background:linear-gradient(135deg,#34c759,#28a745);color:#fff;box-shadow:0
-                4px 14px
-                rgba(52,199,89,.3)}.btn-success:hover:not(:disabled){transform:translateY(-2px);box-shadow:0
-                6px 20px
-                rgba(52,199,89,.4);color:#fff}.btn-modern:disabled{opacity:.5;cursor:not-allowed;transform:none!important;box-shadow:none!important}.btn-group{display:flex;gap:1rem;justify-content:center;margin-top:2rem;padding-top:1.5rem;border-top:1px
-                solid #f0f0f0}.alert-modern{padding:1.5rem
-                1.75rem;border-radius:16px;margin-bottom:2.5rem;border:2px
-                solid;display:flex;align-items:flex-start;gap:1.25rem;animation:slideInDown .4s
-                ease}.alert-success{background:#f0fdf4;border-color:#86efac;color:#166534}.alert-warning{background:#fffbeb;border-color:#fde68a;color:#92400e}.alert-danger{background:#fef2f2;border-color:#fecaca;color:#991b1b}.alert-info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}.alert-icon{flex-shrink:0;width:28px;height:28px}.content-box{padding:1.5rem;background:#fafafa;border-radius:16px;margin-bottom:1.5rem;line-height:1.8;color:#1d1d1f}.content-box
-                p{margin-bottom:1rem}.content-box
-                p:last-child{margin-bottom:0}.ubo-entry{padding:1.25rem;background:#fafafa;border-radius:16px;margin-bottom:1rem;border:2px
-                solid
-                #f0f0f0}.ubo-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}.ubo-header
-                h6{font-size:1.125rem;font-weight:700;color:#1d1d1f;margin:0}.remove-ubo{color:#ff3b30;background:transparent;border:none;padding:.5rem
-                1rem;border-radius:8px;cursor:pointer;font-weight:600;font-size:.9375rem;transition:all
-                .2s ease}.remove-ubo:hover{background:#fee2e2}@keyframes
-                fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}@keyframes
-                fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}@keyframes
-                slideInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}.wizard-step{animation:fadeInUp
-                .5s ease}@media (max-width:768px){.kyc-wrapper{padding:2rem
-                0}.kyc-title{font-size:2rem}.kyc-card{padding:2rem
-                1.5rem}.step-title{font-size:1.5rem}.investment-options{grid-template-columns:1fr}.progress-stepper{padding:0
-                .5rem}.step-circle{width:40px;height:40px;font-size:.95rem}.step-label{font-size:.7rem;max-width:70px}.btn-group{flex-direction:column}.btn-modern{width:100%}#header,
-                .header, #footer, .footer { display: none !important;
-                }.d-none{display:none!important}
+                :root {
+                --bs-primary: #003934;
+                --bs-primary-hover: #00322d;
+                --primary: #003934;
+                --bs-primary-bg-subtle: #e6f5f2;
+                --bs-body-bg: #fffef0;
+                --bs-border-color: #e4f5f3;
+                --bs-secondary: #516e67;
+                --bs-body-color: #003934;
+                --bs-gray-200: #fffef0;
+                }
+                /* Use Odoo 19 CSS Variables for theming */
+                body, html {
+                height: 100%;
+                margin: 0;
+                }
+
+                .kyc-wrapper {
+                min-height: 100vh;
+                background: var(--o-webclient-background-color, #fff);
+                padding: 1.5rem 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                }
+
+                .kyc-container {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 0 1.5rem;
+                }
+
+                .kyc-header {
+                text-align: center;
+                margin-bottom: 2rem;
+                animation: fadeInDown 0.6s ease;
+                }
+
+                .kyc-title {
+                font-size: 2.75rem;
+                font-weight: 700;
+                color: var(--bs-primary, var(--primary, #017e84));
+                margin-bottom: 0.75rem;
+                letter-spacing: -0.03em;
+                }
+
+                .kyc-subtitle {
+                font-size: 1.25rem;
+                color: var(--bs-secondary, #6c757d);
+                font-weight: 400;
+                }
+
+                /* Progress Stepper */
+                .progress-stepper {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin: 0 auto 1rem;
+                max-width: 700px;
+                position: relative;
+                padding: 0 1rem;
+                }
+
+                .progress-line-bg {
+                position: absolute;
+                top: 24px;
+                left: 1rem;
+                right: 1rem;
+                height: 4px;
+                background: var(--bs-border-color, #e4f5f3);
+                z-index: 0;
+                border-radius: 2px;
+                }
+
+                .progress-line-fill {
+                position: absolute;
+                left: 1rem;
+                height: 4px;
+                background: var(--bs-primary, var(--primary, #003934));
+                transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+                border-radius: 2px;
+                z-index: 1;
+                }
+
+                .step-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                position: relative;
+                z-index: 2;
+                }
+
+                .step-circle {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                background: var(--bs-body-bg, #ffffff);
+                border: 3px solid var(--bs-border-color, #dee2e6);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                color: var(--bs-secondary, #6c757d);
+                transition: all 0.3s ease;
+                font-size: 1.1rem;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+                }
+
+                .step-circle svg {
+                width: 24px;
+                height: 24px;
+                stroke: var(--bs-secondary, #6c757d);
+                }
+
+                .step-item.active .step-circle {
+                border-color: var(--bs-primary, var(--primary, #017e84));
+                color: var(--bs-primary, var(--primary, #017e84));
+                background: var(--bs-primary-bg-subtle, #e7f6f7);
+                box-shadow: 0 4px 16px rgba(0, 57, 52, 0.25);
+                transform: scale(1.1);
+                }
+
+                .step-item.completed .step-circle {
+                border-color: var(--bs-primary, var(--primary, #017e84));
+                background: var(--bs-primary, var(--primary, #017e84));
+                color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                }
+
+                .step-item.completed .step-circle svg {
+                stroke: #fff;
+                }
+
+                .step-label {
+                margin-top: 0.75rem;
+                font-size: 0.8125rem;
+                color: var(--bs-secondary, #6c757d);
+                font-weight: 500;
+                text-align: center;
+                max-width: 140px;
+                line-height: 1.3;
+                }
+
+                .step-item.active .step-label {
+                color: var(--bs-primary, var(--primary, #017e84));
+                font-weight: 600;
+                }
+
+                /* Card Styling */
+                .kyc-card {
+                background: var(--bs-body-bg, #ffffff);
+                border-radius: 20px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+                padding: 2rem;
+                margin-bottom: 1.5rem;
+                animation: fadeInUp 0.5s ease;
+                border: 1px solid var(--bs-border-color, #dee2e6);
+                }
+
+                .step-header {
+                margin-bottom: 1.5rem;
+                padding-bottom: 1rem;
+                border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+                }
+
+                .step-title {
+                font-size: 2rem;
+                font-weight: 700;
+                color: var(--bs-body-color, #212529);
+                margin-bottom: 0.5rem;
+                letter-spacing: -0.02em;
+                }
+
+                .step-description {
+                color: var(--bs-secondary, #6c757d);
+                font-size: 1.0625rem;
+                line-height: 1.6;
+                }
+
+                /* Form Elements */
+                .form-group {
+                margin-bottom: 1.25rem;
+                }
+
+                .form-label {
+                display: block;
+                font-size: 0.9375rem;
+                font-weight: 600;
+                color: var(--bs-body-color, #212529);
+                margin-bottom: 0.5rem;
+                }
+
+                .form-control,
+                .form-select {
+                width: 100%;
+                padding: 0.875rem 1.125rem;
+                font-size: 1rem;
+                border: 2px solid var(--bs-border-color, #dee2e6);
+                border-radius: 12px;
+                transition: all 0.2s ease;
+                background: var(--bs-body-bg, #ffffff);
+                color: var(--bs-body-color, #212529);
+                font-family: inherit;
+                }
+
+                .form-control:focus,
+                .form-select:focus {
+                outline: 0;
+                border-color: var(--bs-primary, var(--primary, #017e84));
+                box-shadow: 0 0 0 4px var(--bs-primary-bg-subtle, rgba(1, 126, 132, 0.1));
+                }
+
+                .form-control::placeholder {
+                color: var(--bs-secondary-color, #6c757d);
+                }
+
+                .form-text {
+                display: block;
+                margin-top: 0.5rem;
+                font-size: 0.875rem;
+                color: var(--bs-secondary, #6c757d);
+                line-height: 1.5;
+                }
+
+                /* Checkbox Card */
+                .checkbox-card {
+                display: flex;
+                align-items: flex-start;
+                padding: 1.75rem;
+                background: var(--bs-light, #f8f9fa);
+                border-radius: 16px;
+                border: 2px solid var(--bs-border-color, #dee2e6);
+                cursor: pointer;
+                transition: all 0.3s ease;
+                margin: 1.5rem 0;
+                }
+
+                .checkbox-card:hover {
+                background: var(--bs-primary-bg-subtle, #e7f6f7);
+                border-color: var(--bs-primary, var(--primary, #017e84));
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                }
+
+                .checkbox-card input[type="checkbox"] {
+                width: 22px;
+                height: 22px;
+                margin-right: 1.25rem;
+                margin-top: 0.25rem;
+                cursor: pointer;
+                accent-color: var(--bs-primary, var(--primary, #017e84));
+                flex-shrink: 0;
+                }
+
+                .checkbox-card label {
+                flex: 1;
+                cursor: pointer;
+                font-size: 1rem;
+                color: var(--bs-body-color, #212529);
+                line-height: 1.7;
+                margin: 0;
+                }
+
+                /* Investment Options */
+                .investment-options {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                margin: 1.5rem 0;
+                }
+
+                .investment-card {
+                padding: 1.5rem;
+                border: 3px solid var(--bs-border-color, #dee2e6);
+                border-radius: 20px;
+                cursor: pointer;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                background: var(--bs-body-bg, #ffffff);
+                text-align: center;
+                position: relative;
+                }
+
+                .investment-card:hover {
+                border-color: var(--bs-primary, var(--primary, #017e84));
+                transform: translateY(-4px);
+                box-shadow: 0 12px 24px rgba(1, 126, 132, 0.15);
+                }
+
+                .investment-card.selected {
+                border-color: var(--bs-primary, var(--primary, #017e84));
+                background: var(--bs-primary-bg-subtle, #e7f6f7);
+                box-shadow: 0 8px 20px rgba(1, 126, 132, 0.2);
+                }
+
+                .investment-card.selected::before {
+                content: "✓";
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+                width: 28px;
+                height: 28px;
+                background: var(--bs-primary, var(--primary, #017e84));
+                color: #fff;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                font-size: 0.9rem;
+                }
+
+                .investment-icon {
+                font-size: 3.5rem;
+                margin-bottom: 1.25rem;
+                line-height: 1;
+                }
+
+                .investment-title {
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: var(--bs-body-color, #212529);
+                margin-bottom: 0.5rem;
+                }
+
+                .investment-desc {
+                font-size: 0.9375rem;
+                color: var(--bs-secondary, #6c757d);
+                line-height: 1.5;
+                }
+
+                /* Buttons */
+                .btn-modern {
+                padding: 1rem 2.5rem;
+                font-size: 1.0625rem;
+                font-weight: 600;
+                border-radius: 12px;
+                border: none;
+                cursor: pointer;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                text-decoration: none;
+                letter-spacing: 0.01em;
+                }
+
+                .btn-primary {
+                background: var(--bs-primary, var(--primary, #017e84));
+                color: #fff;
+                box-shadow: 0 4px 14px rgba(1, 126, 132, 0.3);
+                }
+
+                .btn-primary:hover:not(:disabled) {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(0, 57, 52, 0.4);
+                color: #fff;
+                background: var(--bs-primary-hover, #00322d);
+                }
+
+                .btn-secondary {
+                background: var(--bs-light, #f8f9fa);
+                color: var(--bs-body-color, #212529);
+                border: 2px solid var(--bs-border-color, #dee2e6);
+                }
+
+                .btn-secondary:hover {
+                background: var(--bs-gray-200, #e9ecef);
+                }
+
+                .btn-success {
+                background: var(--bs-success, #28a745);
+                color: #fff;
+                box-shadow: 0 4px 14px rgba(40, 167, 69, 0.3);
+                }
+
+                .btn-success:hover:not(:disabled) {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+                color: #fff;
+                }
+
+                .btn-modern:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+                transform: none !important;
+                box-shadow: none !important;
+                }
+
+                .btn-group {
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+                margin-top: 2rem;
+                padding-top: 1.5rem;
+                border-top: 1px solid var(--bs-border-color, #dee2e6);
+                }
+
+                /* Alerts */
+                .alert-modern {
+                padding: 1.5rem 1.75rem;
+                border-radius: 16px;
+                margin-bottom: 2.5rem;
+                border: 2px solid;
+                display: flex;
+                align-items: flex-start;
+                gap: 1.25rem;
+                animation: slideInDown 0.4s ease;
+                }
+
+                .alert-success {
+                background: var(--bs-success-bg-subtle, #d1e7dd);
+                border-color: var(--bs-success-border-subtle, #a3cfbb);
+                color: var(--bs-success-text-emphasis, #0a3622);
+                }
+
+                .alert-warning {
+                background: var(--bs-warning-bg-subtle, #fff3cd);
+                border-color: var(--bs-warning-border-subtle, #ffe69c);
+                color: var(--bs-warning-text-emphasis, #664d03);
+                }
+
+                .alert-danger {
+                background: var(--bs-danger-bg-subtle, #f8d7da);
+                border-color: var(--bs-danger-border-subtle, #f1aeb5);
+                color: var(--bs-danger-text-emphasis, #58151c);
+                }
+
+                .alert-info {
+                background: var(--bs-info-bg-subtle, #cff4fc);
+                border-color: var(--bs-info-border-subtle, #9eeaf9);
+                color: var(--bs-info-text-emphasis, #055160);
+                }
+
+                .alert-icon {
+                flex-shrink: 0;
+                width: 28px;
+                height: 28px;
+                }
+
+                /* Content Box */
+                .content-box {
+                padding: 1.5rem;
+                background: var(--bs-light, #f8f9fa);
+                border-radius: 16px;
+                margin-bottom: 1.5rem;
+                line-height: 1.8;
+                color: var(--bs-body-color, #212529);
+                }
+
+                .content-box p {
+                margin-bottom: 1rem;
+                }
+
+                .content-box p:last-child {
+                margin-bottom: 0;
+                }
+
+                /* UBO Entry */
+                .ubo-entry {
+                padding: 1.25rem;
+                background: var(--bs-light, #f8f9fa);
+                border-radius: 16px;
+                margin-bottom: 1rem;
+                border: 2px solid var(--bs-border-color, #dee2e6);
+                }
+
+                .ubo-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1.5rem;
+                }
+
+                .ubo-header h6 {
+                font-size: 1.125rem;
+                font-weight: 700;
+                color: var(--bs-body-color, #212529);
+                margin: 0;
+                }
+
+                .remove-ubo {
+                color: var(--bs-danger, #dc3545);
+                background: transparent;
+                border: none;
+                padding: 0.5rem 1rem;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 0.9375rem;
+                transition: all 0.2s ease;
+                }
+
+                .remove-ubo:hover {
+                background: var(--bs-danger-bg-subtle, #f8d7da);
+                }
+
+                /* Animations */
+                @keyframes fadeInUp {
+                from {
+                opacity: 0;
+                transform: translateY(30px);
+                }
+                to {
+                opacity: 1;
+                transform: translateY(0);
+                }
+                }
+
+                @keyframes fadeInDown {
+                from {
+                opacity: 0;
+                transform: translateY(-20px);
+                }
+                to {
+                opacity: 1;
+                transform: translateY(0);
+                }
+                }
+
+                @keyframes slideInDown {
+                from {
+                opacity: 0;
+                transform: translateY(-20px);
+                }
+                to {
+                opacity: 1;
+                transform: translateY(0);
+                }
+                }
+
+                .wizard-step {
+                animation: fadeInUp 0.5s ease;
+                }
+
+                /* Responsive Design */
+                @media (max-width: 768px) {
+                .kyc-wrapper {
+                padding: 2rem 0;
+                }
+
+                .kyc-title {
+                font-size: 2rem;
+                }
+
+                .kyc-card {
+                padding: 2rem 1.5rem;
+                }
+
+                .step-title {
+                font-size: 1.5rem;
+                }
+
+                .investment-options {
+                grid-template-columns: 1fr;
+                }
+
+                .progress-stepper {
+                padding: 0 0.5rem;
+                }
+
+                .step-circle {
+                width: 40px;
+                height: 40px;
+                font-size: 0.95rem;
+                }
+
+                .step-label {
+                font-size: 0.7rem;
+                max-width: 70px;
+                }
+
+                .progress-line-bg {
+                top: 20px;
+                left: 0.5rem;
+                right: 0.5rem;
+                }
+
+                .progress-line-fill {
+                top: 19px;
+                left: 0.5rem;
+                box-shadow: none;
+                }
+
+                .btn-group {
+                flex-direction: column;
+                }
+
+                .btn-modern {
+                width: 100%;
+                }
+                }
+
+                /* Hide header/footer for clean portal experience */
+                #header,
+                .header,
+                #footer,
+                .footer {
+                display: none !important;
+                }
+
+                .d-none {
+                display: none !important;
+                }
             </style>
 
             <div class="kyc-wrapper">
@@ -89,11 +621,10 @@
                             style="display:flex;justify-content:space-between;align-items:flex-start">
                             <div>
                                 <h1 class="kyc-title">Identity Verification</h1>
-                                <p class="kyc-subtitle">Complete your KYC profile to start
-                                    investing</p>
+                                <p class="kyc-subtitle">Complete your KYC profile to access
+                                    Semilla's DeFi ecosystem</p>
                             </div>
-                            <a href="/my" class="btn-modern btn-secondary" style="margin-top:0">
-                                Exit</a>
+                            <a href="/my" class="btn-modern btn-secondary" style="margin-top:0">Exit</a>
                         </div>
                     </div>
                     <t t-if="kyc_record.rejection_reason and kyc_record.state == 'draft'">
@@ -120,9 +651,8 @@
                                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             <div>
-                                <strong>Verification approved!</strong>
-                                <br />Your KYC verification
-                                has sido aprobada. </div>
+                                <strong>🎉 Verification approved!</strong><br /> Your access to the
+                                Semilla DeFi ecosystem is now active. </div>
                         </div>
                     </t>
                     <t t-elif="kyc_record.state == 'rejected'">
@@ -136,8 +666,7 @@
                             <div style="flex:1">
                                 <h4 style="margin:0 0 1rem 0;font-weight:700;font-size:1.125rem">Verification
                                     Rejected</h4>
-                                <p style="margin:0 0 .75rem 0">Your application could not be
-                                    approved.</p>
+                                <p style="margin:0 0 .75rem 0">Your application requires revisions.</p>
                                 <t t-if="kyc_record.rejection_reason">
                                     <p style="margin:.75rem 0">
                                         <strong>Reason:</strong>
@@ -160,9 +689,8 @@
                                     d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             <div>
-                                <strong>Application under review</strong>
-                                <br />Your application is
-                                being revisada. </div>
+                                <strong>⏳ Application under review</strong><br /> Our team is
+                                validating your information. </div>
                         </div>
                     </t>
                     <t t-if="kyc_record.state == 'draft'">
@@ -171,28 +699,78 @@
                                 <div class="progress-line-fill" id="progress-fill" style="width:0%"></div>
                             </div>
                             <div class="step-item active" data-step="1">
-                                <div class="step-circle">1</div>
+                                <div class="step-circle">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <circle cx="12" cy="12" r="6" />
+                                        <circle cx="12" cy="12" r="2" />
+                                    </svg>
+                                </div>
                                 <span class="step-label">Values</span>
                             </div>
                             <div class="step-item" data-step="2">
-                                <div class="step-circle">2</div>
+                                <div class="step-circle">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                        <circle cx="12" cy="16" r="1" />
+                                        <path d="m9 11 0-3a3 3 0 016 0l0 3" />
+                                    </svg>
+                                </div>
                                 <span class="step-label">Confidentiality</span>
                             </div>
                             <div class="step-item" data-step="3">
-                                <div class="step-circle">3</div>
-                                <span class="step-label">Data</span>
+                                <div class="step-circle">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                                        <circle cx="12" cy="7" r="4" />
+                                    </svg>
+                                </div>
+                                <span class="step-label">Personal Data</span>
                             </div>
                             <div class="step-item" data-step="4">
-                                <div class="step-circle">4</div>
-                                <span class="step-label">Investment</span>
+                                <div class="step-circle">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                        <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
+                                    </svg>
+                                </div>
+                                <span class="step-label">Investment Type</span>
                             </div>
                             <div class="step-item" data-step="5">
-                                <div class="step-circle">5</div>
+                                <div class="step-circle">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path
+                                            d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                                        <polyline points="14,2 14,8 20,8" />
+                                        <line x1="16" y1="13" x2="8" y2="13" />
+                                        <line x1="16" y1="17" x2="8" y2="17" />
+                                        <polyline points="10,9 9,9 8,9" />
+                                    </svg>
+                                </div>
                                 <span class="step-label">Documents</span>
                             </div>
                             <div class="step-item" data-step="6" id="step-6-item"
                                 style="display:none">
-                                <div class="step-circle">6</div>
+                                <div class="step-circle">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="9" y1="11" x2="9" y2="12" />
+                                        <line x1="15" y1="11" x2="15" y2="12" />
+                                        <path d="m21 12-4-8h-6l-4 8" />
+                                        <path d="m3 12 4 8h6l4-8" />
+                                    </svg>
+                                </div>
                                 <span class="step-label">UBO</span>
                             </div>
                         </div>
@@ -203,6 +781,31 @@
                         <t t-call="ada_semilla_kyc.step_specific_data_template" />
                         <t t-call="ada_semilla_kyc.step_ubo_template" />
                     </t>
+                </div>
+                <div class="kyc-powered-by"
+                    style="padding:2rem;border-top:3px solid var(--bs-body-bg,#ffffff);margin-top:2rem;background:var(--bs-primary);display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:0;color:#fffef0;">
+                    <a href="https://innovationlab.cr" target="_blank" rel="noopener noreferrer"
+                        style="text-decoration:none;transition:all 0.3s ease;display:flex;">
+                        <img src="/ada_semilla_kyc/static/description/il-logo-h.png"
+                            alt="Innovation Lab Logo"
+                            style="max-height:100px;max-width:500px;" />
+                    </a>
+                    <a href="https://innovationlab.cr" target="_blank" rel="noopener noreferrer"
+                        style="text-decoration:none;display:block;flex:1;text-align:center;">
+                        <div
+                            style="color:#fffef0;font-size:1rem;font-weight:600;margin-bottom:0.25rem;">Powered
+                            By Innovation Lab</div>
+                        <div style="color:#fffef0;font-size:0.875rem;">Technology
+                            Solutions &amp; Innovation</div>
+                    </a>
+                    <div style="text-align:right;">
+                        <div
+                            style="color:#fffef0;font-size:0.875rem;font-weight:600;margin-bottom:0.25rem;">Contact
+                            Us</div>
+                        <a href="tel:+50671699195"
+                            style="color:#fffef0;font-size:0.9rem;text-decoration:none;font-weight:500;letter-spacing:0.5px;">
+                            +506&amp;nbsp;7169&amp;nbsp;9195</a>
+                    </div>
                 </div>
             </div>
             <script src="/ada_semilla_kyc/static/src/js/kyc_form.js"></script>
