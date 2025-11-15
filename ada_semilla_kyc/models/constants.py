@@ -1,25 +1,26 @@
 # Constants for KYC module selections
+from odoo import _
 
 MARITAL_STATUS_SELECTION = [
-    ('single', 'Single'),
-    ('married', 'Married'),
-    ('divorced', 'Divorced'),
-    ('widowed', 'Widowed')
+    ('single', _('Single')),
+    ('married', _('Married')),
+    ('divorced', _('Divorced')),
+    ('widowed', _('Widowed'))
 ]
 
 ID_TYPE_SELECTION = [
-    ('cedula', 'ID Card'),
-    ('pasaporte', 'Passport')
+    ('cedula', _('ID Card')),
+    ('pasaporte', _('Passport'))
 ]
 
 INVESTMENT_TYPE_SELECTION = [
-    ('personal', 'Personal'),
-    ('company', 'Company')
+    ('personal', _('Personal')),
+    ('company', _('Company'))
 ]
 
 STATE_SELECTION = [
-    ('draft', 'Draft'),
-    ('submitted', 'Submitted'),
-    ('approved', 'Approved'),
-    ('rejected', 'Rejected')
+    ('draft', _('Draft')),
+    ('submitted', _('Submitted')),
+    ('approved', _('Approved')),
+    ('rejected', _('Rejected'))
 ]

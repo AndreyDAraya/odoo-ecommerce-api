@@ -6,14 +6,14 @@ class KycPersonalMixin(models.AbstractModel):
     _description = 'Mixin for Personal Investment KYC Fields'
 
     # Personal investment fields
-    identity_proof = fields.Binary(string='Identity Proof')
+    identity_proof = fields.Binary(string=_('Identity Proof'))
     identity_proof_filename = fields.Char()
-    selfie_with_id = fields.Binary(string='Selfie with ID')
+    selfie_with_id = fields.Binary(string=_('Selfie with ID'))
     selfie_with_id_filename = fields.Char()
-    address_proof = fields.Binary(string='Address Proof')
+    address_proof = fields.Binary(string=_('Address Proof'))
     address_proof_filename = fields.Char()
-    wallet_address = fields.Char(string='Wallet Address')
-    personal_comments = fields.Text(string='Comments')
+    wallet_address = fields.Char(string=_('Wallet Address'))
+    personal_comments = fields.Text(string=_('Comments'))
 
     @api.constrains('wallet_address')
     def _check_wallet_unique(self):
@@ -25,17 +25,17 @@ class KycPersonalMixin(models.AbstractModel):
                     ('id', '!=', record.id)
                 ])
                 if existing:
-                    raise ValidationError(_('La dirección de wallet ya está registrada para este usuario.'))
+                    raise ValidationError(_('The wallet address is already registered for this user.'))
 
     @api.constrains('investment_type', 'identity_proof', 'selfie_with_id', 'address_proof', 'wallet_address', 'state')
     def _check_personal_fields(self):
         for record in self:
             if record.state == 'submitted' and record.investment_type == 'personal':
                 if not record.identity_proof:
-                    raise ValidationError(_('El comprobante de identidad es obligatorio para inversión personal.'))
+                    raise ValidationError(_('Identity proof is required for personal investment.'))
                 if not record.selfie_with_id:
-                    raise ValidationError(_('El selfie con documento es obligatorio para inversión personal.'))
+                    raise ValidationError(_('Selfie with ID is required for personal investment.'))
                 if not record.address_proof:
-                    raise ValidationError(_('El comprobante de domicilio es obligatorio para inversión personal.'))
+                    raise ValidationError(_('Address proof is required for personal investment.'))
                 if not record.wallet_address:
-                    raise ValidationError(_('La dirección wallet es obligatoria para inversión personal.'))
+                    raise ValidationError(_('Wallet address is required for personal investment.'))

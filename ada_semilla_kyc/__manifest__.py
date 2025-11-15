@@ -34,6 +34,8 @@
         'views/templates/kyc_submitted_template.xml',
         'views/menu_web.xml',
     ],
+    'qweb': [],
+    'assets': {},
     'demo': [],
     'installable': True,
     'auto_install': False,

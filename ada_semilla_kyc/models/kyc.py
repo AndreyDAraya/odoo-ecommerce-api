@@ -9,48 +9,48 @@ class Kyc(models.Model):
     _inherit = ['kyc.personal.mixin', 'kyc.company.mixin']
 
     # Common fields
-    name = fields.Char(string='Full Name')
-    birth_date = fields.Date(string='Birth Date')
-    marital_status = fields.Selection(MARITAL_STATUS_SELECTION, string='Marital Status')
-    profession = fields.Char(string='Profession')
-    phone = fields.Char(string='Phone Number')
-    email = fields.Char(string='Email Address')
-    id_type = fields.Selection(ID_TYPE_SELECTION, string='ID Type')
-    id_number = fields.Char(string='ID Number')
-    address = fields.Text(string='Address')
+    name = fields.Char(string=_('Full Name'))
+    birth_date = fields.Date(string=_('Birth Date'))
+    marital_status = fields.Selection(MARITAL_STATUS_SELECTION, string=_('Marital Status'))
+    profession = fields.Char(string=_('Profession'))
+    phone = fields.Char(string=_('Phone Number'))
+    email = fields.Char(string=_('Email Address'))
+    id_type = fields.Selection(ID_TYPE_SELECTION, string=_('ID Type'))
+    id_number = fields.Char(string=_('ID Number'))
+    address = fields.Text(string=_('Address'))
 
     # Investment type
-    investment_type = fields.Selection(INVESTMENT_TYPE_SELECTION, string='Investment Type')
+    investment_type = fields.Selection(INVESTMENT_TYPE_SELECTION, string=_('Investment Type'))
 
     # Legal acceptances
     accepted_semilla_commitment = fields.Boolean(
-        string='I accept SEMILLA Values, Qualities and Commitment',
-        help='Electronic acceptance of SEMILLA terms',
+        string=_('I accept SEMILLA Values, Qualities and Commitment'),
+        help=_('Electronic acceptance of SEMILLA terms'),
         default=False
     )
     accepted_confidentiality = fields.Boolean(
-        string='I accept the Confidentiality Agreement',
-        help='Acceptance of the non-disclosure agreement',
+        string=_('I accept the Confidentiality Agreement'),
+        help=_('Acceptance of the non-disclosure agreement'),
         default=False
     )
 
     # State and metadata
-    state = fields.Selection(STATE_SELECTION, string='State', default='draft')
-    rejection_reason = fields.Text(string='Rejection Reason', readonly=True)
-    user_id = fields.Many2one('res.users', string='User', default=lambda self: self.env.user)
-    submission_date = fields.Datetime(string='Submission Date', readonly=True)
+    state = fields.Selection(STATE_SELECTION, string=_('State'), default='draft')
+    rejection_reason = fields.Text(string=_('Rejection Reason'), readonly=True)
+    user_id = fields.Many2one('res.users', string=_('User'), default=lambda self: self.env.user)
+    submission_date = fields.Datetime(string=_('Submission Date'), readonly=True)
 
     @api.constrains('email')
     def _check_email(self):
         for record in self:
             if record.email and '@' not in record.email:
-                raise ValidationError(_('El correo electrónico debe tener un formato válido.'))
+                raise ValidationError(_('The email must have a valid format.'))
 
     @api.constrains('phone')
     def _check_phone(self):
         for record in self:
             if record.phone and (len(record.phone) < 6 or len(record.phone) > 14):
-                raise ValidationError(_('El número de teléfono debe tener entre 6 y 14 dígitos.'))
+                raise ValidationError(_('The phone number must have between 6 and 14 digits.'))
 
     @api.model
     def create(self, vals):
@@ -123,7 +123,7 @@ class Kyc(models.Model):
         else:
             # Abrir wizard para ingresar motivo
             return {
-                'name': 'Motivo del Rechazo',
+                'name': _('Rejection Reason'),
                 'type': 'ir.actions.act_window',
                 'res_model': 'kyc.rejection.wizard',
                 'view_mode': 'form',

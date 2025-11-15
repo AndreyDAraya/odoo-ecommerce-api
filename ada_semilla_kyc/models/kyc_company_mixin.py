@@ -6,22 +6,22 @@ class KycCompanyMixin(models.AbstractModel):
     _description = 'Mixin for Company Investment KYC Fields'
 
     # Company investment fields
-    company_name = fields.Char(string='Company Name')
-    company_registration = fields.Char(string='Registration Number')
-    company_position = fields.Char(string='Position in Company')
-    company_website = fields.Char(string='Company Website')
-    company_address = fields.Text(string='Company Address')
-    company_identity_proof = fields.Binary(string='Company Identity Proof')
+    company_name = fields.Char(string=_('Company Name'))
+    company_registration = fields.Char(string=_('Registration Number'))
+    company_position = fields.Char(string=_('Position in Company'))
+    company_website = fields.Char(string=_('Company Website'))
+    company_address = fields.Text(string=_('Company Address'))
+    company_identity_proof = fields.Binary(string=_('Company Identity Proof'))
     company_identity_proof_filename = fields.Char()
-    company_address_proof = fields.Binary(string='Company Address Proof')
+    company_address_proof = fields.Binary(string=_('Company Address Proof'))
     company_address_proof_filename = fields.Char()
-    legal_existence_doc = fields.Binary(string='Legal Existence Document')
+    legal_existence_doc = fields.Binary(string=_('Legal Existence Document'))
     legal_existence_doc_filename = fields.Char()
-    company_wallet_address = fields.Char(string='Company Wallet Address')
-    company_comments = fields.Text(string='Company Comments')
+    company_wallet_address = fields.Char(string=_('Company Wallet Address'))
+    company_comments = fields.Text(string=_('Company Comments'))
 
     # Ultimate Beneficial Owners
-    ubo_ids = fields.One2many('kyc.ubo', 'kyc_id', string='Ultimate Beneficial Owners')
+    ubo_ids = fields.One2many('kyc.ubo', 'kyc_id', string=_('Ultimate Beneficial Owners'))
 
     @api.constrains('company_wallet_address')
     def _check_company_wallet_unique(self):
@@ -33,25 +33,25 @@ class KycCompanyMixin(models.AbstractModel):
                     ('id', '!=', record.id)
                 ])
                 if existing:
-                    raise ValidationError(_('La dirección de wallet de la empresa ya está registrada para este usuario.'))
+                    raise ValidationError(_('The company wallet address is already registered for this user.'))
 
     @api.constrains('investment_type', 'company_name', 'company_registration', 'company_position', 'company_address', 'company_identity_proof', 'company_address_proof', 'legal_existence_doc', 'company_wallet_address', 'state')
     def _check_company_fields(self):
         for record in self:
             if record.state == 'submitted' and record.investment_type == 'company':
                 if not record.company_name:
-                    raise ValidationError(_('El nombre de la empresa es obligatorio para inversión empresarial.'))
+                    raise ValidationError(_('Company name is required for company investment.'))
                 if not record.company_registration:
-                    raise ValidationError(_('El número de registro es obligatorio para inversión empresarial.'))
+                    raise ValidationError(_('Registration number is required for company investment.'))
                 if not record.company_position:
-                    raise ValidationError(_('El cargo en la empresa es obligatorio para inversión empresarial.'))
+                    raise ValidationError(_('Position in company is required for company investment.'))
                 if not record.company_address:
-                    raise ValidationError(_('El domicilio de la empresa es obligatorio para inversión empresarial.'))
+                    raise ValidationError(_('Company address is required for company investment.'))
                 if not record.company_identity_proof:
-                    raise ValidationError(_('El comprobante de identidad es obligatorio para inversión empresarial.'))
+                    raise ValidationError(_('Company identity proof is required for company investment.'))
                 if not record.company_address_proof:
-                    raise ValidationError(_('El comprobante de domicilio es obligatorio para inversión empresarial.'))
+                    raise ValidationError(_('Company address proof is required for company investment.'))
                 if not record.legal_existence_doc:
-                    raise ValidationError(_('El documento de existencia legal es obligatorio para inversión empresarial.'))
+                    raise ValidationError(_('Legal existence document is required for company investment.'))
                 if not record.company_wallet_address:
-                    raise ValidationError(_('La dirección wallet es obligatoria para inversión empresarial.'))
+                    raise ValidationError(_('Company wallet address is required for company investment.'))

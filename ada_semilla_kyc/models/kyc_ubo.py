@@ -6,13 +6,13 @@ class KycUbo(models.Model):
     _description = 'Ultimate Beneficial Owner'
     _order = 'name'
 
-    kyc_id = fields.Many2one('kyc.kyc', string='KYC Application', required=True, ondelete='cascade')
-    name = fields.Char(string='Full Name', required=True)
-    email = fields.Char(string='Email Address')
-    ownership_percentage = fields.Float(string='Ownership Percentage', required=True)
+    kyc_id = fields.Many2one('kyc.kyc', string=_('KYC Application'), required=True, ondelete='cascade')
+    name = fields.Char(string=_('Full Name'), required=True)
+    email = fields.Char(string=_('Email Address'))
+    ownership_percentage = fields.Float(string=_('Ownership Percentage'), required=True)
 
     @api.constrains('ownership_percentage')
     def _check_ownership_percentage(self):
         for record in self:
             if record.ownership_percentage <= 0 or record.ownership_percentage > 100:
-                raise ValidationError(_('El porcentaje de propiedad debe estar entre 0.01 y 100.'))
+                raise ValidationError(_('The ownership percentage must be between 0.01 and 100.'))

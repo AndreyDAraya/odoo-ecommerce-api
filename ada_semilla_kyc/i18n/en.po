@@ -14,3 +14,283 @@ msgstr "KYC Verification"
 #: model_terms:ir.ui.view,arch_db:ada_semilla_kyc.portal_my_home_kyc
 msgid "Complete your KYC verification process to access all services"
 msgstr "Complete your KYC verification process to access all services"
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc.py:0
+msgid "The email must have a valid format."
+msgstr "The email must have a valid format."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc.py:0
+msgid "The phone number must have between 6 and 14 digits."
+msgstr "The phone number must have between 6 and 14 digits."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_personal_mixin.py:0
+msgid "The wallet address is already registered for this user."
+msgstr "The wallet address is already registered for this user."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_personal_mixin.py:0
+msgid "Identity proof is required for personal investment."
+msgstr "Identity proof is required for personal investment."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_personal_mixin.py:0
+msgid "Selfie with ID is required for personal investment."
+msgstr "Selfie with ID is required for personal investment."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_personal_mixin.py:0
+msgid "Address proof is required for personal investment."
+msgstr "Address proof is required for personal investment."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_personal_mixin.py:0
+msgid "Wallet address is required for personal investment."
+msgstr "Wallet address is required for personal investment."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_company_mixin.py:0
+msgid "The company wallet address is already registered for this user."
+msgstr "The company wallet address is already registered for this user."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_company_mixin.py:0
+msgid "Company name is required for company investment."
+msgstr "Company name is required for company investment."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_company_mixin.py:0
+msgid "Registration number is required for company investment."
+msgstr "Registration number is required for company investment."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_company_mixin.py:0
+msgid "Position in company is required for company investment."
+msgstr "Position in company is required for company investment."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_company_mixin.py:0
+msgid "Company address is required for company investment."
+msgstr "Company address is required for company investment."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_company_mixin.py:0
+msgid "Company identity proof is required for company investment."
+msgstr "Company identity proof is required for company investment."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_company_mixin.py:0
+msgid "Company address proof is required for company investment."
+msgstr "Company address proof is required for company investment."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_company_mixin.py:0
+msgid "Legal existence document is required for company investment."
+msgstr "Legal existence document is required for company investment."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_company_mixin.py:0
+msgid "Company wallet address is required for company investment."
+msgstr "Company wallet address is required for company investment."
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc_ubo.py:0
+msgid "The ownership percentage must be between 0.01 and 100."
+msgstr "The ownership percentage must be between 0.01 and 100."
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__name
+msgid "Full Name"
+msgstr "Full Name"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__birth_date
+msgid "Birth Date"
+msgstr "Birth Date"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__marital_status
+msgid "Marital Status"
+msgstr "Marital Status"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__profession
+msgid "Profession"
+msgstr "Profession"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__phone
+msgid "Phone Number"
+msgstr "Phone Number"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__email
+msgid "Email Address"
+msgstr "Email Address"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__id_type
+msgid "ID Type"
+msgstr "ID Type"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__id_number
+msgid "ID Number"
+msgstr "ID Number"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__address
+msgid "Address"
+msgstr "Address"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__investment_type
+msgid "Investment Type"
+msgstr "Investment Type"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__accepted_semilla_commitment
+msgid "I accept SEMILLA Values, Qualities and Commitment"
+msgstr "I accept SEMILLA Values, Qualities and Commitment"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,help:kyc.model_kyc_kyc__accepted_semilla_commitment
+msgid "Electronic acceptance of SEMILLA terms"
+msgstr "Electronic acceptance of SEMILLA terms"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__accepted_confidentiality
+msgid "I accept the Confidentiality Agreement"
+msgstr "I accept the Confidentiality Agreement"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,help:kyc.model_kyc_kyc__accepted_confidentiality
+msgid "Acceptance of the non-disclosure agreement"
+msgstr "Acceptance of the non-disclosure agreement"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__state
+msgid "State"
+msgstr "State"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__rejection_reason
+msgid "Rejection Reason"
+msgstr "Rejection Reason"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__user_id
+msgid "User"
+msgstr "User"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_kyc__submission_date
+msgid "Submission Date"
+msgstr "Submission Date"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_company_mixin__company_name
+msgid "Company Name"
+msgstr "Company Name"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_company_mixin__company_registration
+msgid "Registration Number"
+msgstr "Registration Number"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_company_mixin__company_position
+msgid "Position in Company"
+msgstr "Position in Company"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_company_mixin__company_website
+msgid "Company Website"
+msgstr "Company Website"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_company_mixin__company_address
+msgid "Company Address"
+msgstr "Company Address"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_company_mixin__company_identity_proof
+msgid "Company Identity Proof"
+msgstr "Company Identity Proof"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_company_mixin__company_address_proof
+msgid "Company Address Proof"
+msgstr "Company Address Proof"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_company_mixin__legal_existence_doc
+msgid "Legal Existence Document"
+msgstr "Legal Existence Document"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_company_mixin__company_wallet_address
+msgid "Company Wallet Address"
+msgstr "Company Wallet Address"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_company_mixin__company_comments
+msgid "Company Comments"
+msgstr "Company Comments"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_company_mixin__ubo_ids
+msgid "Ultimate Beneficial Owners"
+msgstr "Ultimate Beneficial Owners"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_personal_mixin__identity_proof
+msgid "Identity Proof"
+msgstr "Identity Proof"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_personal_mixin__selfie_with_id
+msgid "Selfie with ID"
+msgstr "Selfie with ID"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_personal_mixin__address_proof
+msgid "Address Proof"
+msgstr "Address Proof"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_personal_mixin__wallet_address
+msgid "Wallet Address"
+msgstr "Wallet Address"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_personal_mixin__personal_comments
+msgid "Comments"
+msgstr "Comments"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_ubo__kyc_id
+msgid "KYC Application"
+msgstr "KYC Application"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_ubo__name
+msgid "Full Name"
+msgstr "Full Name"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_ubo__email
+msgid "Email Address"
+msgstr "Email Address"
+
+#. module: ada_semilla_kyc
+#: model:ir.model.fields,field_description:kyc.model_kyc_ubo__ownership_percentage
+msgid "Ownership Percentage"
+msgstr "Ownership Percentage"
+
+#. module: ada_semilla_kyc
+#: code:addons/ada_semilla_kyc/models/kyc.py:0
+msgid "Rejection Reason"
+msgstr "Rejection Reason"
