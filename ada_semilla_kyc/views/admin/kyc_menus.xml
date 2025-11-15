@@ -37,6 +37,12 @@
         parent="menu_kyc_root"
         sequence="20" />
 
+    <menuitem id="menu_kyc_validators"
+        name="Validators"
+        parent="menu_kyc_root"
+        action="action_kyc_validators"
+        sequence="30" />
+
     <menuitem id="menu_kyc_analytics"
         name="Analytics"
         parent="menu_kyc_reporting"

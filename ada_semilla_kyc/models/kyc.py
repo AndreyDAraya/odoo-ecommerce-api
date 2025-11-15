@@ -98,12 +98,55 @@ class Kyc(models.Model):
                 if self.user_id and self.user_id.email:
                     email_values['email_from'] = self.user_id.email
 
-                # Use sudo() to send email with admin privileges
+                # Send to user
                 template.sudo().with_context(lang=lang).send_mail(
                     self.id,
                     force_send=True,
                     email_values=email_values
                 )
+
+        # If submitted, send notification to validators
+        if new_state == 'submitted':
+            validators = self.env['kyc.validator'].search([('active', '=', True)])
+            if validators:
+                for validator in validators:
+                    # Send email to each validator
+                    self._send_notification_to_validator(validator)
+
+    def _send_notification_to_validator(self, validator):
+        """Send notification email to a specific validator"""
+        self.ensure_one()
+
+        # You can create a specific template or use mail.mail directly
+        # For simplicity, send a direct email
+
+        subject = f"KYC Application Submitted - {self.name}"
+        body = f"""
+        Dear {validator.name},
+
+        A new KYC application has been submitted by {self.name} ({self.user_id.name if self.user_id else 'Unknown User'}).
+
+        Application details:
+        - Name: {self.name}
+        - Email: {self.email}
+        - Investment Type: {self.investment_type}
+        - Submitted Date: {self.submission_date}
+
+        Please review the application in the KYC system.
+
+        Best regards,
+        The KYC System
+        """
+
+        mail_values = {
+            'subject': subject,
+            'body_html': body,
+            'email_to': validator.email,
+            'email_from': 'system@semilla.com',  # Configure as needed
+        }
+
+        mail = self.env['mail.mail'].sudo().create(mail_values)
+        mail.send()
 
     def action_submit(self):
         self.ensure_one()

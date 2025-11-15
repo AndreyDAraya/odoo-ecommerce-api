@@ -22,6 +22,7 @@
         'views/admin/kyc_graph.xml',
         'views/admin/kyc_calendar.xml',
         'views/admin/kyc_actions.xml',
+        'views/admin/kyc_validator_views.xml',
         'views/admin/kyc_menus.xml',
         'views/portal_templates.xml',
         'views/steps/step_semilla.xml',
