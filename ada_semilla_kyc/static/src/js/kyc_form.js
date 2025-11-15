@@ -266,6 +266,29 @@ function toggleNextCompanyData() {
     }
 }
 
+// Function to show loading state on button
+function showLoading(button, text = 'Guardando...') {
+    if (!button) return;
+    button.disabled = true;
+    const originalText = button.innerHTML;
+    button.dataset.originalText = originalText;
+    button.innerHTML = `
+        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+        ${text}
+    `;
+    return originalText;
+}
+
+// Function to hide loading state on button
+function hideLoading(button) {
+    if (!button) return;
+    button.disabled = false;
+    const originalText = button.dataset.originalText;
+    if (originalText) {
+        button.innerHTML = originalText;
+    }
+}
+
 // Function to save acceptance via AJAX
 async function saveAcceptance(step, accepted) {
     try {
@@ -583,7 +606,9 @@ document.addEventListener('DOMContentLoaded', function() {
         nextSemilla.addEventListener('click', async () => {
             const accepted = document.getElementById('accepted_semilla_commitment').checked;
             if (accepted) {
+                showLoading(nextSemilla, 'Guardando aceptación...');
                 const success = await saveAcceptance('semilla', accepted);
+                hideLoading(nextSemilla);
                 if (success) {
                     showStep('step-confidentiality');
                 }
@@ -596,7 +621,9 @@ document.addEventListener('DOMContentLoaded', function() {
         nextConfidentiality.addEventListener('click', async () => {
             const accepted = document.getElementById('accepted_confidentiality').checked;
             if (accepted) {
+                showLoading(nextConfidentiality, 'Guardando aceptación...');
                 const success = await saveAcceptance('confidentiality', accepted);
+                hideLoading(nextConfidentiality);
                 if (success) {
                     showStep('step-personal-data');
                     toggleNextPersonalData();
@@ -609,7 +636,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const nextPersonalData = document.getElementById('next-personal-data');
     if (nextPersonalData) {
         nextPersonalData.addEventListener('click', async () => {
+            showLoading(nextPersonalData, 'Guardando datos personales...');
             const success = await savePersonalData();
+            hideLoading(nextPersonalData);
             if (success) {
                 showStep('step-investment-type');
             }
@@ -621,7 +650,9 @@ document.addEventListener('DOMContentLoaded', function() {
         nextInvestmentType.addEventListener('click', async () => {
             const investmentType = document.querySelector('input[name="investment_type"]:checked')?.value;
             if (investmentType) {
+                showLoading(nextInvestmentType, 'Guardando tipo de inversión...');
                 const success = await saveInvestmentType(investmentType);
+                hideLoading(nextInvestmentType);
                 if (success) {
                     showSpecificFields(investmentType);
                     // Show the correct step based on investment type
@@ -642,6 +673,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Save company data before proceeding to UBO step
             const investmentType = document.querySelector('input[name="investment_type"]:checked')?.value;
             if (investmentType === 'company') {
+                showLoading(nextSpecificData, 'Guardando datos de empresa...');
                 // Use FormData to handle files
                 const formData = new FormData();
 
@@ -676,6 +708,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         body: formData,
                     });
                     const result = await response.json();
+                    hideLoading(nextSpecificData);
                     if (result.success) {
                         showStep('step-ubo');
                         updateStepper(6);
@@ -684,6 +717,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                 } catch (error) {
                     console.error('Error saving company data:', error);
+                    hideLoading(nextSpecificData);
                     alert('Error saving company data.');
                 }
             } else {

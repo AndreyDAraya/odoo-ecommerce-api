@@ -4,7 +4,7 @@
         <!-- Email template for KYC submitted -->
         <record id="mail_template_kyc_submitted" model="mail.template">
             <field name="name">KYC: Application Submitted</field>
-            <field name="model_id" ref="model_kyc_kyc"/>
+            <field name="model_id" ref="model_kyc_kyc" />
             <field name="email_from">${object.user_id.email or "hola@innovationlab.cr"}</field>
             <field name="email_to">${object.email}</field>
             <field name="subject">Your KYC application has been submitted - Semilla</field>
@@ -18,13 +18,13 @@
     The Semilla Team</p>
 </div>
             ]]></field>
-            <field name="auto_delete" eval="True"/>
+            <field name="auto_delete" eval="True" />
         </record>
 
         <!-- Email template for KYC approved -->
         <record id="mail_template_kyc_approved" model="mail.template">
             <field name="name">KYC: Application Approved</field>
-            <field name="model_id" ref="model_kyc_kyc"/>
+            <field name="model_id" ref="model_kyc_kyc" />
             <field name="email_from">${object.user_id.email or "hola@innovationlab.cr"}</field>
             <field name="email_to">${object.email}</field>
             <field name="subject">Congratulations! Your KYC application has been approved - Semilla</field>
@@ -38,13 +38,13 @@
     The Semilla Team</p>
 </div>
             ]]></field>
-            <field name="auto_delete" eval="True"/>
+            <field name="auto_delete" eval="True" />
         </record>
 
         <!-- Email template for KYC rejected -->
         <record id="mail_template_kyc_rejected" model="mail.template">
             <field name="name">KYC: Application Rejected</field>
-            <field name="model_id" ref="model_kyc_kyc"/>
+            <field name="model_id" ref="model_kyc_kyc" />
             <field name="email_from">${object.user_id.email or "hola@innovationlab.cr"}</field>
             <field name="email_to">${object.email}</field>
             <field name="subject">Your KYC application has been rejected - Semilla</field>
@@ -61,7 +61,34 @@
     The Semilla Team</p>
 </div>
             ]]></field>
-            <field name="auto_delete" eval="True"/>
+            <field name="auto_delete" eval="True" />
+        </record>
+
+        <!-- Email template for KYC step 3 completion to validators -->
+        <record id="mail_template_kyc_step3_completed" model="mail.template">
+            <field name="name">KYC: Step 3 Completed Notification</field>
+            <field name="model_id" ref="model_kyc_kyc" />
+            <field name="email_from">hola@innovationlab.cr</field>
+            <field name="email_to">${ctx.get('validator_email', '')}</field>
+            <field name="subject">KYC Paso 3 Completado - ${object.name}</field>
+            <field name="body_html"><![CDATA[
+<div style="margin: 0px; padding: 0px;">
+    <p>Estimado validador,</p>
+    <p>Un usuario ha completado el paso 3 del proceso KYC y está listo para ser agregado al grupo de Exploradores de Odoo.</p>
+    <p><strong>Detalles del usuario:</strong></p>
+    <ul>
+        <li><strong>Nombre:</strong> <t t-out="object.name"/></li>
+        <li><strong>Email:</strong> <t t-out="object.email"/></li>
+        <li><strong>Teléfono:</strong> <t t-out="object.phone"/></li>
+        <li><strong>Tipo de ID:</strong> <t t-out="object.id_type"/></li>
+        <li><strong>Número de ID:</strong> <t t-out="object.id_number"/></li>
+        <li><strong>Usuario:</strong> <t t-out="object.user_id.name or 'N/A'"/></li>
+    </ul>
+    <p>Por favor, proceda con la aprobación y asignación del usuario al grupo de Exploradores de Odoo.</p>
+    <p>Saludos,<br/>Sistema KYC Semilla</p>
+</div>
+            ]]></field>
+            <field name="auto_delete" eval="True" />
         </record>
     </data>
 </odoo>

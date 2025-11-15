@@ -211,6 +211,10 @@ class KycPortal(http.Controller):
             'id_number': data.get('id_number'),
             'address': data.get('address'),
         })
+
+        # Send email notification to validators when personal data is completed (step 3)
+        self._send_step3_completion_email_to_validators(kyc_record)
+
         return request.make_response('{"success": true}', headers=[('Content-Type', 'application/json')])
 
     @http.route('/my/kyc/save_investment_type', type='http', auth='user', methods=['POST'], csrf=False)
@@ -344,6 +348,27 @@ class KycPortal(http.Controller):
         if kyc_record and kyc_record.state == 'rejected':
             kyc_record.write({'state': 'draft'})
         return request.redirect('/my/kyc')
+
+    def _send_step3_completion_email_to_validators(self, kyc_record):
+        """Send email notification to validators when step 3 (personal data) is completed"""
+        # Get active validators
+        validators = request.env['kyc.validator'].search([('active', '=', True)])
+        if not validators:
+            return
+
+        # Use email template
+        template = request.env.ref('ada_semilla_kyc.mail_template_kyc_step3_completed', raise_if_not_found=False)
+        if not template:
+            return
+
+        # Send email to each validator
+        for validator in validators:
+            # Send using template with validator email in context
+            template.sudo().with_context(validator_email=validator.partner_email).send_mail(
+                kyc_record.id,
+                force_send=True,
+                email_values={'email_to': validator.partner_email}
+            )
 
     def _process_file(self, file_field):
         if file_field and hasattr(file_field, 'filename'):
