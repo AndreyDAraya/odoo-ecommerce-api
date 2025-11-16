@@ -368,6 +368,12 @@
                                         Pending!</strong> Some legal requirements are still pending
                                         acceptance. </div>
                                 </page>
+
+                                <!-- ACTIVITY TAB -->
+                                <page string="Activities History" name="activity_tab">
+                                    <field name="message_ids" widget="mail_thread"
+                                        options="{'post_refresh': 'recipients'}" />
+                                </page>
                             </notebook>
                         </div>
 

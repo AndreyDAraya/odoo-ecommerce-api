@@ -9,7 +9,7 @@ class Kyc(models.Model):
     _name = 'kyc.kyc'
     _description = 'KYC Application'
     _order = 'submission_date desc'
-    _inherit = ['kyc.personal.mixin', 'kyc.company.mixin']
+    _inherit = ['kyc.personal.mixin', 'kyc.company.mixin', 'mail.thread']
 
     # Common fields
     name = fields.Char(string=_('Full Name'))
@@ -71,13 +71,27 @@ class Kyc(models.Model):
 
         result = super(Kyc, self).write(vals)
 
-        # Send email notifications for state changes
+        # Create activity messages for state changes
         for record in self:
             new_state = vals.get('state')
             if new_state and new_state != old_states.get(record.id):
+                record._create_state_change_activity(new_state)
                 record._send_state_change_email(new_state)
 
         return result
+
+    def _create_state_change_activity(self, new_state):
+        """Create activity message for state change"""
+        self.ensure_one()
+
+        state_messages = {
+            'submitted': 'KYC application submitted for review',
+            'approved': 'KYC application approved',
+            'rejected': 'KYC application rejected'
+        }
+
+        message = state_messages.get(new_state, f'KYC state changed to {new_state}')
+        self.message_post(body=message, subtype_xmlid='mail.mt_note')
 
     def _send_state_change_email(self, new_state):
         """Send email notification when KYC state changes"""
@@ -108,11 +122,19 @@ class Kyc(models.Model):
                         force_send=True
                     )
                     _logger.info(f"KYC Debug: Email sent successfully, result: {result}")
+                    # Log email sending activity
+                    self.message_post(body=f"Email notification sent for {new_state} state",
+                                    subtype_xmlid='mail.mt_note')
                 except Exception as e:
                     _logger.error(f"KYC Debug: Error sending email: {e}")
+                    # Log email sending failure
+                    self.message_post(body=f"Failed to send email notification for {new_state} state: {str(e)}",
+                                    subtype_xmlid='mail.mt_note')
 
             else:
                 _logger.error(f"KYC Debug: Template '{template_ref}' not found")
+                self.message_post(body=f"Email template not found for {new_state} state",
+                                subtype_xmlid='mail.mt_note')
         else:
             _logger.warning(f"KYC Debug: No template mapping found for state '{new_state}'")
 
