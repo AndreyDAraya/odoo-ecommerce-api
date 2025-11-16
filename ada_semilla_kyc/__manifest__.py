@@ -1,15 +1,16 @@
 {
     'name': 'KYC Module',
     'version': '1.0.0',
-    'category': 'ADA Tools',
+    'category': 'IL Tools',
     'summary': 'Sistema de verificación KYC para usuarios individuales y empresariales',
     'description': """
         Este módulo implementa un sistema KYC completo con soporte para tipos personal y empresarial,
         incluyendo uploads de documentos, aceptaciones legales y workflow de aprobación.
     """,
-    'author': 'Andrey Delgado Araya',
+     'author': 'Innovation lab',
+    'website': 'https://www.innovationlab.cr',
+    'category': 'IL Tools',
     'license': 'LGPL-3',
-    'website': 'https://www.semilla.cr',
     'depends': ['base', 'website', 'portal'],
     'data': [
         'security/ir.model.access.csv',

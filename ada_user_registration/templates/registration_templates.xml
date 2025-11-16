@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="registration_form_template" name="User Registration Form">
+            <t t-call="website.layout">
+                <t t-set-slot="content">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-md-6">
+                                <!-- Error Messages -->
+                                <t t-if="error">
+                                    <div class="alert alert-danger" role="alert">
+                                        <t t-esc="error" />
+                                    </div>
+                                </t>
+
+                                <div style="padding: 1rem;">
+                                    <form action="/user/register" method="post"
+                                        id="registration-form" class="oe_login_form">
+                                        <div id="loading-overlay"
+                                            class="d-none position-absolute top-0 start-0 w-100 h-100 bg-white bg-opacity-75 d-flex align-items-center justify-content-center"
+                                            style="z-index: 10;">
+                                            <div class="spinner-border text-primary"
+                                                role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                            <span class="ms-2">Creando usuario...</span>
+                                        </div>
+
+                                        <input type="hidden" name="csrf_token"
+                                            t-att-value="request.csrf_token()" />
+
+                                        <!-- Full Name -->
+                                        <div class="form-group mb-3">
+                                            <label for="full_name" class="form-label">Full Name</label>
+                                            <input type="text" class="form-control"
+                                                id="full_name" name="full_name"
+                                                placeholder="Enter your full name"
+                                                required="required" />
+                                        </div>
+
+                                        <!-- Email -->
+                                        <div class="form-group mb-3">
+                                            <label for="email" class="form-label">Email Address</label>
+                                            <input type="email" class="form-control" id="email"
+                                                name="email" placeholder="Enter your email"
+                                                required="required" />
+                                        </div>
+
+                                        <!-- Password -->
+                                        <div class="form-group mb-3">
+                                            <label for="password" class="form-label">Password</label>
+                                            <input type="password" class="form-control"
+                                                id="password" name="password"
+                                                placeholder="Enter your password"
+                                                required="required" minlength="8" />
+                                        </div>
+
+                                        <!-- Confirm Password -->
+                                        <div class="form-group mb-3">
+                                            <label for="confirm_password" class="form-label">Confirm
+                                                Password</label>
+                                            <input type="password" class="form-control"
+                                                id="confirm_password" name="confirm_password"
+                                                placeholder="Confirm your password"
+                                                required="required" minlength="8" />
+                                        </div>
+
+                                        <!-- Confidentiality Agreement -->
+                                        <div class="form-check mb-4">
+                                            <input class="form-check-input" type="checkbox"
+                                                id="accepted_confidentiality"
+                                                name="accepted_confidentiality"
+                                                required="required" />
+                                            <label class="form-check-label small"
+                                                for="accepted_confidentiality"> I accept the <a
+                                                    href="/confidentiality-agreement"
+                                                    target="_blank">Confidentiality Agreement</a>
+                                                and Privacy Policy </label>
+                                        </div>
+
+                                        <!-- Submit Button -->
+                                        <div class="text-center">
+                                            <button type="submit" class="btn btn-primary w-100">
+                                                Register</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- JavaScript for loading indicator -->
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                        const form = document.getElementById('registration-form');
+                        const loadingOverlay = document.getElementById('loading-overlay');
+                        form.addEventListener('submit', function(e) {
+                        loadingOverlay.classList.remove('d-none');
+                        loadingOverlay.style.display = 'flex';
+                        });
+                        });
+                    </script>
+                </t>
+            </t>
+        </template>
+
+        <!-- Success Page -->
+        <template id="registration_success_template" name="Registration Success">
+            <t t-call="website.layout">
+                <t t-set-slot="content">
+                    <div class="container py-5">
+                        <div class="row justify-content-center">
+                            <div class="col-md-6 text-center">
+                                <h2 class="text-success mb-3">Registro Exitoso</h2>
+                                <p class="lead mb-4">Su cuenta ha sido creada correctamente.</p>
+                                <p class="mb-4">Le hemos enviado un correo con las instrucciones
+                                    para activar su cuenta.</p>
+                                <div class="d-grid gap-2 col-md-6 mx-auto">
+                                    <a href="/web/login" class="btn btn-primary">Iniciar Sesión</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <!-- Verification Result Page -->
+        <template id="verification_result_template" name="Verification Result">
+            <t t-call="website.layout">
+                <t t-set-slot="content">
+                    <div class="container py-5">
+                        <div class="row justify-content-center">
+                            <div class="col-md-6 text-center">
+                                <t t-if="success">
+                                    <h2 class="text-success mb-3">¡Cuenta Verificada!</h2>
+                                    <p class="lead mb-4">
+                                        <t t-esc="message" />
+                                    </p>
+                                    <div class="d-grid gap-2 col-md-6 mx-auto">
+                                        <a href="/web/login" class="btn btn-primary">Iniciar Sesión</a>
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <h2 class="text-danger mb-3">✕ Error de Verificación</h2>
+                                    <p class="lead mb-4">
+                                        <t t-esc="message" />
+                                    </p>
+                                    <div class="d-grid gap-2 col-md-6 mx-auto">
+                                        <a href="/user/register" class="btn btn-danger">Registrar
+                                            Nueva Cuenta</a>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

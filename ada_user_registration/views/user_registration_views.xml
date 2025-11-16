@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- User Registration List View -->
+        <record id="view_user_registration_list" model="ir.ui.view">
+            <field name="name">user.registration.list</field>
+            <field name="model">user.registration</field>
+            <field name="arch" type="xml">
+                <list string="User Registrations">
+                    <field name="full_name" />
+                    <field name="email" />
+                    <field name="registration_date" />
+                    <field name="state" />
+                </list>
+            </field>
+        </record>
+
+        <!-- User Registration Form View -->
+        <record id="view_user_registration_form" model="ir.ui.view">
+            <field name="name">user.registration.form</field>
+            <field name="model">user.registration</field>
+            <field name="arch" type="xml">
+                <form string="User Registration">
+                    <header>
+                        <field name="state" widget="statusbar" />
+                        <button name="action_confirm_registration" string="Confirm Registration"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'" />
+                        <button name="action_reject_registration" string="Reject Registration"
+                            type="object" class="btn-danger"
+                            invisible="state != 'draft'" />
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="full_name" />
+                            <field name="email" />
+                        </group>
+                        <group>
+                            <field name="password" password="True" />
+                            <field name="confirm_password" password="True" />
+                        </group>
+                        <group>
+                            <field name="accepted_confidentiality" />
+                            <field name="registration_date" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action for User Registration Menu -->
+        <record id="user_registration_action" model="ir.actions.act_window">
+            <field name="name">User Registrations</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">user.registration</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Menu Item -->
+        <menuitem id="user_registration_menu" name="User Registration"
+            action="user_registration_action"
+            web_icon="ada_user_registration,static/description/icon.png" />
+    </data>
+</odoo>
