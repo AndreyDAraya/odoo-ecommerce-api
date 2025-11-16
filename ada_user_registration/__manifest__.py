@@ -11,7 +11,7 @@
     'author': 'Innovation lab',
     'website': 'https://www.innovationlab.cr',
     'category': 'IL Tools',
-    'language': 'en_US',
+    'language': 'fr_FR',
     'version': '1.0',
     'license': 'LGPL-3',
     'icon': '/ada_user_registration/static/description/icon.png',

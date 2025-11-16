@@ -11,16 +11,16 @@ class UserRegistration(models.Model):
     _description = 'User Registration'
     _rec_name = 'full_name'
 
-    full_name = fields.Char(string='Full Name', required=True)
-    email = fields.Char(string='Email', required=True)
-    password = fields.Char(string='Password', required=True)
-    confirm_password = fields.Char(string='Confirm Password', required=True)
+    full_name = fields.Char(string='Nom complet', required=True)
+    email = fields.Char(string='Adresse e-mail', required=True)
+    password = fields.Char(string='Mot de passe', required=True)
+    confirm_password = fields.Char(string='Confirmer le mot de passe', required=True)
     accepted_confidentiality = fields.Boolean(
-        string='I accept the Confidentiality Agreement',
+        string="J'accepte l'accord de confidentialité",
         required=True
     )
     registration_date = fields.Datetime(
-        string='Registration Date',
+        string="Date d'inscription",
         default=lambda self: fields.Datetime.now()
     )
     verification_token = fields.Char(
@@ -38,11 +38,11 @@ class UserRegistration(models.Model):
         readonly=True
     )
     state = fields.Selection([
-        ('draft', 'Draft'),
-        ('confirmed', 'Confirmed'),
-        ('active', 'Active'),
-        ('rejected', 'Rejected')
-    ], default='draft', string='Status')
+        ('draft', 'Brouillon'),
+        ('confirmed', 'Confirmé'),
+        ('active', 'Actif'),
+        ('rejected', 'Rejeté')
+    ], default='draft', string='Statut')
     
     def _compute_verification_url(self):
         """Compute the verification URL for email template"""
@@ -68,7 +68,7 @@ class UserRegistration(models.Model):
                     ('login', '=', record.email)
                 ], limit=1)
                 if existing_user:
-                    raise ValidationError(_('Email address is already registered.'))
+                    raise ValidationError(_('L\'adresse e-mail est déjà enregistrée.'))
 
                 # Check if email already exists in other registrations
                 existing_registration = self.env['user.registration'].search([
@@ -77,28 +77,28 @@ class UserRegistration(models.Model):
                     ('state', 'not in', ['rejected'])
                 ], limit=1)
                 if existing_registration:
-                    raise ValidationError(_('This email is already being used for registration.'))
+                    raise ValidationError(_('Cet email est déjà utilisé pour l\'inscription.'))
 
     @api.constrains('password', 'confirm_password')
     def _check_passwords(self):
         for record in self:
             if record.password and record.confirm_password:
                 if record.password != record.confirm_password:
-                    raise ValidationError(_('Passwords do not match.'))
+                    raise ValidationError(_('Les mots de passe ne correspondent pas.'))
                 if len(record.password) < 8:
-                    raise ValidationError(_('Password must be at least 8 characters long.'))
+                    raise ValidationError(_('Le mot de passe doit contenir au moins 8 caractères.'))
 
     @api.constrains('accepted_confidentiality')
     def _check_confidentiality(self):
         for record in self:
             if not record.accepted_confidentiality:
-                raise ValidationError(_('You must accept the confidentiality agreement to register.'))
+                raise ValidationError(_('Vous devez accepter l\'accord de confidentialité pour vous inscrire.'))
 
     def action_confirm_registration(self):
         """Confirm the registration and create the Portal user after email verification"""
         self.ensure_one()
         if self.state != 'draft':
-            raise ValidationError(_('Registration is not in draft state.'))
+            raise ValidationError(_('L\'inscription n\'est pas en état brouillon.'))
 
         try:
             # Create partner first
@@ -143,7 +143,7 @@ class UserRegistration(models.Model):
         except Exception as e:
             # If user creation fails, mark registration as rejected
             self.write({'state': 'rejected'})
-            raise ValidationError(_('Failed to create user account: %s') % str(e))
+            raise ValidationError(_('Échec de la création du compte utilisateur : %s') % str(e))
 
     def action_reject_registration(self):
         """Reject the registration"""
@@ -196,11 +196,11 @@ class UserRegistration(models.Model):
         ], limit=1)
 
         if not registration:
-            return False, _("Invalid or already used verification token.")
+            return False, _("Jeton de vérification invalide ou déjà utilisé.")
 
         # Check if token has expired
         if registration.token_expiry and odoo_fields.Datetime.now() > registration.token_expiry:
-            return False, _("The verification token has expired. Please request a new verification link.")
+            return False, _("Le jeton de vérification a expiré. Veuillez demander un nouveau lien de vérification.")
 
         try:
             # If user doesn't exist yet, create it
@@ -222,7 +222,7 @@ class UserRegistration(models.Model):
                 'token_expiry': False,
             })
 
-            return True, _("Account verified successfully! You can now login with your email. Welcome, %(name)s.", name=user.name)
+            return True, _("Compte vérifié avec succès ! Vous pouvez maintenant vous connecter avec votre e-mail. Bienvenue, %(name)s.", name=user.name)
         except Exception as e:
             registration.write({'state': 'rejected'})
-            return False, _("Error verifying account: %(error)s", error=str(e))
+            return False, _("Erreur de vérification du compte : %(error)s", error=str(e))

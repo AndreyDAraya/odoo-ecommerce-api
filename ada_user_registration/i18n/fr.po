@@ -17,68 +17,88 @@ msgstr ""
 
 #. module: ada_user_registration
 #: model:mail.template,subject:ada_user_registration.registration_verification_email_template
-msgid "Account Verification - Semilla"
-msgstr "Vérification de compte - Semilla"
+msgid "Vérification de compte - Semilla"
+msgstr ""
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:user_registration.field_user_registration__verification_token
+msgid "Verification Token"
+msgstr "Jeton de vérification"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:user_registration.field_user_registration__token_expiry
+msgid "Token Expiry"
+msgstr "Expiration du jeton"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:user_registration.field_user_registration__verification_url_computed
+msgid "Verification URL"
+msgstr "URL de vérification"
+
+#. module: ada_user_registration
+#: model:mail.template,name:ada_user_registration.registration_verification_email_template
+msgid "Account Verification Email"
+msgstr "E-mail de vérification de compte"
 
 #. module: ada_user_registration
 #: model:ir.model,name:user_registration.model_user_registration
-msgid "User Registration"
-msgstr "Inscription utilisateur"
+msgid "Inscription utilisateur"
+msgstr ""
 
 #. module: ada_user_registration
 #: model:ir.model.fields,field_description:user_registration.field_user_registration__accepted_confidentiality
-msgid "I accept the Confidentiality Agreement"
-msgstr "J'accepte l'accord de confidentialité"
+msgid "J'accepte l'accord de confidentialité"
+msgstr ""
 
 #. module: ada_user_registration
 #: model:ir.model.fields,field_description:user_registration.field_user_registration__email
-msgid "Email"
-msgstr "Email"
+msgid "Adresse e-mail"
+msgstr ""
 
 #. module: ada_user_registration
 #: model:ir.model.fields,field_description:user_registration.field_user_registration__full_name
-msgid "Full Name"
-msgstr "Nom complet"
+msgid "Nom complet"
+msgstr ""
 
 #. module: ada_user_registration
 #: model:ir.model.fields,field_description:user_registration.field_user_registration__password
-msgid "Password"
-msgstr "Mot de passe"
+msgid "Mot de passe"
+msgstr ""
 
 #. module: ada_user_registration
 #: model:ir.model.fields,field_description:user_registration.field_user_registration__confirm_password
-msgid "Confirm Password"
-msgstr "Confirmer le mot de passe"
+msgid "Confirmer le mot de passe"
+msgstr ""
 
 #. module: ada_user_registration
 #: model:ir.model.fields,field_description:user_registration.field_user_registration__state
-msgid "Status"
-msgstr "Statut"
+msgid "Statut"
+msgstr ""
 
 #. module: ada_user_registration
 #: model:ir.model.fields.selection,name:user_registration.selection__user_registration__state__draft
-msgid "Draft"
-msgstr "Brouillon"
+msgid "Brouillon"
+msgstr ""
 
 #. module: ada_user_registration
 #: model:ir.model.fields.selection,name:user_registration.selection__user_registration__state__confirmed
-msgid "Confirmed"
-msgstr "Confirmé"
+msgid "Confirmé"
+msgstr ""
 
 #. module: ada_user_registration
 #: model:ir.model.fields.selection,name:user_registration.selection__user_registration__state__active
-msgid "Active"
-msgstr "Actif"
+msgid "Actif"
+msgstr ""
 
 #. module: ada_user_registration
 #: model:ir.model.fields.selection,name:user_registration.selection__user_registration__state__rejected
-msgid "Rejected"
-msgstr "Rejeté"
+msgid "Rejeté"
+msgstr ""
 
 #. module: ada_user_registration
 #: code:addons/ada_user_registration/models/user_registration.py:0
-msgid "Email address is already registered."
-msgstr "L'adresse e-mail est déjà enregistrée."
+msgid "L'adresse e-mail est déjà enregistrée."
+msgstr ""
 
 #. module: ada_user_registration
 #: code:addons/ada_user_registration/models/user_registration.py:0
@@ -205,3 +225,91 @@ msgstr " J'accepte l'Accord de confidentialité et la politique de confidentiali
 #. module: ada_user_registration
 msgid "Register"
 msgstr "S'inscrire"
+
+#. module: ada_user_registration
+msgid "Création d'utilisateur..."
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Nom complet"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Adresse e-mail"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Mot de passe"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Confirmer le mot de passe"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "J'accepte l'Accord de confidentialité et la politique de confidentialité"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "S'inscrire"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Inscription réussie"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Votre compte a été créé avec succès."
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Nous vous avons envoyé un e-mail avec les instructions pour activer votre compte."
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Connexion"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Compte vérifié !"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Erreur de vérification"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "S'inscrire nouveau compte"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Inscriptions utilisateurs"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Inscription utilisateur"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Confirmer l'inscription"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Rejeter l'inscription"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Entrer votre nom complet"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Entrer votre e-mail"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Entrer votre mot de passe"
+msgstr ""
+
+#. module: ada_user_registration
+msgid "Confirmer votre mot de passe"
+msgstr ""

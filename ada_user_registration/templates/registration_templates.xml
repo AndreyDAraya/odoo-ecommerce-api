@@ -24,7 +24,7 @@
                                                 role="status">
                                                 <span class="visually-hidden">Loading...</span>
                                             </div>
-                                            <span class="ms-2">Creating user...</span>
+                                            <span class="ms-2">Création d'utilisateur...</span>
                                         </div>
 
                                         <input type="hidden" name="csrf_token"
@@ -32,37 +32,37 @@
 
                                         <!-- Full Name -->
                                         <div class="form-group mb-3">
-                                            <label for="full_name" class="form-label">Full Name</label>
+                                            <label for="full_name" class="form-label">Nom complet</label>
                                             <input type="text" class="form-control"
                                                 id="full_name" name="full_name"
-                                                placeholder="Enter your full name"
+                                                placeholder="Entrer votre nom complet"
                                                 required="required" />
                                         </div>
 
                                         <!-- Email -->
                                         <div class="form-group mb-3">
-                                            <label for="email" class="form-label">Email Address</label>
+                                            <label for="email" class="form-label">Adresse e-mail</label>
                                             <input type="email" class="form-control" id="email"
-                                                name="email" placeholder="Enter your email"
+                                                name="email" placeholder="Entrer votre e-mail"
                                                 required="required" />
                                         </div>
 
                                         <!-- Password -->
                                         <div class="form-group mb-3">
-                                            <label for="password" class="form-label">Password</label>
+                                            <label for="password" class="form-label">Mot de passe</label>
                                             <input type="password" class="form-control"
                                                 id="password" name="password"
-                                                placeholder="Enter your password"
+                                                placeholder="Entrer votre mot de passe"
                                                 required="required" minlength="8" />
                                         </div>
 
                                         <!-- Confirm Password -->
                                         <div class="form-group mb-3">
-                                            <label for="confirm_password" class="form-label">Confirm
-                                                Password</label>
+                                            <label for="confirm_password" class="form-label">Confirmer
+                                                le mot de passe</label>
                                             <input type="password" class="form-control"
                                                 id="confirm_password" name="confirm_password"
-                                                placeholder="Confirm your password"
+                                                placeholder="Confirmer votre mot de passe"
                                                 required="required" minlength="8" />
                                         </div>
 
@@ -73,16 +73,16 @@
                                                 name="accepted_confidentiality"
                                                 required="required" />
                                             <label class="form-check-label small"
-                                                for="accepted_confidentiality"> I accept the <a
+                                                for="accepted_confidentiality"> J'accepte l'<a
                                                     href="/confidentiality-agreement"
-                                                    target="_blank">Confidentiality Agreement</a>
-                                                and Privacy Policy </label>
+                                                    target="_blank">Accord de confidentialité</a> et
+                                                la politique de confidentialité </label>
                                         </div>
 
                                         <!-- Submit Button -->
                                         <div class="text-center">
                                             <button type="submit" class="btn btn-primary w-100">
-                                                Register</button>
+                                                S'inscrire</button>
                                         </div>
                                     </form>
                                 </div>
@@ -112,12 +112,13 @@
                     <div class="container py-5">
                         <div class="row justify-content-center">
                             <div class="col-md-6 text-center">
-                                <h2 class="text-success mb-3">Registration Successful</h2>
-                                <p class="lead mb-4">Your account has been created successfully.</p>
-                                <p class="mb-4">We have sent you an email with instructions to
-                                    activate your account.</p>
+                                <h2 class="text-success mb-3">Inscription réussie</h2>
+                                <p class="lead mb-4">Votre compte a été créé avec succès.</p>
+                                <p class="mb-4">Nous vous avons envoyé un e-mail avec les
+                                    instructions pour
+                                    activer votre compte.</p>
                                 <div class="d-grid gap-2 col-md-6 mx-auto">
-                                    <a href="/web/login" class="btn btn-primary">Login</a>
+                                    <a href="/web/login" class="btn btn-primary">Connexion</a>
                                 </div>
                             </div>
                         </div>
@@ -134,22 +135,22 @@
                         <div class="row justify-content-center">
                             <div class="col-md-6 text-center">
                                 <t t-if="success">
-                                    <h2 class="text-success mb-3">Account Verified!</h2>
+                                    <h2 class="text-success mb-3">Compte vérifié !</h2>
                                     <p class="lead mb-4">
                                         <t t-esc="message" />
                                     </p>
                                     <div class="d-grid gap-2 col-md-6 mx-auto">
-                                        <a href="/web/login" class="btn btn-primary">Login</a>
+                                        <a href="/web/login" class="btn btn-primary">Connexion</a>
                                     </div>
                                 </t>
                                 <t t-else="">
-                                    <h2 class="text-danger mb-3">Verification Error</h2>
+                                    <h2 class="text-danger mb-3">Erreur de vérification</h2>
                                     <p class="lead mb-4">
                                         <t t-esc="message" />
                                     </p>
                                     <div class="d-grid gap-2 col-md-6 mx-auto">
-                                        <a href="/user/register" class="btn btn-danger">Register
-                                            New Account</a>
+                                        <a href="/user/register" class="btn btn-danger">S'inscrire
+                                            nouveau compte</a>
                                     </div>
                                 </t>
                             </div>
