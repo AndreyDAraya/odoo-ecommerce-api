@@ -150,9 +150,9 @@ function showStep(stepId) {
 // Function to get the step number
 function getStepNumber(stepId) {
     const stepMap = {
-        'step-semilla': 1,
-        'step-confidentiality': 2,
-        'step-personal-data': 3,
+        'step-personal-data': 1,
+        'step-semilla': 2,
+        'step-confidentiality': 3,
         'step-investment-type': 4,
         'step-specific-data': 5,
         'step-specific-data-company': 5,
@@ -416,12 +416,12 @@ function initializeWizard() {
     const address = document.getElementById('address').value.trim();
     const investmentType = document.querySelector('input[name="investment_type"]:checked')?.value;
 
-    if (!semillaAccepted) {
+    if (!name || !email || !phone || !idType || !idNumber || !address) {
+        showStep('step-personal-data');
+    } else if (!semillaAccepted) {
         showStep('step-semilla');
     } else if (!confidentialityAccepted) {
         showStep('step-confidentiality');
-    } else if (!name || !email || !phone || !idType || !idNumber || !address) {
-        showStep('step-personal-data');
     } else if (!investmentType) {
         showStep('step-investment-type');
     } else if (investmentType === 'company') {
@@ -625,8 +625,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const success = await saveAcceptance('confidentiality', accepted);
                 hideLoading(nextConfidentiality);
                 if (success) {
-                    showStep('step-personal-data');
-                    toggleNextPersonalData();
+                    showStep('step-investment-type');
                 }
             }
         });
@@ -640,7 +639,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const success = await savePersonalData();
             hideLoading(nextPersonalData);
             if (success) {
-                showStep('step-investment-type');
+                showStep('step-semilla');
             }
         });
     }

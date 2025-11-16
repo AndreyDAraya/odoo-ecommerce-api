@@ -23,8 +23,9 @@
                 </div>
                 <div class="btn-group">
                     <button type="button" class="btn-modern btn-primary"
-                        id="next-semilla_commitment" disabled="disabled">Continue <svg
-                            style="width:20px;height:20px" fill="none" stroke="currentColor"
+                        id="next-semilla_commitment" disabled="disabled"
+                        style="padding:0.625rem 1.5rem;font-size:0.95rem">Continue <svg
+                            style="width:18px;height:18px" fill="none" stroke="currentColor"
                             viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M14 5l7 7m0 0l-7 7m7-7H3" />

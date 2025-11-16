@@ -1,6 +1,9 @@
 from odoo import models, fields, api, _
+import logging
 from odoo.exceptions import ValidationError
 from .constants import MARITAL_STATUS_SELECTION, ID_TYPE_SELECTION, INVESTMENT_TYPE_SELECTION, STATE_SELECTION
+
+_logger = logging.getLogger(__name__)
 
 class Kyc(models.Model):
     _name = 'kyc.kyc'
@@ -79,6 +82,8 @@ class Kyc(models.Model):
     def _send_state_change_email(self, new_state):
         """Send email notification when KYC state changes"""
         self.ensure_one()
+        _logger.info(f"KYC Debug: Sending email for state change to '{new_state}' for record {self.id}")
+
         template_mapping = {
             'submitted': 'ada_semilla_kyc.mail_template_kyc_submitted',
             'approved': 'ada_semilla_kyc.mail_template_kyc_approved',
@@ -86,67 +91,32 @@ class Kyc(models.Model):
         }
 
         template_ref = template_mapping.get(new_state)
+        _logger.info(f"KYC Debug: Template reference for '{new_state}' is '{template_ref}'")
+
         if template_ref:
             # Use sudo() to bypass access restrictions for email sending
             template = self.env.ref(template_ref, raise_if_not_found=False)
             if template:
+                _logger.info(f"KYC Debug: Template found for '{template_ref}', proceeding to send email")
                 # Set language context from user if available
                 lang = self.user_id.lang if self.user_id and self.user_id.lang else self.env.lang
 
-                # Optionally override email_from if user has an email
-                email_values = {}
-                if self.user_id and self.user_id.email:
-                    email_values['email_from'] = self.user_id.email
+                try:
+                    # Send to user (use email_from from template, no override)
+                    result = template.sudo().with_context(lang=lang).send_mail(
+                        self.id,
+                        force_send=True
+                    )
+                    _logger.info(f"KYC Debug: Email sent successfully, result: {result}")
+                except Exception as e:
+                    _logger.error(f"KYC Debug: Error sending email: {e}")
 
-                # Send to user
-                template.sudo().with_context(lang=lang).send_mail(
-                    self.id,
-                    force_send=True,
-                    email_values=email_values
-                )
+            else:
+                _logger.error(f"KYC Debug: Template '{template_ref}' not found")
+        else:
+            _logger.warning(f"KYC Debug: No template mapping found for state '{new_state}'")
 
-        # If submitted, send notification to validators
-        if new_state == 'submitted':
-            validators = self.env['kyc.validator'].search([('active', '=', True)])
-            if validators:
-                for validator in validators:
-                    # Send email to each validator
-                    self._send_notification_to_validator(validator)
-
-    def _send_notification_to_validator(self, validator):
-        """Send notification email to a specific validator"""
-        self.ensure_one()
-
-        # You can create a specific template or use mail.mail directly
-        # For simplicity, send a direct email
-
-        subject = f"KYC Application Submitted - {self.name}"
-        body = f"""
-        Dear {validator.name},
-
-        A new KYC application has been submitted by {self.name} ({self.user_id.name if self.user_id else 'Unknown User'}).
-
-        Application details:
-        - Name: {self.name}
-        - Email: {self.email}
-        - Investment Type: {self.investment_type}
-        - Submitted Date: {self.submission_date}
-
-        Please review the application in the KYC system.
-
-        Best regards,
-        The KYC System
-        """
-
-        mail_values = {
-            'subject': subject,
-            'body_html': body,
-            'email_to': validator.email,
-            'email_from': 'system@semilla.com',  # Configure as needed
-        }
-
-        mail = self.env['mail.mail'].sudo().create(mail_values)
-        mail.send()
+        # Validator notifications removed - manual review process only
 
     def action_submit(self):
         self.ensure_one()
@@ -158,12 +128,15 @@ class Kyc(models.Model):
 
     def action_reject(self, reason=None):
         self.ensure_one()
+        _logger.info(f"KYC Debug: action_reject called for record {self.id} with reason: {reason}")
         if reason:
+            _logger.info(f"KYC Debug: Executing rejection with reason, calling write()")
             self.write({
                 'state': 'rejected',
                 'rejection_reason': reason
             })
         else:
+            _logger.info(f"KYC Debug: No reason provided, opening rejection wizard")
             # Abrir wizard para ingresar motivo
             return {
                 'name': _('Rejection Reason'),

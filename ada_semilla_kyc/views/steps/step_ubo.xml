@@ -17,18 +17,21 @@
                     <div id="ubo-container"
                         t-att-data-ubos="kyc_record.ubo_ids and json.dumps([{'name': ubo.name, 'email': ubo.email, 'percentage': ubo.ownership_percentage} for ubo in kyc_record.ubo_ids]) or '[]'"></div>
                     <button type="button" class="btn-modern btn-secondary" id="add-ubo"
-                        style="margin-top:1rem">+ Add UBO</button>
+                        style="margin-top:0.75rem;padding:0.625rem 1.25rem;font-size:0.9rem">+ Add
+                        UBO</button>
                 </div>
                 <div class="btn-group">
-                    <button type="button" class="btn-modern btn-secondary" id="prev-ubo">
-                        <svg style="width:20px;height:20px" fill="none" stroke="currentColor"
+                    <button type="button" class="btn-modern btn-secondary" id="prev-ubo"
+                        style="padding:0.625rem 1.5rem;font-size:0.95rem">
+                        <svg style="width:18px;height:18px" fill="none" stroke="currentColor"
                             viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                         </svg>
                         Previous </button>
-                    <button type="submit" class="btn-modern btn-success" id="submit-btn-ubo">Submit
-                        Information <svg style="width:20px;height:20px" fill="none"
+                    <button type="submit" class="btn-modern btn-success" id="submit-btn-ubo"
+                        style="padding:0.625rem 1.5rem;font-size:0.95rem">Submit Information <svg
+                            style="width:18px;height:18px" fill="none"
                             stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M5 13l4 4L19 7" />

@@ -12,10 +12,11 @@
     'category': 'IL Tools',
     'license': 'LGPL-3',
     'depends': ['base', 'website', 'portal'],
-    'data': [
+     'data': [
         'security/ir.model.access.csv',
         'security/kyc_security.xml',
         'data/mail_template_data.xml',
+        'wizards/kyc_rejection_wizard.xml',
         'views/admin/kyc_kanban.xml',
         'views/admin/kyc_list.xml',
         'views/admin/kyc_form.xml',
@@ -23,7 +24,6 @@
         'views/admin/kyc_graph.xml',
         'views/admin/kyc_calendar.xml',
         'views/admin/kyc_actions.xml',
-        'views/admin/kyc_validator_views.xml',
         'views/admin/kyc_menus.xml',
         'views/portal_templates.xml',
         'views/steps/step_semilla.xml',
