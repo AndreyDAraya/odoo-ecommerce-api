@@ -9,13 +9,33 @@
             <field name="email_to">{{ object.email }}</field>
             <field name="subject">Your KYC application has been submitted - Semilla</field>
             <field name="body_html"><![CDATA[
-<div style="margin: 0px; padding: 0px;">
-    <p>Dear <t t-out="object.name"/>,</p>
-    <p>We inform you that your KYC verification application has been successfully submitted.</p>
-    <p><strong>Current Status:</strong> Submitted</p>
-    <p>You will receive an email notification once your application is reviewed.</p>
-    <p>Best regards,<br/>
-    The Semilla Team</p>
+<div style="margin: 0; padding: 0; font-family: Arial, sans-serif;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+        <div style="text-align: center; padding: 20px 0; border-bottom: 1px solid #ccc;">
+            <h2 style="margin: 0;">Semilla</h2>
+            <p style="margin: 5px 0;">KYC Application</p>
+        </div>
+
+        <div style="padding: 30px 20px; text-align: center;">
+            <h3 style="margin-bottom: 20px;">Dear <t t-out="object.name"/>,</h3>
+
+            <p style="line-height: 1.6;">
+                We inform you that your KYC verification application has been successfully submitted.
+            </p>
+            <p style="line-height: 1.6;">
+                <strong>Current Status:</strong> Submitted
+            </p>
+            <p style="line-height: 1.6;">
+                You will receive an email notification once your application is reviewed.
+            </p>
+        </div>
+
+        <div style="text-align: center; padding: 20px 0; border-top: 1px solid #eee;">
+            <p>Best regards,<br/>
+                The Semilla Team</p>
+            <p style="font-size: 11px; margin: 5px 0;">This is an automatic message, please do not reply directly.</p>
+        </div>
+    </div>
 </div>
             ]]></field>
             <field name="auto_delete" eval="True" />
@@ -29,13 +49,33 @@
             <field name="email_to">{{ object.email }}</field>
             <field name="subject">Congratulations! Your KYC application has been approved - Semilla</field>
             <field name="body_html"><![CDATA[
-<div style="margin: 0px; padding: 0px;">
-    <p>Dear <t t-out="object.name"/>,</p>
-    <p>Congratulations! Your KYC verification application has been approved.</p>
-    <p><strong>Current Status:</strong> Approved</p>
-    <p>You can now proceed with your investments on the Semilla platform.</p>
-    <p>Best regards,<br/>
-    The Semilla Team</p>
+<div style="margin: 0; padding: 0; font-family: Arial, sans-serif;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+        <div style="text-align: center; padding: 20px 0; border-bottom: 1px solid #ccc;">
+            <h2 style="margin: 0;">Semilla</h2>
+            <p style="margin: 5px 0;">KYC Application</p>
+        </div>
+
+        <div style="padding: 30px 20px; text-align: center;">
+            <h3 style="margin-bottom: 20px;">Dear <t t-out="object.name"/>,</h3>
+
+            <p style="line-height: 1.6;">
+                Congratulations! Your KYC verification application has been approved.
+            </p>
+            <p style="line-height: 1.6;">
+                <strong>Current Status:</strong> Approved
+            </p>
+            <p style="line-height: 1.6;">
+                You can now proceed with your investments on the Semilla platform.
+            </p>
+        </div>
+
+        <div style="text-align: center; padding: 20px 0; border-top: 1px solid #eee;">
+            <p>Best regards,<br/>
+                The Semilla Team</p>
+            <p style="font-size: 11px; margin: 5px 0;">This is an automatic message, please do not reply directly.</p>
+        </div>
+    </div>
 </div>
             ]]></field>
             <field name="auto_delete" eval="True" />
@@ -49,16 +89,38 @@
             <field name="email_to">{{ object.email }}</field>
             <field name="subject">Your KYC application has been rejected - Semilla</field>
             <field name="body_html"><![CDATA[
-<div style="margin: 0px; padding: 0px;">
-    <p>Dear <t t-out="object.name"/>,</p>
-    <p>We regret to inform you that your KYC verification application has been rejected.</p>
-    <p><strong>Current Status:</strong> Rejected</p>
-    <t t-if="object.rejection_reason">
-    <p><strong>Rejection Reason:</strong> <t t-out="object.rejection_reason"/></p>
-    </t>
-    <p>You can correct the documents and submit a new application.</p>
-    <p>Best regards,<br/>
-    The Semilla Team</p>
+<div style="margin: 0; padding: 0; font-family: Arial, sans-serif;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+        <div style="text-align: center; padding: 20px 0; border-bottom: 1px solid #ccc;">
+            <h2 style="margin: 0;">Semilla</h2>
+            <p style="margin: 5px 0;">KYC Application</p>
+        </div>
+
+        <div style="padding: 30px 20px; text-align: center;">
+            <h3 style="margin-bottom: 20px;">Dear <t t-out="object.name"/>,</h3>
+
+            <p style="line-height: 1.6;">
+                We regret to inform you that your KYC verification application has been rejected.
+            </p>
+            <p style="line-height: 1.6;">
+                <strong>Current Status:</strong> Rejected
+            </p>
+            <t t-if="object.rejection_reason">
+            <p style="line-height: 1.6;">
+                <strong>Rejection Reason:</strong> <t t-out="object.rejection_reason"/>
+            </p>
+            </t>
+            <p style="line-height: 1.6;">
+                You can correct the documents and submit a new application.
+            </p>
+        </div>
+
+        <div style="text-align: center; padding: 20px 0; border-top: 1px solid #eee;">
+            <p>Best regards,<br/>
+                The Semilla Team</p>
+            <p style="font-size: 11px; margin: 5px 0;">This is an automatic message, please do not reply directly.</p>
+        </div>
+    </div>
 </div>
             ]]></field>
             <field name="auto_delete" eval="True" />
