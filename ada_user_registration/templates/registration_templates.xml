@@ -18,9 +18,9 @@
                                     <form action="/user/register" method="post"
                                         id="registration-form" class="oe_login_form">
                                         <div id="loading-overlay"
-                                            class="d-none position-absolute top-0 start-0 w-100 h-100 bg-white bg-opacity-75 d-flex align-items-center justify-content-center"
+                                            class="d-none position-absolute top-0 start-0 w-100 h-100 bg-transparent d-flex align-items-center justify-content-center"
                                             style="z-index: 10;">
-                                            <div class="spinner-border text-primary"
+                                            <div class="spinner-border"
                                                 role="status">
                                                 <span class="visually-hidden">Loading...</span>
                                             </div>
