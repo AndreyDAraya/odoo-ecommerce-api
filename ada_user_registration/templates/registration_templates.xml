@@ -24,7 +24,7 @@
                                                 role="status">
                                                 <span class="visually-hidden">Loading...</span>
                                             </div>
-                                            <span class="ms-2">Creando usuario...</span>
+                                            <span class="ms-2">Creating user...</span>
                                         </div>
 
                                         <input type="hidden" name="csrf_token"
@@ -112,12 +112,12 @@
                     <div class="container py-5">
                         <div class="row justify-content-center">
                             <div class="col-md-6 text-center">
-                                <h2 class="text-success mb-3">Registro Exitoso</h2>
-                                <p class="lead mb-4">Su cuenta ha sido creada correctamente.</p>
-                                <p class="mb-4">Le hemos enviado un correo con las instrucciones
-                                    para activar su cuenta.</p>
+                                <h2 class="text-success mb-3">Registration Successful</h2>
+                                <p class="lead mb-4">Your account has been created successfully.</p>
+                                <p class="mb-4">We have sent you an email with instructions to
+                                    activate your account.</p>
                                 <div class="d-grid gap-2 col-md-6 mx-auto">
-                                    <a href="/web/login" class="btn btn-primary">Iniciar Sesión</a>
+                                    <a href="/web/login" class="btn btn-primary">Login</a>
                                 </div>
                             </div>
                         </div>
@@ -134,22 +134,22 @@
                         <div class="row justify-content-center">
                             <div class="col-md-6 text-center">
                                 <t t-if="success">
-                                    <h2 class="text-success mb-3">¡Cuenta Verificada!</h2>
+                                    <h2 class="text-success mb-3">Account Verified!</h2>
                                     <p class="lead mb-4">
                                         <t t-esc="message" />
                                     </p>
                                     <div class="d-grid gap-2 col-md-6 mx-auto">
-                                        <a href="/web/login" class="btn btn-primary">Iniciar Sesión</a>
+                                        <a href="/web/login" class="btn btn-primary">Login</a>
                                     </div>
                                 </t>
                                 <t t-else="">
-                                    <h2 class="text-danger mb-3">✕ Error de Verificación</h2>
+                                    <h2 class="text-danger mb-3">Verification Error</h2>
                                     <p class="lead mb-4">
                                         <t t-esc="message" />
                                     </p>
                                     <div class="d-grid gap-2 col-md-6 mx-auto">
-                                        <a href="/user/register" class="btn btn-danger">Registrar
-                                            Nueva Cuenta</a>
+                                        <a href="/user/register" class="btn btn-danger">Register
+                                            New Account</a>
                                     </div>
                                 </t>
                             </div>

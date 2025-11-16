@@ -1,0 +1,207 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* ada_user_registration
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.5+e-20230215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-16 07:58+0000\n"
+"PO-Revision-Date: 2025-11-16 01:58-0600\n"
+"Last-Translator: <>\n"
+"Language-Team: Spanish (https://odoosurvey.org/odoo-apps/LDDe/?user=local)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: ada_user_registration
+#: model:mail.template,subject:ada_user_registration.registration_verification_email_template
+msgid "Account Verification - Semilla"
+msgstr "Verificación de cuenta - Semilla"
+
+#. module: ada_user_registration
+#: model:ir.model,name:user_registration.model_user_registration
+msgid "User Registration"
+msgstr "Registro de Usuario"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:user_registration.field_user_registration__accepted_confidentiality
+msgid "I accept the Confidentiality Agreement"
+msgstr "Acepto el Acuerdo de Confidencialidad"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:user_registration.field_user_registration__email
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:user_registration.field_user_registration__full_name
+msgid "Full Name"
+msgstr "Nombre completo"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:user_registration.field_user_registration__password
+msgid "Password"
+msgstr "Contraseña"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:user_registration.field_user_registration__confirm_password
+msgid "Confirm Password"
+msgstr "Confirmar contraseña"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:user_registration.field_user_registration__state
+msgid "Status"
+msgstr "Estado"
+
+#. module: ada_user_registration
+#: model:ir.model.fields.selection,name:user_registration.selection__user_registration__state__draft
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: ada_user_registration
+#: model:ir.model.fields.selection,name:user_registration.selection__user_registration__state__confirmed
+msgid "Confirmed"
+msgstr "Confirmado"
+
+#. module: ada_user_registration
+#: model:ir.model.fields.selection,name:user_registration.selection__user_registration__state__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: ada_user_registration
+#: model:ir.model.fields.selection,name:user_registration.selection__user_registration__state__rejected
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: ada_user_registration
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Email address is already registered."
+msgstr "La dirección de correo electrónico ya está registrada."
+
+#. module: ada_user_registration
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "This email is already being used for registration."
+msgstr "Este correo electrónico ya se está utilizando para el registro."
+
+#. module: ada_user_registration
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Passwords do not match."
+msgstr "Las contraseñas no coinciden."
+
+#. module: ada_user_registration
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Password must be at least 8 characters long."
+msgstr "La contraseña debe tener al menos 8 caracteres."
+
+#. module: ada_user_registration
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "You must accept the confidentiality agreement to register."
+msgstr "Debe aceptar el acuerdo de confidencialidad para registrarse."
+
+#. module: ada_user_registration
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Registration is not in draft state."
+msgstr "El registro no está en estado borrador."
+
+#. module: ada_user_registration
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Failed to create user account: %s"
+msgstr "Error al crear la cuenta de usuario: %s"
+
+#. module: ada_user_registration
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Invalid or already used verification token."
+msgstr "Token de verificación inválido o ya utilizado."
+
+#. module: ada_user_registration
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "The verification token has expired. Please request a new verification link."
+msgstr "El token de verificación ha expirado. Por favor solicita un nuevo enlace de verificación."
+
+#. module: ada_user_registration
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Account verified successfully! You can now login with your email. Welcome, %(name)s."
+msgstr "¡Cuenta verificada exitosamente! Ya puedes iniciar sesión con tu correo electrónico. Bienvenido, %(name)s."
+
+#. module: ada_user_registration
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Error verifying account: %(error)s"
+msgstr "Error al verificar la cuenta: %(error)s"
+
+#. module: ada_user_registration
+msgid "Creating user..."
+msgstr "Creando usuario..."
+
+#. module: ada_user_registration
+msgid "Registration Successful"
+msgstr "Registro Exitoso"
+
+#. module: ada_user_registration
+msgid "Your account has been created successfully."
+msgstr "Su cuenta ha sido creada correctamente."
+
+#. module: ada_user_registration
+msgid "We have sent you an email with instructions to activate your account."
+msgstr "Le hemos enviado un correo con las instrucciones para activar su cuenta."
+
+#. module: ada_user_registration
+msgid "Login"
+msgstr "Iniciar Sesión"
+
+#. module: ada_user_registration
+msgid "Account Verified!"
+msgstr "¡Cuenta Verificada!"
+
+#. module: ada_user_registration
+msgid "Verification Error"
+msgstr "Error de Verificación"
+
+#. module: ada_user_registration
+msgid "Register New Account"
+msgstr "Registrar Nueva Cuenta"
+
+#. module: ada_user_registration
+msgid "User Registrations"
+msgstr "Registros de Usuario"
+
+#. module: ada_user_registration
+msgid "User Registration"
+msgstr "Registro de Usuario"
+
+#. module: ada_user_registration
+msgid "Confirm Registration"
+msgstr "Confirmar Registro"
+
+#. module: ada_user_registration
+msgid "Reject Registration"
+msgstr "Rechazar Registro"
+
+#. module: ada_user_registration
+msgid "Enter your full name"
+msgstr "Ingresa tu nombre completo"
+
+#. module: ada_user_registration
+msgid "Email Address"
+msgstr "Dirección de correo electrónico"
+
+#. module: ada_user_registration
+msgid "Enter your email"
+msgstr "Ingresa tu correo electrónico"
+
+#. module: ada_user_registration
+msgid "Enter your password"
+msgstr "Ingresa tu contraseña"
+
+#. module: ada_user_registration
+msgid "Confirm your password"
+msgstr "Confirma tu contraseña"
+
+#. module: ada_user_registration
+msgid " I accept the Confidentiality Agreement and Privacy Policy "
+msgstr " Acepto el Acuerdo de Confidencialidad y Política de Privacidad "
+
+#. module: ada_user_registration
+msgid "Register"
+msgstr "Registrarme"

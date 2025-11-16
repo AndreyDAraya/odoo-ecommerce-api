@@ -196,22 +196,22 @@ class UserRegistration(models.Model):
         ], limit=1)
 
         if not registration:
-            return False, "Token de verificación inválido o ya utilizado."
+            return False, _("Invalid or already used verification token.")
 
         # Check if token has expired
         if registration.token_expiry and odoo_fields.Datetime.now() > registration.token_expiry:
-            return False, "El token de verificación ha expirado. Por favor solicita un nuevo enlace de verificación."
+            return False, _("The verification token has expired. Please request a new verification link.")
 
         try:
             # If user doesn't exist yet, create it
             user = self.env['res.users'].sudo().search([
                 ('login', '=', registration.email)
             ], limit=1)
-            
+
             if not user:
                 # Create the user account (inactive initially)
                 user = registration.action_confirm_registration()
-            
+
             # ACTIVATE the user account - now they can login
             user.sudo().write({'active': True})
 
@@ -222,7 +222,7 @@ class UserRegistration(models.Model):
                 'token_expiry': False,
             })
 
-            return True, f"¡Cuenta verificada exitosamente! Ya puedes iniciar sesión con tu correo electrónico. Bienvenido, {user.name}."
+            return True, _("Account verified successfully! You can now login with your email. Welcome, %(name)s.", name=user.name)
         except Exception as e:
             registration.write({'state': 'rejected'})
-            return False, f"Error al verificar la cuenta: {str(e)}"
+            return False, _("Error verifying account: %(error)s", error=str(e))
