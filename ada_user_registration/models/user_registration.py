@@ -11,38 +11,34 @@ class UserRegistration(models.Model):
     _description = 'User Registration'
     _rec_name = 'full_name'
 
-    full_name = fields.Char(string='Nom complet', required=True)
-    email = fields.Char(string='Adresse e-mail', required=True)
-    password = fields.Char(string='Mot de passe', required=True)
-    confirm_password = fields.Char(string='Confirmer le mot de passe', required=True)
+    full_name = fields.Char(string=_('Nom complet'), required=True)
+    email = fields.Char(string=_('Adresse e-mail'), required=True)
+    password = fields.Char(string=_('Mot de passe'), required=True)
+    confirm_password = fields.Char(string=_('Confirmer le mot de passe'), required=True)
     accepted_confidentiality = fields.Boolean(
-        string="J'accepte l'accord de confidentialité",
+        string=_("J'accepte l'Accord de confidentialité"),
         required=True
     )
     registration_date = fields.Datetime(
-        string="Date d'inscription",
+        string=_("Date d'inscription"),
         default=lambda self: fields.Datetime.now()
     )
     verification_token = fields.Char(
-        string='Verification Token',
+        string=_('Jeton de vérification'),
         copy=False,
         readonly=True
     )
     token_expiry = fields.Datetime(
-        string='Token Expiry',
+        string=_('Expiration du jeton'),
         copy=False
     )
-    verification_url_computed = fields.Char(
-        string='Verification URL',
-        compute='_compute_verification_url',
-        readonly=True
-    )
+
     state = fields.Selection([
-        ('draft', 'Brouillon'),
-        ('confirmed', 'Confirmé'),
-        ('active', 'Actif'),
-        ('rejected', 'Rejeté')
-    ], default='draft', string='Statut')
+        ('draft', _('Brouillon')),
+        ('confirmed', _('Confirmé')),
+        ('active', _('Actif')),
+        ('rejected', _('Rejeté'))
+    ], default='draft', string=_('Statut'))
     
     def _compute_verification_url(self):
         """Compute the verification URL for email template"""
@@ -54,7 +50,7 @@ class UserRegistration(models.Model):
                 record.verification_url_computed = False
     
     verification_url_computed = fields.Char(
-        string='Verification URL',
+        string='URL de vérification',
         compute='_compute_verification_url',
         store=False
     )

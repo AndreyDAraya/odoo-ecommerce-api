@@ -1,4 +1,4 @@
-from odoo import http
+from odoo import http, _
 from odoo.http import request
 from odoo.exceptions import ValidationError
 
@@ -26,24 +26,24 @@ class UserRegistrationController(http.Controller):
 
             # Basic validation
             if not full_name:
-                return self.register_form(error='Le nom complet est obligatoire.')
+                return self.register_form(error=_('Le nom complet est obligatoire.'))
             if not email:
-                return self.register_form(error='L\'e-mail est obligatoire.')
+                return self.register_form(error=_('L\'e-mail est obligatoire.'))
             if not password:
-                return self.register_form(error='Le mot de passe est obligatoire.')
+                return self.register_form(error=_('Le mot de passe est obligatoire.'))
             if password != confirm_password:
-                return self.register_form(error='Les mots de passe ne correspondent pas.')
+                return self.register_form(error=_('Les mots de passe ne correspondent pas.'))
             if len(password) < 8:
-                return self.register_form(error='Le mot de passe doit contenir au moins 8 caractères.')
+                return self.register_form(error=_('Le mot de passe doit contenir au moins 8 caractères.'))
             if not accepted_confidentiality:
-                return self.register_form(error='Vous devez accepter l\'accord de confidentialité.')
+                return self.register_form(error=_('Vous devez accepter l\'accord de confidentialité.'))
 
             # Check if user already exists
             existing_user = request.env['res.users'].sudo().search([
                 ('login', '=', email)
             ], limit=1)
             if existing_user:
-                return self.register_form(error='L\'adresse e-mail est déjà enregistrée.')
+                return self.register_form(error=_('L\'adresse e-mail est déjà enregistrée.'))
 
             # Check if registration already exists
             existing_registration = request.env['user.registration'].sudo().search([
@@ -51,7 +51,7 @@ class UserRegistrationController(http.Controller):
                 ('state', 'not in', ['rejected'])
             ], limit=1)
             if existing_registration:
-                return self.register_form(error='Une demande d\'inscription existe déjà avec cet e-mail.')
+                return self.register_form(error=_('Une demande d\'inscription existe déjà avec cet e-mail.'))
 
             # Create the registration record
             registration_vals = {
@@ -75,12 +75,12 @@ class UserRegistrationController(http.Controller):
             except Exception as e:
                 # If email sending fails, delete registration and show error
                 registration.unlink()
-                return self.register_form(error=f'Erreur lors de l\'envoi de l\'e-mail de vérification : {str(e)}')
+                return self.register_form(error=_('Erreur lors de l\'envoi de l\'e-mail de vérification : %(error)s', error=str(e)))
 
         except ValidationError as e:
             return self.register_form(error=str(e))
         except Exception as e:
-            return self.register_form(error=f'Erreur lors du traitement de l\'inscription : {str(e)}')
+            return self.register_form(error=_('Erreur lors du traitement de l\'inscription : %(error)s', error=str(e)))
 
     @http.route('/user/registration/thank-you', type='http', auth='public', website=True)
     def registration_thank_you(self):

@@ -17,16 +17,6 @@
                                 <div style="padding: 1rem;">
                                     <form action="/user/register" method="post"
                                         id="registration-form" class="oe_login_form">
-                                        <div id="loading-overlay"
-                                            class="d-none position-absolute top-0 start-0 w-100 h-100 bg-transparent d-flex align-items-center justify-content-center"
-                                            style="z-index: 10;">
-                                            <div class="spinner-border"
-                                                role="status">
-                                                <span class="visually-hidden">Loading...</span>
-                                            </div>
-                                            <span class="ms-2">Création d'utilisateur...</span>
-                                        </div>
-
                                         <input type="hidden" name="csrf_token"
                                             t-att-value="request.csrf_token()" />
 
@@ -81,8 +71,10 @@
 
                                         <!-- Submit Button -->
                                         <div class="text-center">
-                                            <button type="submit" class="btn btn-primary w-100">
-                                                S'inscrire</button>
+                                            <button type="submit" id="submit-btn"
+                                                class="btn btn-primary w-100">
+                                                S'inscrire
+                                            </button>
                                         </div>
                                     </form>
                                 </div>
@@ -91,16 +83,12 @@
                     </div>
 
                     <!-- JavaScript for loading indicator -->
-                    <script>
-                        document.addEventListener('DOMContentLoaded', function() {
-                        const form = document.getElementById('registration-form');
-                        const loadingOverlay = document.getElementById('loading-overlay');
-                        form.addEventListener('submit', function(e) {
-                        loadingOverlay.classList.remove('d-none');
-                        loadingOverlay.style.display = 'flex';
-                        });
-                        });
-                    </script>
+                    <script> document.addEventListener('DOMContentLoaded', function() { const form =
+                        document.getElementById('registration-form'); const submitBtn =
+                        document.getElementById('submit-btn'); form.addEventListener('submit',
+                        function(e) { submitBtn.disabled = true; submitBtn.innerHTML = '<span
+                            class="spinner-border spinner-border-sm me-2" role="status"
+                            aria-hidden="true"></span>Inscription en cours...'; }); }); </script>
                 </t>
             </t>
         </template>
