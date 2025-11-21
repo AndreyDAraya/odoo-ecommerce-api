@@ -1,0 +1,545 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ada_user_registration
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-11-21 00:26+0000\n"
+"PO-Revision-Date: 2025-11-21 00:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ada_user_registration
+#: model:mail.template,body_html:ada_user_registration.registration_verification_email_template
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-family: Arial, sans-serif;\">\n"
+"    <div style=\"max-width: 600px; margin: 0 auto; padding: 20px;\">\n"
+"        <div style=\"text-align: center; padding: 20px 0; border-bottom: 1px solid #ccc;\">\n"
+"            <h2 style=\"margin: 0;\">Semilla</h2>\n"
+"            <p style=\"margin: 5px 0;\">Vérification de compte</p>\n"
+"        </div>\n"
+"\n"
+"        <div style=\"padding: 30px 20px; text-align: center;\">\n"
+"            <h3 style=\"margin-bottom: 20px;\">Bonjour <t t-out=\"object.full_name\"/> !</h3>\n"
+"\n"
+"            <p style=\"line-height: 1.6; margin-bottom: 25px;\">\n"
+"                Merci de vous être inscrit avec <strong>Semilla</strong>.\n"
+"                Pour finaliser votre inscription et activer votre compte, veuillez vérifier votre adresse e-mail.\n"
+"            </p>\n"
+"\n"
+"            <div style=\"border: 1px solid #ddd; padding: 25px; margin: 25px 0;\">\n"
+"                <p style=\"margin: 0 0 20px 0;\">\n"
+"                    Cliquez sur le bouton ci-dessous pour vérifier votre compte :\n"
+"                </p>\n"
+"\n"
+"                <a t-attf-href=\"#{object.verification_url_computed}\" style=\"display: inline-block; padding: 12px 30px; background-color: #000; color: white; text-decoration: none; margin: 10px 0;\">\n"
+"                    Vérifier mon compte\n"
+"                </a>\n"
+"\n"
+"                <p style=\"margin: 20px 0 0 0; font-size: 12px;\">\n"
+"                    Ce lien expirera dans 24 heures pour des raisons de sécurité.\n"
+"                </p>\n"
+"            </div>\n"
+"\n"
+"            <p style=\"font-size: 14px; line-height: 1.5;\">\n"
+"                Si le bouton ne fonctionne pas, vous pouvez copier et coller l'URL suivante dans votre navigateur :\n"
+"            </p>\n"
+"            <p style=\"word-break: break-all; padding: 10px; font-family: monospace; font-size: 12px;\">\n"
+"                <t t-out=\"object.verification_url_computed\"/>\n"
+"            </p>\n"
+"\n"
+"            <div style=\"margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;\">\n"
+"                <p style=\"font-size: 13px; line-height: 1.5;\">\n"
+"                    Si vous n'avez pas demandé ce compte, vous pouvez ignorer ce message en toute sécurité.\n"
+"                    Vos informations sont en sécurité auprès de nous.\n"
+"                </p>\n"
+"            </div>\n"
+"        </div>\n"
+"\n"
+"        <div style=\"text-align: center; padding: 20px 0; border-top: 1px solid #eee;\">\n"
+"            <p>Cordialement,<br/>\n"
+"                L'équipe Semilla</p>\n"
+"            <p style=\"font-size: 11px; margin: 5px 0;\">\n"
+"                Ceci est un message automatique, veuillez ne pas répondre directement.\n"
+"            </p>\n"
+"        </div>\n"
+"    </div>\n"
+"</div>\n"
+msgstr ""
+"<div style=\"margin: 0; padding: 0; font-family: Arial, sans-serif;\">\n"
+"    <div style=\"max-width: 600px; margin: 0 auto; padding: 20px;\">\n"
+"        <div style=\"text-align: center; padding: 20px 0; border-bottom: 1px solid #ccc;\">\n"
+"            <h2 style=\"margin: 0;\">Semilla</h2>\n"
+"            <p style=\"margin: 5px 0;\">Verificación de cuenta</p>\n"
+"        </div>\n"
+"\n"
+"        <div style=\"padding: 30px 20px; text-align: center;\">\n"
+"            <h3 style=\"margin-bottom: 20px;\">Hola <t t-out=\"object.full_name\"/> !</h3>\n"
+"\n"
+"            <p style=\"line-height: 1.6; margin-bottom: 25px;\">\n"
+"                Gracias por registrarse en <strong>Semilla</strong>.\n"
+"                Para finalizar su registro y activar su cuenta, por favor verifique su dirección de correo electrónico.\n"
+"            </p>\n"
+"\n"
+"            <div style=\"border: 1px solid #ddd; padding: 25px; margin: 25px 0;\">\n"
+"                <p style=\"margin: 0 0 20px 0;\">\n"
+"                    Haga clic en el botón de abajo para verificar su cuenta:\n"
+"                </p>\n"
+"\n"
+"                <a t-attf-href=\"#{object.verification_url_computed}\" style=\"display: inline-block; padding: 12px 30px; background-color: #000; color: white; text-decoration: none; margin: 10px 0;\">\n"
+"                    Verificar mi cuenta\n"
+"                </a>\n"
+"\n"
+"                <p style=\"margin: 20px 0 0 0; font-size: 12px;\">\n"
+"                    Este enlace expirará en 24 horas por razones de seguridad.\n"
+"                </p>\n"
+"            </div>\n"
+"\n"
+"            <p style=\"font-size: 14px; line-height: 1.5;\">\n"
+"                Si el botón no funciona, puede copiar y pegar la siguiente URL en su navegador:\n"
+"            </p>\n"
+"            <p style=\"word-break: break-all; padding: 10px; font-family: monospace; font-size: 12px;\">\n"
+"                <t t-out=\"object.verification_url_computed\"/>\n"
+"            </p>\n"
+"\n"
+"            <div style=\"margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;\">\n"
+"                <p style=\"font-size: 13px; line-height: 1.5;\">\n"
+"                    Si no solicitó esta cuenta, puede ignorar este mensaje de forma segura.\n"
+"                    Su información está segura con nosotros.\n"
+"                </p>\n"
+"            </div>\n"
+"        </div>\n"
+"\n"
+"        <div style=\"text-align: center; padding: 20px 0; border-top: 1px solid #eee;\">\n"
+"            <p>Atentamente,<br/>\n"
+"                El equipo de Semilla</p>\n"
+"            <p style=\"font-size: 11px; margin: 5px 0;\">\n"
+"                Este es un mensaje automático, por favor no responda directamente.\n"
+"            </p>\n"
+"        </div>\n"
+"    </div>\n"
+"</div>\n"
+
+#. module: ada_user_registration
+#: model:mail.template,name:ada_user_registration.registration_verification_email_template
+msgid "Account Verification Email"
+msgstr "Correo de verificación de cuenta"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.verification_result_template
+msgid "Account Verified!"
+msgstr "¡Cuenta verificada!"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+#: model:ir.model.fields.selection,name:ada_user_registration.selection__user_registration__state__active
+msgid "Actif"
+msgstr "Activo"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__email
+msgid "Adresse e-mail"
+msgstr "Correo electrónico"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+#: model:ir.model.fields.selection,name:ada_user_registration.selection__user_registration__state__draft
+msgid "Brouillon"
+msgstr "Borrador"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Cet email est déjà utilisé pour l'inscription."
+msgstr "Este correo electrónico ya se utiliza para el registro."
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid ""
+"Compte vérifié avec succès ! Vous pouvez maintenant vous connecter avec "
+"votre e-mail. Bienvenue, %(name)s."
+msgstr ""
+"¡Cuenta verificada con éxito! Ahora puede iniciar sesión con su correo "
+"electrónico. Bienvenido, %(name)s."
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_form_template
+msgid "Confidentiality Agreement"
+msgstr "Acuerdo de confidencialidad"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.view_user_registration_form
+msgid "Confirm Registration"
+msgstr "Confirmar registro"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_form_template
+msgid "Confirm your password"
+msgstr "Confirme su contraseña"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_form_template
+msgid ""
+"Confirmer\n"
+"                                                le mot de passe"
+msgstr ""
+"Confirmar\n"
+"                                                la contraseña"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__confirm_password
+msgid "Confirmer le mot de passe"
+msgstr "Confirmar contraseña"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+#: model:ir.model.fields.selection,name:ada_user_registration.selection__user_registration__state__confirmed
+msgid "Confirmé"
+msgstr "Confirmado"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__registration_date
+msgid "Date d'inscription"
+msgstr "Fecha de registro"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_form_template
+msgid "Email Address"
+msgstr "Correo electrónico"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_form_template
+msgid "Enter your email"
+msgstr "Ingrese su correo electrónico"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_form_template
+msgid "Enter your full name"
+msgstr "Ingrese su nombre completo"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_form_template
+msgid "Enter your password"
+msgstr "Ingrese su contraseña"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Erreur de vérification du compte : %(error)s"
+msgstr "Error de verificación de cuenta: %(error)s"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/controllers/main.py:0
+msgid "Erreur lors de l'envoi de l'e-mail de vérification : %(error)s"
+msgstr "Error al enviar el correo de verificación: %(error)s"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/controllers/main.py:0
+msgid "Erreur lors du traitement de l'inscription : %(error)s"
+msgstr "Error al procesar el registro: %(error)s"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__token_expiry
+msgid "Expiration du jeton"
+msgstr "Expiración del token"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_form_template
+msgid "Full Name"
+msgstr "Nombre completo"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_form_template
+msgid "I accept the"
+msgstr "Acepto el"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ada_user_registration
+#: model:ir.ui.menu,name:ada_user_registration.user_registration_menu
+msgid "Inscription utilisateur"
+msgstr "Registros de usuarios"
+
+#. module: ada_user_registration
+#: model:ir.actions.act_window,name:ada_user_registration.user_registration_action
+msgid "Inscriptions utilisateurs"
+msgstr "Registros de usuarios"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__accepted_confidentiality
+msgid "J'accepte l'Accord de confidentialité"
+msgstr "Acepto el Acuerdo de confidencialidad"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__verification_token
+msgid "Jeton de vérification"
+msgstr "Token de verificación"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Jeton de vérification invalide ou déjà utilisé."
+msgstr "Token de verificación inválido o ya utilizado."
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/controllers/main.py:0
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "L'adresse e-mail est déjà enregistrée."
+msgstr "La dirección de correo electrónico ya está registrada."
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/controllers/main.py:0
+msgid "L'e-mail est obligatoire."
+msgstr "El correo electrónico es obligatorio."
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "L'inscription n'est pas en état brouillon."
+msgstr "El registro no está en estado de borrador."
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid ""
+"Le jeton de vérification a expiré. Veuillez demander un nouveau lien de "
+"vérification."
+msgstr ""
+"El token de verificación ha expirado. Por favor solicite un nuevo enlace de "
+"verificación."
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/controllers/main.py:0
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Le mot de passe doit contenir au moins 8 caractères."
+msgstr "La contraseña debe contener al menos 8 caracteres."
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/controllers/main.py:0
+msgid "Le mot de passe est obligatoire."
+msgstr "La contraseña es obligatoria."
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/controllers/main.py:0
+msgid "Le nom complet est obligatoire."
+msgstr "El nombre completo es obligatorio."
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/controllers/main.py:0
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Les mots de passe ne correspondent pas."
+msgstr "Las contraseñas no coinciden."
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_success_template
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.verification_result_template
+msgid "Login"
+msgstr "Conexión"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__password
+msgid "Mot de passe"
+msgstr "Contraseña"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__full_name
+msgid "Nom complet"
+msgstr "Nombre completo"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_success_template
+msgid ""
+"Nous vous avons envoyé un e-mail avec les\n"
+"                                    instructions pour\n"
+"                                    activer votre compte."
+msgstr ""
+"Le hemos enviado un correo con las\n"
+"                                    instrucciones para\n"
+"                                    activar su cuenta."
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_form_template
+msgid "Password"
+msgstr "Contraseña"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_form_template
+msgid "Register"
+msgstr "Registrarse"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_success_template
+msgid "Registration Successful"
+msgstr "Registro exitoso"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.view_user_registration_form
+msgid "Reject Registration"
+msgstr "Rechazar registro"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+#: model:ir.model.fields.selection,name:ada_user_registration.selection__user_registration__state__rejected
+msgid "Rejeté"
+msgstr "Rechazado"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.verification_result_template
+msgid ""
+"S'inscrire\n"
+"                                            nouveau compte"
+msgstr ""
+"Registrar\n"
+"                                            nueva cuenta"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__state
+msgid "Statut"
+msgstr "Estado"
+
+#. module: ada_user_registration
+#: model:ir.model.fields,field_description:ada_user_registration.field_user_registration__verification_url_computed
+msgid "URL de vérification"
+msgstr "URL de verificación"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/controllers/main.py:0
+msgid "Une demande d'inscription existe déjà avec cet e-mail."
+msgstr "Ya existe una solicitud de registro con este correo electrónico."
+
+#. module: ada_user_registration
+#: model:ir.model,name:ada_user_registration.model_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.view_user_registration_form
+msgid "User Registration"
+msgstr "Registro de usuario"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.view_user_registration_list
+msgid "User Registrations"
+msgstr "Registros de usuarios"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.verification_result_template
+msgid "Verification Error"
+msgstr "Error de verificación"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Vous devez accepter l'accord de confidentialité pour vous inscrire."
+msgstr "Debe aceptar el acuerdo de confidencialidad para registrarse."
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/controllers/main.py:0
+msgid "Vous devez accepter l'accord de confidentialité."
+msgstr "Debe aceptar el acuerdo de confidencialidad."
+
+#. module: ada_user_registration
+#: model:mail.template,subject:ada_user_registration.registration_verification_email_template
+msgid "Vérification de compte - Semilla"
+msgstr "Verificación de cuenta - Semilla"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_success_template
+msgid "Your account has been created successfully."
+msgstr "Su cuenta ha sido creada con éxito."
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "active"
+msgstr "activo"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "confirmed"
+msgstr "confirmado"
+
+#. module: ada_user_registration
+#: model_terms:ir.ui.view,arch_db:ada_user_registration.registration_form_template
+msgid ""
+"et\n"
+"                                                la politique de confidentialité"
+msgstr ""
+"y\n"
+"                                                la política de privacidad"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "rejected"
+msgstr "rechazado"
+
+#. module: ada_user_registration
+#. odoo-python
+#: code:addons/ada_user_registration/models/user_registration.py:0
+msgid "Échec de la création du compte utilisateur : %s"
+msgstr "Fallo al crear la cuenta de usuario: %s"
