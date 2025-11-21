@@ -32,9 +32,7 @@
                     <div class="alert alert-success mb-4" role="alert"
                         invisible="state != 'approved'">
                         <i class="fa fa-check-circle me-2" title="Success" />
-                        <strong>Application
-                        Approved!</strong> This KYC application has been approved and is ready for
-                        processing. </div>
+                        <strong>Application Approved!</strong> This KYC application has been approved and is ready for processing. </div>
 
                     <div class="alert alert-danger mb-4" role="alert"
                         invisible="state != 'rejected' or not rejection_reason">
@@ -48,8 +46,7 @@
                     <div class="alert alert-info mb-4" role="alert"
                         invisible="state != 'submitted'">
                         <i class="fa fa-hourglass-half me-2" title="Information" />
-                        <strong>Pending
-                        Review</strong> This application is awaiting review and approval. </div>
+                        <strong>Pending Review</strong> This application is awaiting review and approval. </div>
 
                     <!-- Main Content Layout: Left Column + Right Preview Pane -->
                     <div class="row">
@@ -306,9 +303,7 @@
                                     invisible="investment_type != 'company'">
                                     <div class="alert alert-info mb-4" role="alert">
                                         <i class="fa fa-info-circle me-2" title="Information" />
-                                        <strong>UBO
-                                        Requirement:</strong> List all individuals who own 10% or
-                                        more of the company or exercise control. </div>
+                                        <strong>UBO Requirement:</strong> List all individuals who own 10% or more of the company or exercise control. </div>
 
                                     <field name="ubo_ids" nolabel="1"
                                         readonly="state in ['approved', 'rejected']"
@@ -357,16 +352,12 @@
                                     <div class="alert alert-success mt-4" role="alert"
                                         invisible="not accepted_semilla_commitment or not accepted_confidentiality">
                                         <i class="fa fa-check-circle me-2" title="Complete" />
-                                        <strong>
-                                        Complete!</strong> All legal requirements have been accepted
-                                        by the applicant. </div>
+                                        <strong>Complete!</strong> All legal requirements have been accepted by the applicant. </div>
 
                                     <div class="alert alert-warning mt-4" role="alert"
                                         invisible="accepted_semilla_commitment and accepted_confidentiality">
                                         <i class="fa fa-exclamation-triangle me-2" title="Warning" />
-                                        <strong>
-                                        Pending!</strong> Some legal requirements are still pending
-                                        acceptance. </div>
+                                        <strong>Pending!</strong> Some legal requirements are still pending acceptance. </div>
                                 </page>
 
                                 <!-- ACTIVITY TAB -->
@@ -382,8 +373,7 @@
                             <div class="o_kyc_preview_pane bg-light p-3 rounded border"
                                 style="position: sticky; top: 20px;">
                                 <h5 class="border-bottom pb-2 mb-3">
-                                    <i class="fa fa-file-image-o me-2" title="Document Previews" />Document
-                                    Previews </h5>
+                                    <i class="fa fa-file-image-o me-2" title="Document Previews" />Document Previews </h5>
 
                                 <!-- Personal Investment Document Previews -->
                                 <div invisible="investment_type != 'personal'">
@@ -532,8 +522,7 @@
 
                                     <!-- Legal Existence Document Preview -->
                                     <div class="mb-4" invisible="not legal_existence_doc">
-                                        <div class="o_form_label fw-bold mb-2">Legal Existence
-                                            Document</div>
+                                        <div class="o_form_label fw-bold mb-2">Legal Existence Document</div>
                                         <!-- Image preview for non-PDF files -->
                                         <field name="legal_existence_doc" widget="image"
                                             class="o_field_image border rounded"

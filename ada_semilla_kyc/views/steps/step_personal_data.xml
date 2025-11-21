@@ -78,7 +78,7 @@
                             style="font-size:0.8rem;margin-bottom:0.25rem">Identification Type</label>
                         <select class="form-select" id="id_type" name="id_type"
                             style="padding:0.5rem 0.75rem;font-size:0.9rem">
-                            <option value="">Seleccione...</option>
+                            <option value="">Select...</option>
                             <option value="cedula"
                                 t-att-selected="'selected' if kyc_record.id_type=='cedula' else None">
                                 ID Card</option>
@@ -103,14 +103,6 @@
                         style="padding:0.5rem 0.75rem;font-size:0.9rem" />
                 </div>
                 <div class="btn-group">
-                    <button type="button" class="btn-modern btn-secondary" id="prev-personal-data"
-                        style="padding:0.625rem 1.5rem;font-size:0.95rem">
-                        <svg style="width:18px;height:18px" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                        </svg>
-                        Previous </button>
                     <button type="button" class="btn-modern btn-primary" id="next-personal-data"
                         style="padding:0.625rem 1.5rem;font-size:0.95rem"> Continue <svg
                             style="width:18px;height:18px" fill="none"

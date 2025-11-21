@@ -1,5 +1,5 @@
 // Global function for investment selection
-window.selectInvestment = function(value) {
+window.selectInvestment = function (value) {
     const cards = document.querySelectorAll('.investment-card');
     cards.forEach(c => c.classList.remove('selected'));
     const card = document.querySelector(`input[name="investment_type"][value="${value}"]`).closest('.investment-card');
@@ -67,7 +67,7 @@ function removeUBO(index) {
                 const id = input.id.replace(/\d+$/, i);
                 input.name = name;
                 input.id = id;
-                const label = entry.querySelector(`label[for="${input.id.replace(i, i-1)}"]`);
+                const label = entry.querySelector(`label[for="${input.id.replace(i, i - 1)}"]`);
                 if (label) label.setAttribute('for', id);
             });
         });
@@ -236,26 +236,26 @@ function validateCompanyData() {
     const companyPosition = document.getElementById('company_position')?.value.trim();
     const companyAddress = document.getElementById('company_address')?.value.trim();
     const companyWalletAddress = document.getElementById('company_wallet_address')?.value.trim();
-    
+
     // Check for existing files or new file uploads
     const identityProofInput = document.getElementById('company_identity_proof');
     const identityProofContainer = identityProofInput?.closest('.form-group');
     const hasIdentityProof = (identityProofContainer && identityProofContainer.querySelector('small.form-text')) ||
-                             (identityProofInput && identityProofInput.files.length > 0);
-    
+        (identityProofInput && identityProofInput.files.length > 0);
+
     const addressProofInput = document.getElementById('company_address_proof');
     const addressProofContainer = addressProofInput?.closest('.form-group');
     const hasAddressProof = (addressProofContainer && addressProofContainer.querySelector('small.form-text')) ||
-                            (addressProofInput && addressProofInput.files.length > 0);
-    
+        (addressProofInput && addressProofInput.files.length > 0);
+
     const legalDocInput = document.getElementById('legal_existence_doc');
     const legalDocContainer = legalDocInput?.closest('.form-group');
     const hasLegalDoc = (legalDocContainer && legalDocContainer.querySelector('small.form-text')) ||
-                        (legalDocInput && legalDocInput.files.length > 0);
-    
+        (legalDocInput && legalDocInput.files.length > 0);
+
     return companyName && companyRegistration && companyPosition &&
-           companyAddress && companyWalletAddress &&
-           hasIdentityProof && hasAddressProof && hasLegalDoc;
+        companyAddress && companyWalletAddress &&
+        hasIdentityProof && hasAddressProof && hasLegalDoc;
 }
 
 // Function to enable/disable next-specific-data button (company)
@@ -443,8 +443,8 @@ function initializeWizard() {
         const hasLegalDoc = legalDocContainer && legalDocContainer.querySelector('small.form-text');
 
         const companyDataComplete = companyName && companyRegistration && companyPosition &&
-                                   companyAddress && companyWalletAddress &&
-                                   hasIdentityProof && hasAddressProof && hasLegalDoc;
+            companyAddress && companyWalletAddress &&
+            hasIdentityProof && hasAddressProof && hasLegalDoc;
 
         if (companyDataComplete) {
             // Company data is complete, show UBO step
@@ -516,7 +516,7 @@ function validateEmail() {
 }
 
 // Event listeners
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // Initialize toggle
     toggleInvestmentType();
 
@@ -539,8 +539,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!uboStep.classList.contains('d-none')) {
             initializeUBOs();
         }
-        const observer = new MutationObserver(function(mutations) {
-            mutations.forEach(function(mutation) {
+        const observer = new MutationObserver(function (mutations) {
+            mutations.forEach(function (mutation) {
                 if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
                     if (!uboStep.classList.contains('d-none')) {
                         initializeUBOs();
@@ -569,18 +569,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    const prevPersonalData = document.getElementById('prev-personal-data');
-    if (prevPersonalData) {
-        prevPersonalData.addEventListener('click', () => {
-            showStep('step-confidentiality');
-        });
-    }
+
 
     const prevInvestmentType = document.getElementById('prev-investment-type');
     if (prevInvestmentType) {
         prevInvestmentType.addEventListener('click', () => {
-            showStep('step-personal-data');
-            toggleNextPersonalData();
+            showStep('step-confidentiality');
+            // toggleNextPersonalData();
         });
     }
 
@@ -613,6 +608,16 @@ document.addEventListener('DOMContentLoaded', function() {
                     showStep('step-confidentiality');
                 }
             }
+        });
+    }
+
+
+    // Listeners for previus buttons
+    const prevSemilla = document.getElementById('prev-semilla_commitment');
+    if (prevSemilla) {
+        prevSemilla.addEventListener('click', async () => {
+            showStep('step-personal-data');
+            toggleNextPersonalData();
         });
     }
 
@@ -790,37 +795,37 @@ document.addEventListener('DOMContentLoaded', function() {
     if (companyNameInput) {
         companyNameInput.addEventListener('input', toggleNextCompanyData);
     }
-    
+
     const companyRegistrationInput = document.getElementById('company_registration');
     if (companyRegistrationInput) {
         companyRegistrationInput.addEventListener('input', toggleNextCompanyData);
     }
-    
+
     const companyPositionInput = document.getElementById('company_position');
     if (companyPositionInput) {
         companyPositionInput.addEventListener('input', toggleNextCompanyData);
     }
-    
+
     const companyAddressInput = document.getElementById('company_address');
     if (companyAddressInput) {
         companyAddressInput.addEventListener('input', toggleNextCompanyData);
     }
-    
+
     const companyWalletAddressInput = document.getElementById('company_wallet_address');
     if (companyWalletAddressInput) {
         companyWalletAddressInput.addEventListener('input', toggleNextCompanyData);
     }
-    
+
     const companyIdentityProofInput = document.getElementById('company_identity_proof');
     if (companyIdentityProofInput) {
         companyIdentityProofInput.addEventListener('change', toggleNextCompanyData);
     }
-    
+
     const companyAddressProofInput = document.getElementById('company_address_proof');
     if (companyAddressProofInput) {
         companyAddressProofInput.addEventListener('change', toggleNextCompanyData);
     }
-    
+
     const legalExistenceDocInput = document.getElementById('legal_existence_doc');
     if (legalExistenceDocInput) {
         legalExistenceDocInput.addEventListener('change', toggleNextCompanyData);
@@ -844,7 +849,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Event delegation for remove UBO
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', function (e) {
         if (e.target.classList.contains('remove-ubo')) {
             const index = parseInt(e.target.getAttribute('data-index'));
             removeUBO(index);
@@ -854,7 +859,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // File validation on submit
     const form = document.getElementById('kyc-form');
     if (form) {
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', function (e) {
             // Validar teléfono y email
             const phoneValid = validatePhone();
             const emailValid = validateEmail();
@@ -910,7 +915,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // UBO form validation
     const uboForm = document.getElementById('kyc-form-ubo');
     if (uboForm) {
-        uboForm.addEventListener('submit', function(e) {
+        uboForm.addEventListener('submit', function (e) {
             const uboEntries = document.querySelectorAll('.ubo-entry');
             if (uboEntries.length === 0) {
                 alert('You must add at least one Ultimate Beneficial Owner (UBO).');
