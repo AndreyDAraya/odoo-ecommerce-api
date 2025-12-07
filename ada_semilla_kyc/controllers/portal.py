@@ -247,8 +247,42 @@ class KycPortal(http.Controller):
 
         return request.make_response('{"success": true}', headers=[('Content-Type', 'application/json')])
 
+    def _prepare_ubo_vals_recursive(self, ubo_data, kyc_record, sequence=10):
+        """
+        Recursively prepares UBO values including children.
+        Returns a dict suitable for create() or (0,0,{...})
+        """
+        if not ubo_data.get('name') or not ubo_data.get('percentage'):
+            return None
+
+        # Prepare values
+        vals = {
+            'kyc_id': kyc_record.id,
+            'name': ubo_data['name'],
+            'email': ubo_data.get('email'),
+            'ownership_percentage': float(ubo_data['percentage']),
+            'is_company': ubo_data.get('is_company', False),
+            'sequence': sequence,
+        }
+
+        # Process children if any
+        children = ubo_data.get('children', [])
+        if vals['is_company'] and children:
+            child_commands = []
+            child_sequence = sequence + 1
+            for child_data in children:
+                child_vals = self._prepare_ubo_vals_recursive(child_data, kyc_record, sequence=child_sequence)
+                if child_vals:
+                    child_commands.append((0, 0, child_vals))
+                    child_sequence += 1
+            if child_commands:
+                vals['child_ubo_ids'] = child_commands
+        
+        return vals
+
     @http.route('/my/kyc/submit_ubos', type='http', auth='user', website=True, methods=['POST'], csrf=False)
     def submit_ubos(self, **post):
+        import json
         kyc_record = request.env['kyc.kyc'].search([('user_id', '=', request.env.uid)], limit=1)
         if not kyc_record:
             kyc_record = request.env['kyc.kyc'].create({'user_id': request.env.uid})
@@ -262,22 +296,31 @@ class KycPortal(http.Controller):
         if investment_type != 'company':
             raise ValidationError('Esta ruta solo es válida para inversiones empresariales.')
 
-        # Eliminar UBOs existentes y crear los nuevos del post
+        # Get JSON data
+        ubos_json = post.get('ubos_json')
+        if not ubos_json:
+            raise ValidationError('No se proporcionaron datos de beneficiarios.')
+        
+        try:
+            ubos_data = json.loads(ubos_json)
+        except json.JSONDecodeError:
+             raise ValidationError('Formato de datos inválido.')
+
+        # Eliminar UBOs existentes
         kyc_record.ubo_ids.unlink()
+        
         ubos_created = False
-        for key, value in post.items():
-            if key.startswith('ubo_name_') and value:
-                index = key.split('_')[-1]
-                email_key = f'ubo_email_{index}'
-                percentage_key = f'ubo_percentage_{index}'
-                if post.get(email_key) and post.get(percentage_key):
-                    kyc_record.env['kyc.ubo'].create({
-                        'kyc_id': kyc_record.id,
-                        'name': value,
-                        'email': post[email_key],
-                        'ownership_percentage': float(post[percentage_key]),
-                    })
-                    ubos_created = True
+        current_sequence = 10
+        for ubo_data in ubos_data:
+            vals = self._prepare_ubo_vals_recursive(ubo_data, kyc_record, sequence=current_sequence)
+            if vals:
+                kyc_record.env['kyc.ubo'].create(vals)
+                ubos_created = True
+                current_sequence += 100 # Leave gap for children
+
+        if not ubos_created:
+            raise ValidationError('Debe proporcionar al menos un Beneficiario Final con participación mayor al 10%.')
+
         if not ubos_created:
             raise ValidationError('Debe proporcionar al menos un Beneficiario Final con participación mayor al 10%.')
 

@@ -310,22 +310,26 @@
                                         context="{'default_kyc_id': id}">
                                         <list editable="bottom"
                                             decoration-bf="ownership_percentage >= 50">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="is_company" />
+                                            <field name="parent_ubo_id" domain="[('kyc_id', '=', parent.id), ('is_company', '=', True)]" options="{'no_create': True}" />
                                             <field name="name" required="1" placeholder="Full name" />
                                             <field name="email" widget="email"
-                                                placeholder="email@example.com" />
-                                            <field name="ownership_percentage" widget="percentage"
+                                                placeholder="email@example.com" invisible="is_company"/>
+                                            <field name="ownership_percentage"
                                                 decoration-danger="ownership_percentage &lt; 25"
                                                 decoration-success="ownership_percentage >= 50" />
                                         </list>
                                         <form>
                                             <group>
                                                 <group>
+                                                    <field name="is_company" />
+                                                    <field name="parent_ubo_id" domain="[('kyc_id', '=', parent.id), ('is_company', '=', True)]" options="{'no_create': True}"/>
                                                     <field name="name" required="1" />
-                                                    <field name="email" widget="email" />
+                                                    <field name="email" widget="email" invisible="is_company"/>
                                                 </group>
                                                 <group>
-                                                    <field name="ownership_percentage"
-                                                        widget="percentage" />
+                                                    <field name="ownership_percentage" />
                                                     <label for="ownership_percentage" string="" />
                                                     <div class="text-muted small">
                                                         Must be 25% or higher for UBO status

@@ -7,6 +7,7 @@
                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
                 <input type="hidden" name="investment_type" id="investment_type_hidden_ubo"
                     value="company" />
+                <input type="hidden" name="ubos_json" id="ubos_json"/>
                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
                 <div class="kyc-card">
                     <div class="step-header">
@@ -14,8 +15,21 @@
                         <p class="step-description">Add all UBOs with ownership greater than
                             10%.</p>
                     </div>
+                    <!-- We need to provide existing UBOs to JS. It's better to dump a cleaner JSON structure if possible, 
+                         but for now let's keep the data-ubos attribute and we will upgrade the JS to handle it or the controller to populate it better. 
+                         Wait, the current data-ubos is flat. I should probably update it to be recursive if I want to show existing nested UBOs.
+                         However, for the first pass, let's just make sure the input exists. 
+                         I will leave data-ubos as is for now, managing nested display might require a better serializer or I'll handle it in JS if I can get the data.
+                         Actually, I should update the data-ubos to include children if I can.
+                         The current python inline: `json.dumps([{'name': ubo.name, ...} for ubo in kyc_record.ubo_ids])` 
+                         This iterates all UBOs. If child UBOs are also in `ubo_ids` (which they likely are if it's a simple One2many from kyc), 
+                         then they will be in the list flattened. I need to distinguish top-level vs child.
+                         
+                         Let's assume I will handle the "structure" reconstruction in JS or filtered in Python.
+                         For now, I'll just add the hidden input.
+                    -->
                     <div id="ubo-container"
-                        t-att-data-ubos="kyc_record.ubo_ids and json.dumps([{'name': ubo.name, 'email': ubo.email, 'percentage': ubo.ownership_percentage} for ubo in kyc_record.ubo_ids]) or '[]'"></div>
+                        t-att-data-ubos="kyc_record.ubo_ids and json.dumps([{'name': ubo.name, 'email': ubo.email, 'percentage': ubo.ownership_percentage, 'is_company': ubo.is_company, 'children': [{'name': child.name, 'email': child.email, 'percentage': child.ownership_percentage} for child in ubo.child_ubo_ids]} for ubo in kyc_record.ubo_ids.filtered(lambda u: not u.parent_ubo_id)]) or '[]'"></div>
                     <button type="button" class="btn-modern btn-secondary" id="add-ubo"
                         style="margin-top:0.75rem;padding:0.625rem 1.25rem;font-size:0.9rem">+ Add
                         UBO</button>

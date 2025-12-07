@@ -14,65 +14,129 @@ window.selectInvestment = function (value) {
     toggleNextInvestmentType();
 };
 
-// Function to create UBO entry
-function createUBOEntry(index) {
+// Function to generate unique ID
+function generateId() {
+    return Math.random().toString(36).substr(2, 9);
+}
+
+// Function to create UBO entry recursively
+function createUBOEntry(data = {}, level = 0, parentId = null) {
+    const uniqueId = generateId();
     const uboDiv = document.createElement('div');
-    uboDiv.className = 'ubo-entry mb-4 border p-3 rounded';
-    uboDiv.setAttribute('data-index', index);
-    uboDiv.innerHTML = `
+    uboDiv.className = `ubo-entry mb-4 border p-3 rounded level-${level}`;
+    uboDiv.style.marginLeft = `${level * 20}px`;
+    if (level > 0) {
+        uboDiv.style.borderColor = '#6c757d'; // Distinct border for children
+        uboDiv.style.backgroundColor = '#f8f9fa';
+    }
+    uboDiv.setAttribute('data-id', uniqueId);
+    uboDiv.setAttribute('data-level', level);
+
+    const isCompany = data.is_company || false;
+    const name = data.name || '';
+    const email = data.email || '';
+    const percentage = data.percentage || '';
+
+    let content = `
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h6 class="mb-0">UBO ${index + 1}</h6>
-            <button type="button" class="btn btn-sm btn-danger remove-ubo" data-index="${index}">Remove</button>
+            <h6 class="mb-0">${level === 0 ? 'Beneficiario Final (UBO)' : 'Beneficiario (Accionista)'}</h6>
+            <button type="button" class="btn btn-sm btn-danger remove-ubo" onclick="removeUBO(this)">Remove</button>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Type</label>
+                <select class="form-select ubo-type" onchange="toggleUBOType(this)">
+                    <option value="individual" ${!isCompany ? 'selected' : ''}>Individual</option>
+                    <option value="company" ${isCompany ? 'selected' : ''}>Company</option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                 <label class="form-label">Ownership Percentage *</label>
+                 <input type="number" class="form-control ubo-percentage" value="${percentage}" min="0" max="100" required="required"/>
+            </div>
         </div>
         <div class="mb-3">
-            <label for="ubo_name_${index}" class="form-label">UBO Name *</label>
-            <input type="text" class="form-control" name="ubo_name_${index}" id="ubo_name_${index}" required="required"/>
+            <label class="form-label">Full Name / Company Name *</label>
+            <input type="text" class="form-control ubo-name" value="${name}" required="required"/>
         </div>
-        <div class="mb-3">
-            <label for="ubo_email_${index}" class="form-label">UBO Email *</label>
-            <input type="email" class="form-control" name="ubo_email_${index}" id="ubo_email_${index}" required="required"/>
+        <div class="mb-3 ubo-email-group" style="${isCompany ? 'display:none' : ''}">
+            <label class="form-label">Email *</label>
+            <input type="email" class="form-control ubo-email" value="${email}" ${!isCompany ? 'required="required"' : ''}/>
         </div>
-        <div class="mb-3">
-            <label for="ubo_percentage_${index}" class="form-label">Ownership Percentage *</label>
-            <input type="number" class="form-control" name="ubo_percentage_${index}" id="ubo_percentage_${index}" min="0" max="100" required="required"/>
+        
+        <div class="children-section" style="${isCompany ? 'display:block' : 'display:none'}">
+            <h6 class="mt-4 mb-2 text-muted">Beneficiaries (Shareholders) of this Company</h6>
+            <div class="children-container"></div>
+            <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addChildUBO(this)">
+                + Add Beneficiary
+            </button>
         </div>
     `;
+
+    uboDiv.innerHTML = content;
+
+    // If there are children in data, render them
+    if (data.children && data.children.length > 0) {
+        const childrenContainer = uboDiv.querySelector('.children-container');
+        data.children.forEach(child => {
+            childrenContainer.appendChild(createUBOEntry(child, level + 1, uniqueId));
+        });
+    }
+
     return uboDiv;
 }
 
-// Function to add UBO
-function addUBO() {
+// Global functions for UBO interactions
+window.toggleUBOType = function(selectElem) {
+    const uboEntry = selectElem.closest('.ubo-entry');
+    const type = selectElem.value;
+    const emailGroup = uboEntry.querySelector('.ubo-email-group');
+    const emailInput = uboEntry.querySelector('.ubo-email');
+    const childrenSection = uboEntry.querySelector('.children-section');
+
+    if (type === 'company') {
+        emailGroup.style.display = 'none';
+        emailInput.required = false;
+        childrenSection.style.display = 'block';
+    } else {
+        emailGroup.style.display = 'block';
+        emailInput.required = true;
+        childrenSection.style.display = 'none';
+        // Optional: warn if children exist before hiding/removing?
+        // For now, simpler is creating new or editing.
+    }
+};
+
+window.removeUBO = function(btn) {
+    const uboEntry = btn.closest('.ubo-entry');
+    uboEntry.remove();
+};
+
+window.addChildUBO = function(btn) {
+    const childrenContainer = btn.previousElementSibling; // .children-container
+    const parentEntry = btn.closest('.ubo-entry');
+    const parentLevel = parseInt(parentEntry.getAttribute('data-level'));
+    
+    const newChild = createUBOEntry({}, parentLevel + 1);
+    childrenContainer.appendChild(newChild);
+};
+
+
+// Function to add root UBO
+function addUBO(data = {}) {
     const container = document.getElementById('ubo-container');
     if (!container) return;
-    const currentCount = container.children.length;
-    const uboEntry = createUBOEntry(currentCount);
+    const uboEntry = createUBOEntry(data, 0);
     container.appendChild(uboEntry);
 }
 
-// Function to remove UBO
+// Function to remove UBO (legacy signature support if called from elsewhere, though we changed the onclick)
 function removeUBO(index) {
-    const uboEntry = document.querySelector(`.ubo-entry[data-index="${index}"]`);
-    if (uboEntry) {
-        uboEntry.remove();
-        // Reindex the remaining
-        const entries = document.querySelectorAll('.ubo-entry');
-        entries.forEach((entry, i) => {
-            entry.setAttribute('data-index', i);
-            entry.querySelector('h6').textContent = `UBO ${i + 1}`;
-            entry.querySelector('.remove-ubo').setAttribute('data-index', i);
-            // Update IDs and names
-            const inputs = entry.querySelectorAll('input');
-            inputs.forEach(input => {
-                const name = input.name.replace(/\d+$/, i);
-                const id = input.id.replace(/\d+$/, i);
-                input.name = name;
-                input.id = id;
-                const label = entry.querySelector(`label[for="${input.id.replace(i, i - 1)}"]`);
-                if (label) label.setAttribute('for', id);
-            });
-        });
-    }
+     // This function is now replaced by window.removeUBO with button reference.
+     // If legacy code calls with index, it might fail. Only createUBOEntry used the index before.
+     // I replaced it in the onclick.
 }
+
 
 // Function to toggle fields based on investment type
 function toggleInvestmentType() {
@@ -381,22 +445,62 @@ function showSpecificFields(investmentType) {
     }
 }
 
+// Function to serialize UBOs recursively
+function serializeUBOs(container) {
+    const entries = [];
+    const uboEntries = container.children;
+    for (let i = 0; i < uboEntries.length; i++) {
+        const entry = uboEntries[i];
+        if (!entry.classList.contains('ubo-entry')) continue;
+
+        const type = entry.querySelector('.ubo-type').value;
+        const name = entry.querySelector('.ubo-name').value;
+        const percentage = entry.querySelector('.ubo-percentage').value;
+        
+        const uboData = {
+            name: name,
+            percentage: percentage,
+            is_company: type === 'company',
+        };
+
+        if (type === 'company') {
+            const childrenContainer = entry.querySelector('.children-container');
+            uboData.children = serializeUBOs(childrenContainer);
+        } else {
+            const email = entry.querySelector('.ubo-email').value;
+            uboData.email = email;
+        }
+        
+        entries.push(uboData);
+    }
+    return entries;
+}
+
 // Function to initialize UBOs in the specific step
 function initializeUBOs() {
     const uboContainer = document.getElementById('ubo-container');
     if (uboContainer && uboContainer.children.length === 0) {
-        // Only initialize if there are no UBOs already created
         // Load existing UBOs
-        const existingUbos = JSON.parse(uboContainer.dataset.ubos || '[]');
-        console.log('Existing UBOs:', existingUbos); // Debug log
-        existingUbos.forEach((ubo, index) => {
-            const uboEntry = createUBOEntry(index);
-            uboContainer.appendChild(uboEntry);
-            // Fill the fields
-            document.getElementById(`ubo_name_${index}`).value = ubo.name || '';
-            document.getElementById(`ubo_email_${index}`).value = ubo.email || '';
-            document.getElementById(`ubo_percentage_${index}`).value = ubo.percentage || '';
+        let existingUbos = [];
+        try {
+            existingUbos = JSON.parse(uboContainer.dataset.ubos || '[]');
+        } catch (e) {
+            console.error("Error parsing UBOs", e);
+        }
+        
+        // existingUbos.forEach((ubo) => {
+        //     const uboEntry = createUBOEntry(ubo, 0);
+        //     uboContainer.appendChild(uboEntry);
+        // });
+        // Correct approach: if using the recursive data structure from view, we iterate.
+        // If data-ubos is flat (as it was before my XML edit which included structure), we might need adaptation.
+        // My XML edit: `{'name': ..., 'children': [...]}`. So it is recursive.
+        
+        existingUbos.forEach(ubo => {
+             const uboEntry = createUBOEntry(ubo, 0);
+             uboContainer.appendChild(uboEntry);
         });
+        
         if (existingUbos.length === 0) {
             addUBO();
         }
@@ -592,6 +696,18 @@ document.addEventListener('DOMContentLoaded', function () {
         prevUbo.addEventListener('click', () => {
             // UBO step is only for company, so go back to company form
             showStep('step-specific-data-company');
+        });
+    }
+
+    // Listener for UBO form submission
+    const kycFormUbo = document.getElementById('kyc-form-ubo');
+    if (kycFormUbo) {
+        kycFormUbo.addEventListener('submit', function(e) {
+            const uboContainer = document.getElementById('ubo-container');
+            const ubos = serializeUBOs(uboContainer);
+            const ubosJsonInput = document.getElementById('ubos_json');
+            ubosJsonInput.value = JSON.stringify(ubos);
+            // Allow form submission to proceed
         });
     }
 
