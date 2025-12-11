@@ -77,14 +77,22 @@
 
 /* Card Styling - Warm Glass */
 .dex-card {
-    background: rgba(15, 12, 5, 0.7); /* Warm dark tint */
+    background: rgba(15, 12, 5, 0.7) !important; /* Warm dark tint override */
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(133, 77, 14, 0.3); /* Gold/Brown Border */
     border-radius: 0.75rem; 
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    color: #e5e7eb; /* Default text color */
 }
 
+.dex-card .card-header,
+.dex-card .card-body,
+.dex-card .card-footer {
+    background-color: transparent !important;
+    background: transparent !important;
+    border-color: rgba(133, 77, 14, 0.3);
+}
 /* 3. COMPONENTS */
 /* Form Inputs */
 .dex-input {
