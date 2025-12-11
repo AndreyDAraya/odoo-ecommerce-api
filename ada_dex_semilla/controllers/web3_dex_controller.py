@@ -82,18 +82,36 @@ class Web3DexController(http.Controller):
             
             # Create new transaction record
             # We assume frontend checks confirmation.
+            
+            safe_amount_in = 0.0
+            if amount_in:
+                try:
+                    safe_amount_in = float(amount_in)
+                except (ValueError, TypeError):
+                    safe_amount_in = 0.0
+            
+            safe_amount_out = 0.0
+            if amount_out:
+                try:
+                    safe_amount_out = float(amount_out)
+                except (ValueError, TypeError):
+                    safe_amount_out = 0.0
+
             tx = request.env['web3.dex.transaction'].sudo().create({
                 'user_id': request.env.user.id,
                 'tx_hash': tx_hash,
                 'transaction_type': transaction_type,
-                'amount_in': float(amount_in),
-                'currency_in': currency_in,
-                'amount_out': float(amount_out),
+                'amount_in': safe_amount_in,
+                'currency_in': currency_in or 'AVAX',
+                'amount_out': safe_amount_out,
                 'status': 'confirmed' 
             })
             
             return {'status': 'success', 'id': tx.id}
         except Exception as e:
+            import logging
+            import traceback
+            logging.getLogger(__name__).error("Error saving DEX transaction: %s\n%s", str(e), traceback.format_exc())
             return {'status': 'error', 'message': str(e)}
 
     # =========================================================

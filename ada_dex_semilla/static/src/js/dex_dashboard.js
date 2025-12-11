@@ -396,7 +396,8 @@ export class DexDashboard extends Component {
             valueInUSD = amount * 1.0; 
         }
         
-        return valueInUSD / this.state.semPrice;
+        const result = valueInUSD / this.state.semPrice;
+        return isFinite(result) ? result : 0;
     }
     
     get transactionFee() {
@@ -434,7 +435,8 @@ export class DexDashboard extends Component {
                     throw new Error("Please approve token first");
                 }
                 const tokenAddress = this.state.selectedStablecoin === 'USDC' ? this.config.usdcAddress : this.config.usdtAddress;
-                const amountWei = ethers.utils.parseUnits(val.toString(), 6); // 6 dec
+                // Use fixed 6 decimals for safe parsing
+                const amountWei = ethers.utils.parseUnits(val.toFixed(6), 6);
                 
                 // Note: Fee logic might be internal to contract for transferFrom, strict check needed
                 // Assuming amount passed is the amount to spend
@@ -446,13 +448,18 @@ export class DexDashboard extends Component {
             
             // Save to Backend
             try {
-                await rpc('/my/dex/transaction/save', {
+                const saveResult = await rpc('/my/dex/transaction/save', {
                     tx_hash: tx.hash,
                     amount_in: val,
                     currency_in: this.state.buyMode === 'AVAX' ? 'AVAX' : this.state.selectedStablecoin,
                     amount_out: this.estimatedSEM,
                     transaction_type: 'buy'
                 });
+                
+                if (saveResult && saveResult.status === 'error') {
+                     console.error("Backend Error:", saveResult.message);
+                     // Don't throw to user, just log, as chain tx was success
+                }
             } catch(saveErr) {
                 console.warn("Error saving transaction history", saveErr);
             }
