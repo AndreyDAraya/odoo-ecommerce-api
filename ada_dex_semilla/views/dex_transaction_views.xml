@@ -65,9 +65,5 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_web3_dex_transaction"
-              name="Histórico DEX"
-              parent="menu_web3_root"
-              action="action_web3_dex_transaction"
-              sequence="30"/>
+
 </odoo>

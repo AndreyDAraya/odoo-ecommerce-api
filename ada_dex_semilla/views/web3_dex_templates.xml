@@ -35,6 +35,7 @@
                 <input type="hidden" id="kyc-address" t-att-value="target_address"/>
                 <input type="hidden" id="kyc-action" t-att-value="target_action"/>
                 <input type="hidden" id="kyc-id" t-att-value="kyc_id"/>
+                <input type="hidden" id="contract-address" t-att-value="contract_address"/>
                 
                 <div class="card bg-secondary mx-auto mt-5" style="max-width: 600px;">
                     <div class="card-header bg-warning text-dark">

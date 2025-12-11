@@ -3,9 +3,32 @@ document.addEventListener('DOMContentLoaded', async function () {
     console.log("KYC Admin Script Loaded");
     
     // Config
-    const CONTRACT_ADDRESS = "0xe7B71093A3100C2A868A8E558683D1Eca291649E"; // Fuji Testnet
+    const CONTRACT_ADDRESS = document.getElementById('contract-address').value;
     const MINIMAL_ABI = [
-        "function setKYCStatus(address user, bool status) external"
+        {
+            "inputs": [
+                { "internalType": "address", "name": "user", "type": "address" },
+                { "internalType": "bool", "name": "status", "type": "bool" }
+            ],
+            "name": "setKYCStatus",
+            "outputs": [],
+            "stateMutability": "nonpayable",
+            "type": "function"
+        },
+        {
+            "inputs": [],
+            "name": "owner",
+            "outputs": [{ "internalType": "address", "name": "", "type": "address" }],
+            "stateMutability": "view",
+            "type": "function"
+        },
+        {
+            "inputs": [{ "internalType": "address", "name": "account", "type": "address" }],
+            "name": "checkKYCStatus",
+            "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }],
+            "stateMutability": "view",
+            "type": "function"
+        }
     ];
     
     // UI Elements
@@ -49,7 +72,24 @@ document.addEventListener('DOMContentLoaded', async function () {
             actionArea.classList.remove('d-none');
             
             contract = new ethers.Contract(CONTRACT_ADDRESS, MINIMAL_ABI, signer);
-            log("Billetera conectada. Listo para firmar.", "success");
+            log("Billetera conectada.", "success");
+            
+            // Validate Owner
+            try {
+                const contractOwner = await contract.owner();
+                if (contractOwner.toLowerCase() !== userAddress.toLowerCase()) {
+                    log(`⚠️ PRECAUCIÓN: No eres el Owner del contrato. Eres: ${userAddress}, Owner es: ${contractOwner}. La transacción fallará.`, "danger");
+                    btnSign.disabled = true;
+                } else {
+                    log("✅ Verificado: Eres el Owner del contrato.", "success");
+                    
+                    // Check Current Status
+                    const currentStatus = await contract.checkKYCStatus(targetAddress);
+                    log(`Estado Actual en Blockchain para ${targetAddress}: ${currentStatus}`, "info");
+                }
+            } catch (e) {
+                console.warn("No se pudo verificar el Owner (función puede no existir en este contrato).", e);
+            }
             
         } catch (err) {
             console.error(err);
@@ -62,6 +102,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         if (!contract) return;
         
         const isApprove = (targetAction === 'approve');
+        log(`Pre-Transacción - Acción: ${targetAction}, Enviar True/False: ${isApprove}`, "info");
+        
         log(`Iniciando transacción para ${isApprove ? 'APROBAR' : 'REVOCAR'} KYC... Por favor confirme en MetaMask.`, "warning");
         
         try {
@@ -70,6 +112,17 @@ document.addEventListener('DOMContentLoaded', async function () {
             
             await tx.wait();
             log("Transacción confirmada en Blockchain.", "success");
+            
+            // Verify New Status
+            try {
+                const newStatus = await contract.checkKYCStatus(targetAddress);
+                log(`Nuevo Estado en Blockchain: ${newStatus}`, newStatus === isApprove ? "success" : "danger");
+                
+                if (newStatus !== isApprove) {
+                    log("⚠️ ALERTA: La transacción se confirmó pero el estado no cambió. Revisa los logs.", "danger");
+                    return; // Don't update backend if chain failed logic
+                }
+            } catch(e) { console.warn("No pude verificar nuevo estado", e); }
             
             // Update Backend
             await updateBackend(kycId, isApprove, tx.hash);

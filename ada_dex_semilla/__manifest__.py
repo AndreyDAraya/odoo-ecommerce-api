@@ -43,8 +43,10 @@
         
         # Data
         'data/dex_sequence.xml',
+        'data/dex_config_data.xml',
         
         # Views
+        'views/res_config_settings_views.xml',
         'views/dex_transaction_views.xml',
         'views/dex_kyc_views.xml',
         'views/ada_dex_semilla_menus.xml',

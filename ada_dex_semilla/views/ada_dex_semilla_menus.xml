@@ -20,4 +20,16 @@
               action="action_web3_dex_kyc"
               sequence="20"/>
 
+    <!-- Configuration -->
+    <menuitem id="menu_web3_dex_config"
+              name="Configuración"
+              parent="menu_web3_root"
+              sequence="100"/>
+
+    <menuitem id="menu_web3_dex_settings"
+              name="Ajustes"
+              parent="menu_web3_dex_config"
+              action="action_ada_dex_config_settings"
+              sequence="10"/>
+
 </odoo>

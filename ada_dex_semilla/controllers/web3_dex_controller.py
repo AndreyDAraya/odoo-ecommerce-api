@@ -15,14 +15,15 @@ class Web3DexController(http.Controller):
     @http.route('/my/dex/config', type='json', auth='user')
     def get_dex_config(self):
         """Return contract config and ABI for the frontend."""
-        # TODO: In a real app, fetch these from a settings model or environment variables
-        # For now, we hardcode the Fuji Testnet address as in the NextJS app
+        # Fetch config from System Parameters (with sudo for read access)
+        params = request.env['ir.config_parameter'].sudo()
         
-        # CONTRACT ADDRESS from NextJS env (Production)
-        contract_address = "0xe7B71093A3100C2A868A8E558683D1Eca291649E" 
+        contract_address = params.get_param('web3.dex.contract_address', '0xEcDE6fb8e22d66F521F1AE44D4F16406567CbDC9')
+        chain_id = int(params.get_param('web3.dex.chain_id', 43113))
+        chain_name = params.get_param('web3.dex.chain_name', 'Avalanche Fuji Testnet')
+        rpc_url = params.get_param('web3.dex.rpc_url', 'https://api.avax-test.network/ext/bc/C/rpc')
         
         # Minimal ABI for the features we need
-        # We include: public vars, buyTokens, claimRewards, etc.
         abi = [
             # Read Functions
             "function getAvaxPrice() view returns (uint256)",
@@ -51,9 +52,9 @@ class Web3DexController(http.Controller):
         ]
         
         return {
-            'chainId': 43114, # Avalanche Mainnet
-            'chainName': 'Avalanche C-Chain',
-            'rpcUrl': 'https://api.avax.network/ext/bc/C/rpc',
+            'chainId': chain_id,
+            'chainName': chain_name,
+            'rpcUrl': rpc_url,
             'contractAddress': contract_address,
             'abi': abi,
             'erc20Abi': [
@@ -63,7 +64,9 @@ class Web3DexController(http.Controller):
                 "function decimals() view returns (uint8)",
                 "function symbol() view returns (string)"
             ],
-            # Stablecoins for Mainnet (from Production Env)
+            # Stablecoins (Note: These might also need config if they differ per testnet)
+            # For now keeping Mainnet addresses or maybe we should null them for Testnet?
+            # Let's keep them hardcoded for now or make them configurable later if requested.
             'usdcAddress': "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
             'usdtAddress': "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7"
         }
@@ -78,6 +81,7 @@ class Web3DexController(http.Controller):
                 return {'status': 'exists', 'id': existing.id}
             
             # Create new transaction record
+            # We assume frontend checks confirmation.
             tx = request.env['web3.dex.transaction'].sudo().create({
                 'user_id': request.env.user.id,
                 'tx_hash': tx_hash,
@@ -85,7 +89,7 @@ class Web3DexController(http.Controller):
                 'amount_in': float(amount_in),
                 'currency_in': currency_in,
                 'amount_out': float(amount_out),
-                'status': 'confirmed' # We assume frontend only calls this after wait()
+                'status': 'confirmed' 
             })
             
             return {'status': 'success', 'id': tx.id}
@@ -102,10 +106,13 @@ class Web3DexController(http.Controller):
         if not request.env.user.has_group('base.group_system'):
             return request.redirect('/web/login')
             
+        contract_address = request.env['ir.config_parameter'].sudo().get_param('web3.dex.contract_address', '0xEcDE6fb8e22d66F521F1AE44D4F16406567CbDC9')
+            
         return request.render('ada_dex_semilla.dex_kyc_admin_template', {
             'target_address': address,
             'target_action': action, # 'approve' or 'revoke'
             'kyc_id': id,
+            'contract_address': contract_address,
         })
 
     @http.route('/my/dex/kyc/update', type='json', auth='user')
