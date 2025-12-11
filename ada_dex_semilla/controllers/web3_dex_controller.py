@@ -67,3 +67,27 @@ class Web3DexController(http.Controller):
             'usdcAddress': "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
             'usdtAddress': "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7"
         }
+
+    @http.route('/my/dex/transaction/save', type='json', auth='user')
+    def save_transaction(self, tx_hash, amount_in, currency_in, amount_out=0, transaction_type='buy'):
+        """Save a confirmed transaction to the backend history."""
+        try:
+            # Check if tx already exists to avoid duplicates
+            existing = request.env['web3.dex.transaction'].sudo().search([('tx_hash', '=', tx_hash)], limit=1)
+            if existing:
+                return {'status': 'exists', 'id': existing.id}
+            
+            # Create new transaction record
+            tx = request.env['web3.dex.transaction'].sudo().create({
+                'user_id': request.env.user.id,
+                'tx_hash': tx_hash,
+                'transaction_type': transaction_type,
+                'amount_in': float(amount_in),
+                'currency_in': currency_in,
+                'amount_out': float(amount_out),
+                'status': 'confirmed' # We assume frontend only calls this after wait()
+            })
+            
+            return {'status': 'success', 'id': tx.id}
+        except Exception as e:
+            return {'status': 'error', 'message': str(e)}

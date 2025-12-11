@@ -73,14 +73,17 @@
         'security/ir.model.access.csv',
         
         # Data
+        # Data
         'data/web3_network_data.xml',
         'data/web3_token_data.xml',
+        'data/dex_sequence.xml',
         
         # Views
         'views/web3_wallet_views.xml',
         'views/web3_network_views.xml',
         'views/web3_contract_views.xml',
         'views/web3_transaction_views.xml',
+        'views/dex_transaction_views.xml',
         'views/web3_token_views.xml',
         'views/web3_dashboard_views.xml',
         'views/ada_dex_semilla_menus.xml',

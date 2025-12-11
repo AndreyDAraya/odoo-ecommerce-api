@@ -443,6 +443,20 @@ export class DexDashboard extends Component {
 
             await tx.wait();
             this.state.txHash = tx.hash;
+            
+            // Save to Backend
+            try {
+                await rpc('/my/dex/transaction/save', {
+                    tx_hash: tx.hash,
+                    amount_in: val,
+                    currency_in: this.state.buyMode === 'AVAX' ? 'AVAX' : this.state.selectedStablecoin,
+                    amount_out: this.estimatedSEM,
+                    transaction_type: 'buy'
+                });
+            } catch(saveErr) {
+                console.warn("Error saving transaction history", saveErr);
+            }
+
             this.state.buyAmount = '';
             await this.fetchData();
 
@@ -458,6 +472,20 @@ export class DexDashboard extends Component {
         try {
             const tx = await this.contract.claimRewards(tokenAddress);
             await tx.wait();
+            
+            // Save to Backend
+            try {
+                await rpc('/my/dex/transaction/save', {
+                    tx_hash: tx.hash,
+                    amount_in: 0,
+                    currency_in: '-',
+                    amount_out: this.state.rewards[tokenSymbol] || 0,
+                    transaction_type: 'claim'
+                });
+            } catch(saveErr) {
+                 console.warn("Error saving claim history", saveErr);
+            }
+
             await this.fetchRewards();
         } catch (e) {
             this.handleError(e, "Error Reclamando Recompensas");
