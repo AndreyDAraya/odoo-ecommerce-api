@@ -384,10 +384,11 @@
                                                      <td class="ps-4">
                                                          <div class="d-flex align-items-center">
                                                              <div class="rounded-circle p-2 me-2" 
-                                                                  t-att-class="tx.transaction_type === 'buy' ? 'bg-success-soft text-success' : 'bg-warning-soft text-gold'">
-                                                                 <i t-att-class="tx.transaction_type === 'buy' ? 'fa fa-arrow-down' : 'fa fa-gift'"></i>
+                                                                  t-att-class="tx.transaction_type === 'buy' ? 'bg-success-soft text-success' : (tx.transaction_type === 'mint' ? 'bg-info-soft text-info' : 'bg-warning-soft text-gold')">
+                                                                 <i t-att-class="tx.transaction_type === 'buy' ? 'fa fa-arrow-down' : (tx.transaction_type === 'mint' ? 'fa fa-plus' : 'fa fa-gift')"></i>
                                                              </div>
                                                              <span t-if="tx.transaction_type === 'buy'" class="fw-bold">Compra</span>
+                                                             <span t-elif="tx.transaction_type === 'mint'" class="fw-bold">Mint</span>
                                                              <span t-else="" class="fw-bold">Reclamo</span>
                                                          </div>
                                                      </td>
@@ -409,9 +410,12 @@
                                                          <span t-else="" class="badge bg-danger">Fallido</span>
                                                      </td>
                                                      <td class="pe-4 text-end">
-                                                         <a t-att-href="config.blockExplorer + '/tx/' + tx.tx_hash" target="_blank" class="btn btn-sm btn-dark border-secondary text-secondary hover-gold">
-                                                             <i class="fa fa-external-link"></i> Explorer
-                                                         </a>
+                                                     <td class="pe-4 text-end">
+                                                         <button class="btn btn-sm btn-dark border-secondary text-secondary hover-gold" 
+                                                                 t-on-click="() => openTxModal(tx)">
+                                                             <i class="fa fa-eye me-1"/> Ver Detalles
+                                                         </button>
+                                                     </td>
                                                      </td>
                                                  </tr>
                                              </tbody>
@@ -478,6 +482,76 @@
                         Cancelar
                     </button>
                 </div>
+            </div>
+
+            <!-- TRANSACTION DETAILS MODAL OVERLAY -->
+            <div t-if="state.showTxModal" class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" style="z-index: 1055; background-color: rgba(0,0,0,0.85);">
+                 <div class="dex-card p-4 mx-3" style="max-width: 600px; width: 100%; box-shadow: 0 0 30px rgba(133, 77, 14, 0.4);">
+                     <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-3">
+                         <h3 class="m-0 fw-bold text-gold">
+                             <i class="fa fa-list-alt me-2"/>Detalles Transacción
+                         </h3>
+                         <button class="btn btn-link text-white p-0" t-on-click="closeTxModal">
+                             <i class="fa fa-times fa-lg"></i>
+                         </button>
+                     </div>
+                     
+                     <div class="mb-4">
+                         <label class="text-secondary small mb-1">Hash de Transacción</label>
+                         <div class="d-flex align-items-center bg-dark-soft p-3 rounded">
+                             <span class="font-monospace text-break small me-2 text-white">
+                                 <t t-esc="state.selectedTx.tx_hash"/>
+                             </span>
+                             <button class="btn btn-link text-gold p-0 ms-auto" 
+                                     t-on-click="() => copyAddress(state.selectedTx.tx_hash)"
+                                     title="Copiar Hash">
+                                 <i t-if="!state.copyFeedback" class="fa fa-copy"></i>
+                                 <i t-else="" class="fa fa-check text-success"></i>
+                             </button>
+                         </div>
+                     </div>
+                     
+                     <div class="row g-3 mb-4">
+                         <div class="col-6">
+                             <div class="p-3 bg-dark-soft rounded h-100">
+                                 <label class="text-secondary small d-block mb-1">Estado</label>
+                                 <span t-if="state.selectedTx.status === 'confirmed'" class="badge bg-success text-dark fs-6">Confirmado</span>
+                                 <span t-elif="state.selectedTx.status === 'pending'" class="badge bg-warning text-dark fs-6">Pendiente</span>
+                                 <span t-else="" class="badge bg-danger fs-6">Fallido</span>
+                             </div>
+                         </div>
+                         <div class="col-6">
+                              <div class="p-3 bg-dark-soft rounded h-100">
+                                 <label class="text-secondary small d-block mb-1">Fecha</label>
+                                 <strong class="text-white"><t t-esc="state.selectedTx.date"/></strong>
+                             </div>
+                         </div>
+                         <div class="col-6">
+                              <div class="p-3 bg-dark-soft rounded h-100">
+                                 <label class="text-secondary small d-block mb-1">Tipo</label>
+                                 <strong class="text-white text-uppercase"><t t-esc="state.selectedTx.transaction_type === 'buy' ? 'Compra' : (state.selectedTx.transaction_type === 'mint' ? 'Mint' : 'Reclamo')"/></strong>
+                             </div>
+                         </div>
+                          <div class="col-6">
+                              <div class="p-3 bg-dark-soft rounded h-100">
+                                 <label class="text-secondary small d-block mb-1">Monto Recibido</label>
+                                 <strong class="text-gold fs-5">
+                                     <t t-esc="formatNumber(state.selectedTx.amount_out)"/> <small class="fs-6"><t t-esc="state.selectedTx.currency_out"/></small>
+                                 </strong>
+                             </div>
+                         </div>
+                     </div>
+                     
+                     <div class="d-grid gap-2">
+                         <a t-att-href="config.blockExplorer + '/tx/' + state.selectedTx.tx_hash" target="_blank" class="btn btn-outline-secondary py-2 text-uppercase fw-bold">
+                             <i class="fa fa-external-link me-2"/>Ver en Explorador
+                         </a>
+                         <button class="btn dex-btn-primary py-2 text-uppercase fw-bold" t-on-click="closeTxModal">
+                             Cerrar
+                         </button>
+                     </div>
+                     
+                 </div>
             </div>
 
             <!-- ERROR MODAL OVERLAY -->

@@ -11,6 +11,7 @@ class DexTransaction(models.Model):
     partner_id = fields.Many2one('res.partner', related='user_id.partner_id', string='Contacto', store=True)
     
     tx_hash = fields.Char(string='Hash de Transacción', required=True)
+    wallet_address = fields.Char(string='Wallet Address', index=True, help="Address that signed/executed the transaction")
     transaction_type = fields.Selection([
         ('buy', 'Compra de Tokens'),
         ('claim', 'Reclamo de Recompensas'),

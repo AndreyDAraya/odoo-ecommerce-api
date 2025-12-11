@@ -48,7 +48,11 @@ export class DexDashboard extends Component {
             // Error Modal
             showErrorModal: false,
             errorMessage: '',
-            errorTitle: 'Error'
+            errorTitle: 'Error',
+            
+            // Transaction Details Modal
+            showTxModal: false,
+            selectedTx: null
         });
         
         // Bind methods to ensure 'this' context is preserved in callbacks
@@ -63,14 +67,11 @@ export class DexDashboard extends Component {
         this.disconnect = this.disconnect.bind(this);
         this.setMaxAmount = this.setMaxAmount.bind(this);
         this.getMaxSpendable = this.getMaxSpendable.bind(this);
-        this.setMaxAmount = this.setMaxAmount.bind(this);
-        this.getMaxSpendable = this.getMaxSpendable.bind(this);
-        this.closeErrorModal = this.closeErrorModal.bind(this);
-        this.setMaxAmount = this.setMaxAmount.bind(this);
-        this.getMaxSpendable = this.getMaxSpendable.bind(this);
         this.closeErrorModal = this.closeErrorModal.bind(this);
         this.copyAddress = this.copyAddress.bind(this);
         this.fetchTransactions = this.fetchTransactions.bind(this);
+        this.openTxModal = this.openTxModal.bind(this);
+        this.closeTxModal = this.closeTxModal.bind(this);
         
         this.config = null;
         this.provider = null;
@@ -114,6 +115,16 @@ export class DexDashboard extends Component {
     closeErrorModal() {
         this.state.showErrorModal = false;
         this.state.errorMessage = '';
+    }
+    
+    openTxModal(tx) {
+        this.state.selectedTx = tx;
+        this.state.showTxModal = true;
+    }
+    
+    closeTxModal() {
+        this.state.showTxModal = false;
+        this.state.selectedTx = null;
     }
 
     async copyAddress(text) {
@@ -335,8 +346,9 @@ export class DexDashboard extends Component {
     }
     
     async fetchTransactions() {
+        if (!this.state.account) return;
         try {
-            const result = await rpc('/my/dex/transactions');
+            const result = await rpc('/my/dex/transactions', { wallet_address: this.state.account });
             if (result.status === 'success') {
                 this.state.transactions = result.transactions;
             }
@@ -488,7 +500,8 @@ export class DexDashboard extends Component {
                     amount_in: val,
                     currency_in: this.state.buyMode === 'AVAX' ? 'AVAX' : this.state.selectedStablecoin,
                     amount_out: this.estimatedSEM,
-                    transaction_type: 'buy'
+                    transaction_type: 'buy',
+                    wallet_address: this.state.account
                 });
                 
                 if (saveResult && saveResult.status === 'error') {
@@ -522,7 +535,8 @@ export class DexDashboard extends Component {
                     amount_in: 0,
                     currency_in: '-',
                     amount_out: this.state.rewards[tokenSymbol] || 0,
-                    transaction_type: 'claim'
+                    transaction_type: 'claim',
+                    wallet_address: this.state.account
                 });
             } catch(saveErr) {
                  console.warn("Error saving claim history", saveErr);

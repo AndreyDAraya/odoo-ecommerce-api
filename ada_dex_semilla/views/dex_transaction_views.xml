@@ -8,6 +8,7 @@
                 <field name="name"/>
                 <field name="date"/>
                 <field name="user_id"/>
+                <field name="wallet_address"/>
                 <field name="transaction_type"/>
                 <field name="amount_in"/>
                 <field name="currency_in"/>
@@ -41,6 +42,7 @@
                             <field name="transaction_type"/>
                         </group>
                         <group>
+                            <field name="wallet_address"/>
                             <field name="tx_hash"/>
                         </group>
                     </group>

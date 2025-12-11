@@ -76,7 +76,7 @@ class Web3DexController(http.Controller):
         }
 
     @http.route('/my/dex/transaction/save', type='json', auth='user')
-    def save_transaction(self, tx_hash, amount_in, currency_in, amount_out=0, transaction_type='buy'):
+    def save_transaction(self, tx_hash, amount_in, currency_in, amount_out=0, transaction_type='buy', wallet_address=None):
         """Save a confirmed transaction to the backend history."""
         try:
             # Check if tx already exists to avoid duplicates
@@ -104,6 +104,7 @@ class Web3DexController(http.Controller):
             tx = request.env['web3.dex.transaction'].sudo().create({
                 'user_id': request.env.user.id,
                 'tx_hash': tx_hash,
+                'wallet_address': wallet_address,
                 'transaction_type': transaction_type,
                 'amount_in': safe_amount_in,
                 'currency_in': currency_in or 'AVAX',
@@ -119,10 +120,15 @@ class Web3DexController(http.Controller):
             return {'status': 'error', 'message': str(e)}
 
     @http.route('/my/dex/transactions', type='json', auth='user')
-    def get_transactions(self):
+    def get_transactions(self, wallet_address=None):
         """Fetch transaction history for the current user."""
         try:
             domain = [('user_id', '=', request.env.user.id)]
+            
+            if wallet_address:
+                # Case insensitive search just in case, though wallet addresses are checksummed usually
+                domain.append(('wallet_address', '=ilike', wallet_address))
+                
             transactions = request.env['web3.dex.transaction'].sudo().search(domain, order='date desc')
             
             data = []
@@ -137,6 +143,7 @@ class Web3DexController(http.Controller):
                     'currency_out': tx.currency_out,
                     'status': tx.status,
                     'tx_hash': tx.tx_hash,
+                    'wallet_address': tx.wallet_address,
                 })
             return {'status': 'success', 'transactions': data}
         except Exception as e:

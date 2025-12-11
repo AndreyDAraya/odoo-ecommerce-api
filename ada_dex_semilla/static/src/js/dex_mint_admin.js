@@ -136,18 +136,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             
             // Save to Backend
             try {
-                await fetch('/my/dex/transaction/save', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        params: {
-                            tx_hash: tx.hash,
-                            amount_in: 0,
-                            currency_in: 'N/A',
-                            amount_out: amount, // Tokens minted
-                            transaction_type: 'mint'
-                        }
-                    })
+                // Assuming 'rpc' is available globally or via Odoo's module system
+                // If not, you might need to import it: const rpc = require('web.rpc');
+                var saveResult = await rpc.query({
+                    route: '/my/dex/transaction/save',
+                    params: {
+                        tx_hash: tx.hash,
+                        amount_in: 0,
+                        currency_in: '-',
+                        amount_out: parseFloat(amount),
+                        transaction_type: 'mint',
+                        wallet_address: userAddress // Changed from currentAccount to userAddress
+                    }
                 });
                 console.log("Mint transaction saved to backend.");
             } catch(err) {
