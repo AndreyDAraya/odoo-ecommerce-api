@@ -61,7 +61,10 @@ export class DexDashboard extends Component {
         this.disconnect = this.disconnect.bind(this);
         this.setMaxAmount = this.setMaxAmount.bind(this);
         this.getMaxSpendable = this.getMaxSpendable.bind(this);
+        this.setMaxAmount = this.setMaxAmount.bind(this);
+        this.getMaxSpendable = this.getMaxSpendable.bind(this);
         this.closeErrorModal = this.closeErrorModal.bind(this);
+        this.copyAddress = this.copyAddress.bind(this);
         
         this.config = null;
         this.provider = null;
@@ -105,6 +108,18 @@ export class DexDashboard extends Component {
     closeErrorModal() {
         this.state.showErrorModal = false;
         this.state.errorMessage = '';
+    }
+
+    async copyAddress(text) {
+        try {
+            await navigator.clipboard.writeText(text);
+            this.state.copyFeedback = true;
+            setTimeout(() => {
+                this.state.copyFeedback = false;
+            }, 2000);
+        } catch (err) {
+            console.error('Failed to copy: ', err);
+        }
     }
 
     connectWallet() {

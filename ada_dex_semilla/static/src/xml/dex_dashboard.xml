@@ -92,9 +92,17 @@
                         <div class="dex-card p-4 d-flex flex-column gap-3">
                              <div class="d-flex justify-content-between border-bottom border-secondary pb-2">
                                 <span class="text-secondary">Contrato del Token</span>
-                                <span class="font-monospace small bg-dark-soft px-2 rounded">
-                                     <t t-esc="state.account.substring(0,6) + '...' + state.account.substring(38)"/>
-                                </span>
+                                <div class="d-flex align-items-center bg-dark-soft px-2 rounded">
+                                     <span class="font-monospace small me-2">
+                                         <t t-esc="config.contractAddress.substring(0,6) + '...' + config.contractAddress.substring(38)"/>
+                                     </span>
+                                     <button class="btn btn-link p-0 text-secondary hover-gold" 
+                                             t-on-click="() => copyAddress(config.contractAddress)"
+                                             title="Copiar Dirección">
+                                         <i t-if="!state.copyFeedback" class="fa fa-copy"></i>
+                                         <i t-else="" class="fa fa-check text-success"></i>
+                                     </button>
+                                </div>
                             </div>
                              <div class="d-flex justify-content-between text-gold fw-bold">
                                 <span>Balance del Token</span>
