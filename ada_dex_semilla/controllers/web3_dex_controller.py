@@ -22,6 +22,7 @@ class Web3DexController(http.Controller):
         chain_id = int(params.get_param('web3.dex.chain_id', 43113))
         chain_name = params.get_param('web3.dex.chain_name', 'Avalanche Fuji Testnet')
         rpc_url = params.get_param('web3.dex.rpc_url', 'https://api.avax-test.network/ext/bc/C/rpc')
+        block_explorer = params.get_param('web3.dex.block_explorer', 'https://testnet.snowtrace.io')
         
         # Minimal ABI for the features we need
         abi = [
@@ -55,7 +56,9 @@ class Web3DexController(http.Controller):
             'chainId': chain_id,
             'chainName': chain_name,
             'rpcUrl': rpc_url,
+            'rpcUrl': rpc_url,
             'contractAddress': contract_address,
+            'blockExplorer': block_explorer,
             'abi': abi,
             'erc20Abi': [
                 "function approve(address spender, uint256 amount) returns (bool)",
@@ -112,6 +115,33 @@ class Web3DexController(http.Controller):
             import logging
             import traceback
             logging.getLogger(__name__).error("Error saving DEX transaction: %s\n%s", str(e), traceback.format_exc())
+            return {'status': 'error', 'message': str(e)}
+
+    @http.route('/my/dex/transactions', type='json', auth='user')
+    def get_transactions(self):
+        """Fetch transaction history for the current user."""
+        try:
+            domain = [('user_id', '=', request.env.user.id)]
+            transactions = request.env['web3.dex.transaction'].sudo().search(domain, order='date desc')
+            
+            data = []
+            for tx in transactions:
+                data.append({
+                    'id': tx.id,
+                    'date': tx.date,
+                    'transaction_type': tx.transaction_type, # 'buy' or 'claim'
+                    'amount_in': tx.amount_in,
+                    'currency_in': tx.currency_in,
+                    'amount_out': tx.amount_out,
+                    'currency_out': tx.currency_out,
+                    'status': tx.status,
+                    'tx_hash': tx.tx_hash,
+                })
+            return {'status': 'success', 'transactions': data}
+        except Exception as e:
+            import logging
+            import traceback
+            logging.getLogger(__name__).error("Error fetching transactions: %s\n%s", str(e), traceback.format_exc())
             return {'status': 'error', 'message': str(e)}
 
     # =========================================================

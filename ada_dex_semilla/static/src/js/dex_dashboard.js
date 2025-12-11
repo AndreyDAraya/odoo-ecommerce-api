@@ -30,7 +30,9 @@ export class DexDashboard extends Component {
             isBuying: false,
             isApproving: false,
             needsApproval: false,
+            needsApproval: false,
             txHash: null,
+            transactions: [],
             
             // Connect Modal
             showConnectModal: false,
@@ -64,7 +66,11 @@ export class DexDashboard extends Component {
         this.setMaxAmount = this.setMaxAmount.bind(this);
         this.getMaxSpendable = this.getMaxSpendable.bind(this);
         this.closeErrorModal = this.closeErrorModal.bind(this);
+        this.setMaxAmount = this.setMaxAmount.bind(this);
+        this.getMaxSpendable = this.getMaxSpendable.bind(this);
+        this.closeErrorModal = this.closeErrorModal.bind(this);
         this.copyAddress = this.copyAddress.bind(this);
+        this.fetchTransactions = this.fetchTransactions.bind(this);
         
         this.config = null;
         this.provider = null;
@@ -316,12 +322,26 @@ export class DexDashboard extends Component {
 
             // Fetch Rewards
             await this.fetchRewards();
+            
+            // Fetch History
+            await this.fetchTransactions();
 
         } catch (e) {
             console.error("Error fetching data:", e);
             this.state.error = "Failed to load blockchain data.";
         } finally {
             this.state.isLoading = false;
+        }
+    }
+    
+    async fetchTransactions() {
+        try {
+            const result = await rpc('/my/dex/transactions');
+            if (result.status === 'success') {
+                this.state.transactions = result.transactions;
+            }
+        } catch (e) {
+            console.warn("Error fetching transactions:", e);
         }
     }
     

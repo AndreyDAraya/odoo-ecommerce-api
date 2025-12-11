@@ -27,6 +27,7 @@
         'web',
         'mail',  # For chatter functionality
         'account',  # For accounting integration
+        'website', # Required for frontend and html_editor assets
     ],
     'external_dependencies': {
         'python': [
