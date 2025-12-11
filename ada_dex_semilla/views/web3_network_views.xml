@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Network Tree View -->
+    <record id="view_web3_network_tree" model="ir.ui.view">
+        <field name="name">web3.network.tree</field>
+        <field name="model">web3.network</field>
+        <field name="arch" type="xml">
+            <list string="Blockchain Networks">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="chain_id"/>
+                <field name="network_type"/>
+                <field name="environment"/>
+                <field name="native_currency_symbol"/>
+                <field name="wallet_count"/>
+                <field name="transaction_count"/>
+                <field name="is_default" widget="boolean_toggle"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Network Form View -->
+    <record id="view_web3_network_form" model="ir.ui.view">
+        <field name="name">web3.network.form</field>
+        <field name="model">web3.network</field>
+        <field name="arch" type="xml">
+            <form string="Blockchain Network">
+                <header>
+                    <button name="action_test_connection" 
+                            string="Test Connection" 
+                            type="object" 
+                            class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Network Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="network_type"/>
+                            <field name="environment"/>
+                            <field name="chain_id"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                            <field name="is_default"/>
+                        </group>
+                    </group>
+                    <group string="RPC Configuration">
+                        <group>
+                            <field name="rpc_url"/>
+                            <field name="wss_url"/>
+                        </group>
+                        <group>
+                            <field name="explorer_url"/>
+                        </group>
+                    </group>
+                    <group string="Native Currency">
+                        <group>
+                            <field name="native_currency_name"/>
+                            <field name="native_currency_symbol"/>
+                        </group>
+                        <group>
+                            <field name="native_currency_decimals"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1" placeholder="Additional information about this network..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Network Action -->
+    <record id="action_web3_network" model="ir.actions.act_window">
+        <field name="name">Networks</field>
+        <field name="res_model">web3.network</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add a blockchain network
+            </p>
+            <p>
+                Configure Ethereum, Avalanche, or any EVM-compatible network.
+            </p>
+        </field>
+    </record>
+
+</odoo>

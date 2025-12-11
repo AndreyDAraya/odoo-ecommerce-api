@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Popular ERC-20 Tokens on Ethereum -->
+        <record id="token_usdt_ethereum" model="web3.token">
+            <field name="name">Tether USD</field>
+            <field name="symbol">USDT</field>
+            <field name="contract_address">0xdAC17F958D2ee523a2206206994597C13D831ec7</field>
+            <field name="network_id" ref="network_ethereum_mainnet"/>
+            <field name="decimals">6</field>
+            <field name="token_type">erc20</field>
+            <field name="is_verified">True</field>
+            <field name="description">Tether is a stablecoin pegged to the US Dollar</field>
+        </record>
+
+        <record id="token_usdc_ethereum" model="web3.token">
+            <field name="name">USD Coin</field>
+            <field name="symbol">USDC</field>
+            <field name="contract_address">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</field>
+            <field name="network_id" ref="network_ethereum_mainnet"/>
+            <field name="decimals">6</field>
+            <field name="token_type">erc20</field>
+            <field name="is_verified">True</field>
+            <field name="description">USDC is a fully collateralized US Dollar stablecoin</field>
+        </record>
+
+        <!-- Popular Tokens on Avalanche -->
+        <record id="token_usdt_avalanche" model="web3.token">
+            <field name="name">Tether USD</field>
+            <field name="symbol">USDT</field>
+            <field name="contract_address">0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7</field>
+            <field name="network_id" ref="network_avalanche_mainnet"/>
+            <field name="decimals">6</field>
+            <field name="token_type">erc20</field>
+            <field name="is_verified">True</field>
+            <field name="description">Tether USD on Avalanche C-Chain</field>
+        </record>
+
+        <record id="token_usdc_avalanche" model="web3.token">
+            <field name="name">USD Coin</field>
+            <field name="symbol">USDC</field>
+            <field name="contract_address">0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E</field>
+            <field name="network_id" ref="network_avalanche_mainnet"/>
+            <field name="decimals">6</field>
+            <field name="token_type">erc20</field>
+            <field name="is_verified">True</field>
+            <field name="description">USD Coin on Avalanche C-Chain</field>
+        </record>
+
+    </data>
+</odoo>

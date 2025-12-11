@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Verify Wallet Wizard Form -->
+    <record id="view_web3_verify_wallet_wizard_form" model="ir.ui.view">
+        <field name="name">web3.verify.wallet.wizard.form</field>
+        <field name="model">web3.verify.wallet.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Verify Wallet Ownership">
+                <field name="state" invisible="1"/>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Verify Wallet Ownership</h1>
+                    </div>
+                    
+                    <group>
+                        <field name="wallet_address" readonly="1"/>
+                    </group>
+                    
+                    <!-- Instructions -->
+                    <group>
+                        <field name="instructions" nolabel="1" widget="html"/>
+                    </group>
+                    
+                    <!-- Verification Message (shown after generation) -->
+                    <group invisible="state == 'draft'">
+                        <field name="verification_message" 
+                               readonly="1" 
+                               widget="text"/>
+                    </group>
+                    
+                    <!-- Signature Input (shown in waiting state) -->
+                    <group invisible="state != 'waiting'">
+                        <field name="signature" 
+                               widget="text" 
+                               placeholder="Paste your signature here (starts with 0x...)"/>
+                    </group>
+                </sheet>
+                
+                <footer>
+                    <button string="Generate Message" 
+                            name="action_generate_message" 
+                            type="object" 
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    
+                    <button string="Verify Signature" 
+                            name="action_verify_signature" 
+                            type="object" 
+                            class="btn-primary"
+                            invisible="state != 'waiting'"/>
+                    
+                    <button string="Close" 
+                            name="action_close" 
+                            type="object" 
+                            class="btn-secondary"
+                            invisible="state != 'done'"/>
+                    
+                    <button string="Cancel" 
+                            special="cancel" 
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Verify Wallet Wizard Action -->
+    <record id="action_web3_verify_wallet_wizard" model="ir.actions.act_window">
+        <field name="name">Verify Wallet Ownership</field>
+        <field name="res_model">web3.verify.wallet.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>
