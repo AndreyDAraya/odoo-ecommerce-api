@@ -20,6 +20,19 @@
               action="action_web3_dex_kyc"
               sequence="20"/>
 
+    <!-- Mint Management -->
+    <record id="action_web3_dex_mint_url" model="ir.actions.act_url">
+        <field name="name">Mint Tokens</field>
+        <field name="url">/my/dex/admin/mint</field>
+        <field name="target">self</field>
+    </record>
+
+    <menuitem id="menu_web3_dex_mint"
+              name="Mint Tokens"
+              parent="menu_web3_root"
+              action="action_web3_dex_mint_url"
+              sequence="25"/>
+
     <!-- Configuration -->
     <menuitem id="menu_web3_dex_config"
               name="Configuración"

@@ -43,6 +43,7 @@ class Web3DexController(http.Controller):
             "function buyTokens() payable",
             "function buyTokensWithStableCoin(address token, uint256 amount)",
             "function claimRewards(address rewardToken)",
+            "function mint(address to, uint256 amount)",
             
             # ERC20 Standard (for Stablecoins)
             "function approve(address spender, uint256 amount) returns (bool)",
@@ -145,7 +146,7 @@ class Web3DexController(http.Controller):
             return {'status': 'error', 'message': str(e)}
 
     # =========================================================
-    # KYC MANAGEMENT ROUTES
+    # KYC & MINT MANAGEMENT ROUTES
     # =========================================================
 
     @http.route('/my/dex/admin/kyc', type='http', auth='user', website=True)
@@ -160,6 +161,18 @@ class Web3DexController(http.Controller):
             'target_address': address,
             'target_action': action, # 'approve' or 'revoke'
             'kyc_id': id,
+            'contract_address': contract_address,
+        })
+
+    @http.route('/my/dex/admin/mint', type='http', auth='user', website=True)
+    def web3_dex_mint_admin_ui(self):
+        """Render the Minting Interface for Admins."""
+        if not request.env.user.has_group('base.group_system'):
+            return request.redirect('/web/login')
+            
+        contract_address = request.env['ir.config_parameter'].sudo().get_param('web3.dex.contract_address', '0xEcDE6fb8e22d66F521F1AE44D4F16406567CbDC9')
+            
+        return request.render('ada_dex_semilla.dex_mint_admin_template', {
             'contract_address': contract_address,
         })
 
