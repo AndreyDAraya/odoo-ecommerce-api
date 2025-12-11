@@ -13,7 +13,8 @@ class DexTransaction(models.Model):
     tx_hash = fields.Char(string='Hash de Transacción', required=True)
     transaction_type = fields.Selection([
         ('buy', 'Compra de Tokens'),
-        ('claim', 'Reclamo de Recompensas')
+        ('claim', 'Reclamo de Recompensas'),
+        ('mint', 'Minteo de Tokens')
     ], string='Tipo', required=True, default='buy')
     
     amount_in = fields.Float(string='Monto Enviado', digits=(16, 6))

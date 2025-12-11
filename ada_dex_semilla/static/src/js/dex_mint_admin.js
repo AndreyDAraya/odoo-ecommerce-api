@@ -134,6 +134,26 @@ document.addEventListener('DOMContentLoaded', async () => {
             const tx = await contract.mint(to, amountWei);
             showStatus(`Transaction sent! <a href="${dexConfig.blockExplorer}/tx/${tx.hash}" target="_blank" class="alert-link text-white">View on Explorer</a>`, 'success');
             
+            // Save to Backend
+            try {
+                await fetch('/my/dex/transaction/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        params: {
+                            tx_hash: tx.hash,
+                            amount_in: 0,
+                            currency_in: 'N/A',
+                            amount_out: amount, // Tokens minted
+                            transaction_type: 'mint'
+                        }
+                    })
+                });
+                console.log("Mint transaction saved to backend.");
+            } catch(err) {
+                console.error("Failed to save transaction to backend", err);
+            }
+
             // We could wait for receipt here, but usually just showing the hash is enough for admin tools
             btnWrite.disabled = true; // Prevent double submit
              
