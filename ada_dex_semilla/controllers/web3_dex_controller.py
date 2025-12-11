@@ -91,3 +91,31 @@ class Web3DexController(http.Controller):
             return {'status': 'success', 'id': tx.id}
         except Exception as e:
             return {'status': 'error', 'message': str(e)}
+
+    # =========================================================
+    # KYC MANAGEMENT ROUTES
+    # =========================================================
+
+    @http.route('/my/dex/admin/kyc', type='http', auth='user', website=True)
+    def web3_dex_kyc_admin_ui(self, address=None, action=None, id=None):
+        """Render the KYC Signing Interface for Admins."""
+        if not request.env.user.has_group('base.group_system'):
+            return request.redirect('/web/login')
+            
+        return request.render('ada_dex_semilla.dex_kyc_admin_template', {
+            'target_address': address,
+            'target_action': action, # 'approve' or 'revoke'
+            'kyc_id': id,
+        })
+
+    @http.route('/my/dex/kyc/update', type='json', auth='user')
+    def update_kyc_status(self, kyc_id, status, tx_hash):
+        """Update backend status after successful chain transaction."""
+        if not request.env.user.has_group('base.group_system'):
+            return {'status': 'error', 'message': 'Unauthorized'}
+            
+        try:
+            success = request.env['web3.dex.kyc'].sudo().update_status_from_tx(kyc_id, status, tx_hash)
+            return {'status': 'success' if success else 'error'}
+        except Exception as e:
+            return {'status': 'error', 'message': str(e)}

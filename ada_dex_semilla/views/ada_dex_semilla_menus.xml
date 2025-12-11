@@ -7,15 +7,17 @@
               web_icon="ada_dex_semilla,static/description/icon.png"
               sequence="10"/>
 
-    <!-- 
-        Transaction History 
-        This is now the primary menu item. 
-        Clicking 'ADA DEX' will default to this view.
-    -->
     <menuitem id="menu_web3_dex_transaction"
               name="Histórico DEX"
               parent="menu_web3_root"
               action="action_web3_dex_transaction"
               sequence="10"/>
+
+    <!-- KYC Management -->
+    <menuitem id="menu_web3_dex_kyc"
+              name="Gestión KYC"
+              parent="menu_web3_root"
+              action="action_web3_dex_kyc"
+              sequence="20"/>
 
 </odoo>

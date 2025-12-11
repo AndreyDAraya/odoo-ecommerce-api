@@ -1,3 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_web3_dex_transaction_user,web3.dex.transaction.user,model_web3_dex_transaction,base.group_user,1,1,1,0
 access_web3_dex_transaction_admin,web3.dex.transaction.admin,model_web3_dex_transaction,base.group_system,1,1,1,1
+access_web3_dex_kyc_user,web3.dex.kyc.user,model_web3_dex_kyc,base.group_user,1,0,0,0
+access_web3_dex_kyc_admin,web3.dex.kyc.admin,model_web3_dex_kyc,base.group_system,1,1,1,1

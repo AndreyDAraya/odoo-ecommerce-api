@@ -25,6 +25,56 @@
         </t>
     </template>
     
+    <template id="dex_kyc_admin_template" name="KYC Admin Signing">
+        <t t-call="website.layout">
+            <t t-set="no_breadcrumbs" t-value="True"/>
+            <t t-set="title">KYC Signing</t>
+            
+            <div class="container py-5 text-center text-white bg-dark kyc-container" style="min-height: 100vh;">
+                <!-- Data for JS -->
+                <input type="hidden" id="kyc-address" t-att-value="target_address"/>
+                <input type="hidden" id="kyc-action" t-att-value="target_action"/>
+                <input type="hidden" id="kyc-id" t-att-value="kyc_id"/>
+                
+                <div class="card bg-secondary mx-auto mt-5" style="max-width: 600px;">
+                    <div class="card-header bg-warning text-dark">
+                        <h3 class="mb-0">
+                            <i class="fa fa-shield me-2"/> Gestión de KYC
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="lead">Está a punto de <strong t-esc="target_action == 'approve' and 'APROBAR' or 'REVOCAR'"/> el KYC para:</p>
+                        <h2 class="text-break font-monospace mb-4" t-esc="target_address"/>
+                        
+                        <div class="alert alert-info border-0">
+                            <i class="fa fa-info-circle"/> Conecte su billetera <strong>Administradora / Owner</strong> para firmar.
+                        </div>
 
+                        <div id="wallet-status" class="mb-4">
+                            <button id="btn-connect" class="btn btn-light btn-lg w-100 mb-2">
+                                <i class="fa fa-bolt text-warning"/> Conectar MetaMask
+                            </button>
+                            <p id="wallet-address-display" class="font-monospace text-muted small"></p>
+                        </div>
+
+                        <div id="action-area" class="d-none">
+                            <button id="btn-sign" class="btn btn-success btn-lg w-100 py-3 fw-bold">
+                                <i class="fa fa-pen-nib"/> FIRMAR TRANSACCIÓN
+                            </button>
+                        </div>
+                        
+                        <div id="status-message" class="mt-3"></div>
+                    </div>
+                    <div class="card-footer text-muted small">
+                         Semilla DEX Admin • <a href="/web" class="text-white">Volver al Backend</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scripts -->
+            <script type="text/javascript" src="/ada_dex_semilla/static/lib/ethers.js"></script>
+            <script type="text/javascript" src="/ada_dex_semilla/static/src/js/dex_kyc_admin.js"></script>
+        </t>
+    </template>
 
 </odoo>
