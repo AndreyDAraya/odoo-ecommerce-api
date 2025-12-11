@@ -1,62 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     
-    <!-- Main Menu -->
+    <!-- Top Menu -->
     <menuitem id="menu_web3_root"
-              name="Web3"
-              sequence="50"
+              name="ADA DEX"
               web_icon="ada_dex_semilla,static/description/icon.png"
-              groups="group_web3_user"/>
-    
-    <!-- Dashboard -->
-    <!-- Temporarily disabled until dashboard is implemented
-    <menuitem id="menu_web3_dashboard"
-              name="Dashboard"
-              parent="menu_web3_root"
-              action="action_web3_dashboard"
-              sequence="1"/>
-    -->
-    
-    <!-- Wallets -->
-    <menuitem id="menu_web3_wallets"
-              name="Wallets"
-              parent="menu_web3_root"
-              action="action_web3_wallet"
               sequence="10"/>
-    
-    <!-- Transactions -->
-    <menuitem id="menu_web3_transactions"
-              name="Transactions"
+
+    <!-- Dashboard Link -->
+    <record id="action_dex_dashboard_url" model="ir.actions.act_url">
+        <field name="name">Abrir DEX</field>
+        <field name="url">/my/dex</field>
+        <field name="target">self</field>
+    </record>
+
+    <menuitem id="menu_dex_dashboard_link"
+              name="DEX Dashboard"
               parent="menu_web3_root"
-              action="action_web3_transaction"
-              sequence="20"/>
-    
-    <!-- Smart Contracts -->
-    <menuitem id="menu_web3_contracts"
-              name="Smart Contracts"
-              parent="menu_web3_root"
-              action="action_web3_contract"
-              sequence="30"/>
-    
-    <!-- Configuration Menu -->
-    <menuitem id="menu_web3_configuration"
-              name="Configuration"
-              parent="menu_web3_root"
-              sequence="100"
-              groups="group_web3_manager"/>
-    
-    <!-- Networks -->
-    <menuitem id="menu_web3_networks"
-              name="Networks"
-              parent="menu_web3_configuration"
-              action="action_web3_network"
+              action="action_dex_dashboard_url"
               sequence="10"/>
-    
-    <!-- Tokens -->
-    <menuitem id="menu_web3_tokens"
-              name="Tokens"
-              parent="menu_web3_configuration"
-              action="action_web3_token"
+
+    <!-- Transaction History (Action defined in dex_transaction_views.xml) -->
+    <menuitem id="menu_web3_dex_transaction"
+              name="Histórico DEX"
+              parent="menu_web3_root"
+              action="action_web3_dex_transaction"
               sequence="20"/>
 
 </odoo>
