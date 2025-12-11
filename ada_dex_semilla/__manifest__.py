@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    'name': 'Dex Semilla',
+    'name': 'DEX Semilla',
     'version': '19.0.1.0.0',
     'category': 'IL Tools',
     'summary': 'Simple DEX Integration for Semilla Token - ADA Innovation Lab',

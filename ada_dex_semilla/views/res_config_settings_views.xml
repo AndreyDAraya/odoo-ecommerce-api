@@ -7,7 +7,7 @@
         <field name="inherit_id" ref="base.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
-                <app data-string="ADA DEX" string="ADA DEX" name="ada_dex_semilla">
+                <app data-string="DEX Semilla" string="DEX Semilla" name="ada_dex_semilla">
                     <block title="Blockchain Settings" name="blockchain_settings">
                         <setting id="dex_contract_address" string="Contract Address" help="Address of the Semilla Token Contract">
                             <field name="web3_dex_contract_address"/>
