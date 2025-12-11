@@ -84,6 +84,7 @@
         'views/web3_token_views.xml',
         'views/web3_dashboard_views.xml',
         'views/ada_dex_semilla_menus.xml',
+        'views/web3_dex_templates.xml',
         
         # Wizards
         'wizard/web3_send_transaction_wizard_views.xml',
@@ -105,6 +106,17 @@
             'ada_dex_semilla/static/src/js/metamask_connector.js',
             'ada_dex_semilla/static/src/js/web3_integration.js',
             'ada_dex_semilla/static/src/js/web3_dashboard.js',
+        ],
+        'web.assets_frontend': [
+            # DEX Dashboard Libraries
+            'ada_dex_semilla/static/lib/ethers.js',
+            
+            # DEX Dashboard Styles
+            'ada_dex_semilla/static/src/css/dex_style.css',
+            
+            # DEX Dashboard App
+            'ada_dex_semilla/static/src/xml/dex_dashboard.xml',
+            'ada_dex_semilla/static/src/js/dex_dashboard.js',
         ],
     },
     'images': [

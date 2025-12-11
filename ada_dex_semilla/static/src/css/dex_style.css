@@ -1,0 +1,94 @@
+/* ADA DEX Semilla - Dark & Gold Theme (Bootstrap Compatible) */
+
+.dex-container {
+    background-color: #0b0e0f !important; /* Extremely Dark Background from Screenshot */
+    color: #e5e7eb;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Override portal background */
+main, body {
+    background-color: #0b0e0f !important;
+}
+
+/* Card Styling - Glassmorphism but darker */
+.dex-card {
+    background: #111416; /* Dark card bg */
+    border: 1px solid #2d3135; /* Subtle border */
+    border-radius: 0.75rem;
+}
+
+/* Form Inputs */
+.dex-input {
+    background: #0b0e0f !important;
+    border: 1px solid #2d3135 !important;
+    color: white !important;
+}
+.dex-input:focus {
+    border-color: #f59e0b !important;
+    box-shadow: none !important;
+}
+.input-group-text.dex-input {
+    border-left: none !important;
+}
+
+/* Primary Button */
+.dex-btn-primary {
+    background: linear-gradient(to right, #f59e0b, #d97706); /* Amber gradients */
+    color: white;
+    font-weight: 600;
+    border: none;
+    transition: all 0.2s;
+}
+.dex-btn-primary:hover {
+    filter: brightness(1.1);
+    color: white;
+}
+.dex-btn-primary:disabled {
+    opacity: 0.5;
+    background: #4b5563; /* Gray */
+}
+
+/* Tabs */
+.dex-tab-header {
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+.dex-tab-header:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+.dex-tab-header.active {
+    color: #f59e0b !important;
+}
+.border-bottom-gold {
+    border-bottom: 2px solid #f59e0b;
+}
+
+/* Utilities */
+.text-gold { color: #f59e0b !important; }
+.text-secondary { color: #e5e7eb !important; } /* Light Gray override for dark theme */
+.bg-amber-soft { background-color: rgba(245, 158, 11, 0.1); }
+.bg-secondary-soft { background-color: rgba(75, 85, 99, 0.2); }
+.bg-dark-soft { background-color: #0b0e0f; }
+.bg-warning-soft { background-color: rgba(245, 158, 11, 0.1); }
+.bg-danger-soft { background-color: rgba(220, 38, 38, 0.1); } /* Red soft background */
+
+.cursor-pointer { cursor: pointer; }
+.text-muted { color: #9ca3af !important; } /* Light Gray for better visibility */
+.text-white-50 { color: rgba(255, 255, 255, 0.5) !important; }
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0b0e0f;
+}
+::-webkit-scrollbar-thumb {
+    background: #2d3135;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #4b5563;
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Main Dashboard Template -->
+    <template id="web3_dex_dashboard_template" name="Web3 DEX Dashboard">
+        <t t-call="website.layout">
+            <t t-set="no_breadcrumbs" t-value="True"/>
+            <t t-set="title">Semilla DEX</t>
+            
+            <div class="dex-container">
+                <!-- Assets -->
+                <script type="text/javascript" src="/ada_dex_semilla/static/lib/ethers.js"></script>
+                <link rel="stylesheet" href="/ada_dex_semilla/static/src/css/dex_style.css"/>
+            
+                 <!-- OWL Component Mount Point -->
+                <owl-component name="ada_dex_semilla.DexDashboard">
+                    <div class="d-flex align-items-center justify-content-center min-vh-100 bg-black text-white">
+                        <div class="text-center">
+                            <div class="spinner-border text-gold mb-3" role="status"></div>
+                            <p class="text-muted">Loading DEX Interface...</p>
+                        </div>
+                    </div>
+                </owl-component>
+            </div>
+        </t>
+    </template>
+    
+
+
+</odoo>
