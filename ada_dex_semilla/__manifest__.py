@@ -1,57 +1,26 @@
 # -*- coding: utf-8 -*-
 {
-    'name': 'ADA DEX Semilla - Web3 Connector',
+    'name': 'Dex Semilla',
     'version': '19.0.1.0.0',
-    'category': 'Finance/Web3',
-    'summary': 'Web3 integration with MetaMask, Ethereum, and Avalanche smart contracts - ADA Innovation Lab',
+    'category': 'IL Tools',
+    'summary': 'Simple DEX Integration for Semilla Token - ADA Innovation Lab',
     'description': """
-        ADA DEX Semilla - Web3 Connector
-        =================================
+        Dex Semilla - Token Exchange Module
+        ====================================
         
-        Complete Web3 integration module for Odoo that enables:
+        Dedicated module for the Semilla Token DEX interface.
         
-        🔗 Wallet Integration:
-        - MetaMask connection and management
-        - Multiple wallet support
-        - Real-time balance tracking
-        - Transaction history
+        Features:
+        - 🛒 Buy Tokens: Interface to purchase SEM with AVAX or Stablecoins (USDC/USDT).
+        - 💰 Claim Rewards: Claim earned rewards from the contract.
+        - 📈 Dashboard: Real-time price stats and user balances.
+        - 📜 History: Full transaction history tracking in Odoo backend.
+        - 🦊 Wallet Support: Core, MetaMask, and SafePal integration.
         
-        ⛓️ Blockchain Networks:
-        - Ethereum Mainnet & Testnets (Sepolia, Goerli)
-        - Avalanche C-Chain & Fuji Testnet
-        - Custom RPC configuration
-        - Automatic network switching
-        
-        📝 Smart Contracts:
-        - Deploy contracts from Odoo
-        - Interact with existing contracts
-        - ABI management
-        - Event monitoring
-        - Function calls (read/write)
-        
-        💸 Transactions:
-        - Send ETH/AVAX
-        - ERC-20 token transfers
-        - Message signing
-        - Gas estimation
-        - Transaction tracking
-        
-        📊 Integration Features:
-        - Web3 Dashboard
-        - Transaction reports
-        - Accounting integration
-        - Real-time notifications
-        - Webhook support
-        
-        Developed by ADA Innovation Lab for decentralized finance integration.
-        
-        Dependencies:
-        - web3 (Python library for blockchain interaction)
-        - eth-account (Ethereum account management)
-        - requests (HTTP requests)
+        Designed for strict tracking and simple user interaction.
     """,
     'author': 'ADA Innovation Lab',
-    'website': 'https://ada.innovationlab.cr',
+    'website': 'https://innovationlab.cr',
     'license': 'LGPL-3',
     'depends': [
         'base',

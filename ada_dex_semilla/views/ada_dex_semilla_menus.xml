@@ -3,28 +3,19 @@
     
     <!-- Top Menu -->
     <menuitem id="menu_web3_root"
-              name="ADA DEX"
+              name="DEX"
               web_icon="ada_dex_semilla,static/description/icon.png"
               sequence="10"/>
 
-    <!-- Dashboard Link -->
-    <record id="action_dex_dashboard_url" model="ir.actions.act_url">
-        <field name="name">Abrir DEX</field>
-        <field name="url">/my/dex</field>
-        <field name="target">self</field>
-    </record>
-
-    <menuitem id="menu_dex_dashboard_link"
-              name="DEX Dashboard"
-              parent="menu_web3_root"
-              action="action_dex_dashboard_url"
-              sequence="10"/>
-
-    <!-- Transaction History (Action defined in dex_transaction_views.xml) -->
+    <!-- 
+        Transaction History 
+        This is now the primary menu item. 
+        Clicking 'ADA DEX' will default to this view.
+    -->
     <menuitem id="menu_web3_dex_transaction"
               name="Histórico DEX"
               parent="menu_web3_root"
               action="action_web3_dex_transaction"
-              sequence="20"/>
+              sequence="10"/>
 
 </odoo>
