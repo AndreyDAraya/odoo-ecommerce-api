@@ -83,12 +83,16 @@
                     </div>
 
                     <!-- JavaScript for loading indicator -->
-                    <script> document.addEventListener('DOMContentLoaded', function() { const form =
-                        document.getElementById('registration-form'); const submitBtn =
-                        document.getElementById('submit-btn'); form.addEventListener('submit',
-                        function(e) { submitBtn.disabled = true; submitBtn.innerHTML = '<span
-                            class="spinner-border me-2" role="status"
-                            aria-hidden="true"></span>Inscription en cours...'; }); }); </script>
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            const form = document.getElementById('registration-form');
+                            const submitBtn = document.getElementById('submit-btn');
+                            form.addEventListener('submit', function(e) {
+                                submitBtn.disabled = true;
+                                submitBtn.innerHTML = 'Inscription en cours...';
+                            });
+                        });
+                    </script>
                 </t>
             </t>
         </template>

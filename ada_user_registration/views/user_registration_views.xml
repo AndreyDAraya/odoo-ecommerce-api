@@ -23,9 +23,14 @@
                 <form string="Inscription utilisateur">
                     <header>
                         <field name="state" widget="statusbar" />
-                        <button name="action_confirm_registration" string="Confirmer l'inscription"
+
+                        <button name="action_resend_email" string="Renvoyer email"
+                            type="object" 
+                            invisible="state not in ('draft', 'confirmed')" />
+                        <button name="action_manual_activate" string="Approuver manuellement"
                             type="object" class="btn-primary"
-                            invisible="state != 'draft'" />
+                            invisible="state not in ('draft', 'confirmed')"
+                            confirm="Êtes-vous sûr de vouloir approuver manuellement cet utilisateur ? Cela l'activera immédiatement." />
                         <button name="action_reject_registration" string="Rejeter l'inscription"
                             type="object" class="btn-danger"
                             invisible="state != 'draft'" />

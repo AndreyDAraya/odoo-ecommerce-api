@@ -90,6 +90,42 @@ class UserRegistration(models.Model):
             if not record.accepted_confidentiality:
                 raise ValidationError(_('Vous devez accepter l\'accord de confidentialité pour vous inscrire.'))
 
+    def _create_portal_user(self):
+        self.ensure_one()
+        # Create partner first
+        partner = self.env['res.partner'].sudo().create({
+            'name': self.full_name,
+            'email': self.email,
+        })
+
+        # Create INACTIVE user - cannot login until email is verified
+        user_vals = {
+            'partner_id': partner.id,
+            'login': self.email,
+            'password': self.password,
+            'active': False,  # IMPORTANT: User is inactive until email verification
+        }
+
+        new_user = self.env['res.users'].sudo().with_context(
+            no_reset_password=True
+        ).create(user_vals)
+        
+        # Assign portal group using direct SQL execution
+        portal_group_id = self.env.ref('base.group_portal').id
+        
+        # Use direct SQL to set groups
+        self.env.cr.execute("""
+            DELETE FROM res_groups_users_rel
+            WHERE uid = %s
+        """, (new_user.id,))
+        
+        self.env.cr.execute("""
+            INSERT INTO res_groups_users_rel (gid, uid)
+            VALUES (%s, %s)
+        """, (portal_group_id, new_user.id))
+        
+        return new_user
+
     def action_confirm_registration(self):
         """Confirm the registration and create the Portal user after email verification"""
         self.ensure_one()
@@ -97,37 +133,7 @@ class UserRegistration(models.Model):
             raise ValidationError(_('L\'inscription n\'est pas en état brouillon.'))
 
         try:
-            # Create partner first
-            partner = self.env['res.partner'].sudo().create({
-                'name': self.full_name,
-                'email': self.email,
-            })
-
-            # Create INACTIVE user - cannot login until email is verified
-            user_vals = {
-                'partner_id': partner.id,
-                'login': self.email,
-                'password': self.password,
-                'active': False,  # IMPORTANT: User is inactive until email verification
-            }
-
-            new_user = self.env['res.users'].sudo().with_context(
-                no_reset_password=True
-            ).create(user_vals)
-            
-            # Assign portal group using direct SQL execution
-            portal_group_id = self.env.ref('base.group_portal').id
-            
-            # Use direct SQL to set groups
-            self.env.cr.execute("""
-                DELETE FROM res_groups_users_rel
-                WHERE uid = %s
-            """, (new_user.id,))
-            
-            self.env.cr.execute("""
-                INSERT INTO res_groups_users_rel (gid, uid)
-                VALUES (%s, %s)
-            """, (portal_group_id, new_user.id))
+            new_user = self._create_portal_user()
             
             # Update registration state to confirmed (waiting for email verification)
             self.write({
@@ -182,6 +188,58 @@ class UserRegistration(models.Model):
                     'email_to': self.email,
                 }
             )
+
+    def action_resend_email(self):
+        """Resend verification email"""
+        self.ensure_one()
+        self.send_verification_email()
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': _('E-mail envoyé'),
+                'message': _('L\'e-mail de vérification a été renvoyé avec succès.'),
+                'type': 'success',
+                'sticky': False,
+            }
+        }
+
+    def action_manual_activate(self):
+        """Manually verify and activate the user"""
+        self.ensure_one()
+        
+        # Check if user already exists
+        user = self.env['res.users'].sudo().with_context(active_test=False).search([
+            ('login', '=', self.email)
+        ], limit=1)
+        
+        if not user:
+            # Create the user account (inactive initially)
+            try:
+                user = self._create_portal_user()
+            except Exception as e:
+                raise ValidationError(_('Erreur lors de la création de l\'utilisateur : %s') % str(e))
+            
+        # ACTIVATE the user account
+        user.sudo().write({'active': True})
+
+        # Update registration to active state
+        self.write({
+            'state': 'active',
+            'verification_token': False,
+            'token_expiry': False,
+        })
+        
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': _('Utilisateur activé'),
+                'message': _('L\'utilisateur a été activé manuellement avec succès.'),
+                'type': 'success',
+                'sticky': False,
+            }
+        }
 
     @api.model
     def verify_registration_token(self, token):
