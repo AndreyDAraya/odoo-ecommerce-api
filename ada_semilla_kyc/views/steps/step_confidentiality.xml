@@ -7,11 +7,8 @@
                     <h2 class="step-title">Confidentiality Agreement</h2>
                     <p class="step-description">Protect sensitive information.</p>
                 </div>
-                <div class="content-box">
-                    <p>This agreement protects private information shared between you and Semilla.
-                        All information related to investment projects must be kept confidential.</p>
-                    <p>Non-compliance may result in legal actions.</p>
-                </div>
+                <t t-set="semilla_config" t-value="request.env['kyc.config'].sudo().kyc_get_config()"/>
+                <div class="content-box" t-field="semilla_config.confidentiality_agreement_text"/>
                 <div class="checkbox-card">
                     <input type="checkbox" id="accepted_confidentiality"
                         t-att-checked="'checked' if kyc_record.accepted_confidentiality else None" />

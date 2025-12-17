@@ -18,6 +18,17 @@ class KycConfig(models.Model):
         """
     )
 
+    confidentiality_agreement_text = fields.Html(
+        string=_('Confidentiality Agreement'),
+        translate=True,
+        required=True,
+        default="""
+            <p>This agreement protects private information shared between you and Semilla.
+            All information related to investment projects must be kept confidential.</p>
+            <p>Non-compliance may result in legal actions.</p>
+        """
+    )
+
     @api.model
     def kyc_get_config(self):
         config = self.search([], limit=1)
