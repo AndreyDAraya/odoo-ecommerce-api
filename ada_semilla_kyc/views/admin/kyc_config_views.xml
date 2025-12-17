@@ -54,7 +54,7 @@ action = {
     'view_mode': 'form',
     'res_model': 'kyc.config',
     'res_id': config.id,
-    'views': [(False, 'form')],
+    'views': [(request.env.ref('ada_semilla_kyc.view_kyc_config_form').id, 'form')],
     'target': 'current',
 }
         </field>
