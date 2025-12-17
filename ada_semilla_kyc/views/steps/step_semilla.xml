@@ -7,13 +7,8 @@
                     <h2 class="step-title">Semilla Values and Commitment</h2>
                     <p class="step-description">Read and accept our fundamental values.</p>
                 </div>
-                <div class="content-box">
-                    <p>At Semilla, we are committed to transparency, innovation, and sustainable
-                        development. Our investors are strategic partners who share our vision
-                        of creating a better future.</p>
-                    <p>By accepting these values, you commit to maintaining the highest standards
-                        of professional ethics.</p>
-                </div>
+                <t t-set="semilla_config" t-value="request.env['kyc.config'].sudo().kyc_get_config()"/>
+                <div class="content-box" t-field="semilla_config.semilla_commitment_text"/>
                 <div class="checkbox-card">
                     <input type="checkbox" id="accepted_semilla_commitment"
                         t-att-checked="'checked' if kyc_record.accepted_semilla_commitment else None" />

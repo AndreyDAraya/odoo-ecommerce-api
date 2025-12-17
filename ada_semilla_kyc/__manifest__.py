@@ -25,6 +25,7 @@
         'views/admin/kyc_calendar.xml',
         'views/admin/kyc_actions.xml',
         'views/admin/kyc_menus.xml',
+        'views/admin/kyc_config_views.xml',
         'views/portal_templates.xml',
         'views/steps/step_semilla.xml',
         'views/steps/step_confidentiality.xml',
