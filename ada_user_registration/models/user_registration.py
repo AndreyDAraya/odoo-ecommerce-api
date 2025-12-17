@@ -192,6 +192,8 @@ class UserRegistration(models.Model):
     def action_resend_email(self):
         """Resend verification email"""
         self.ensure_one()
+        # Always regenerate token to ensure it's fresh and not expired
+        self.generate_verification_token()
         self.send_verification_email()
         return {
             'type': 'ir.actions.client',
