@@ -59,8 +59,6 @@
             # DEX Dashboard Libraries
             'ada_dex_semilla/static/lib/ethers.js',
             
-            # DEX Dashboard Styles
-            'ada_dex_semilla/static/src/css/dex_style.css',
             
             # DEX Dashboard App
             'ada_dex_semilla/static/src/xml/dex_dashboard.xml',

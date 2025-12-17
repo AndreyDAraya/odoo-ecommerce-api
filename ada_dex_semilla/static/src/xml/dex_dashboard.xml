@@ -2,23 +2,22 @@
 <templates xml:space="preserve">
     <t t-name="ada_dex_semilla.DexDashboard" owl="1">
        <div>
-           <div class="dex-background"/>
            
            <!-- 1. LANDING PAGE (Not Connected) -->
-           <div t-if="!state.isConnected" class="dex-container container py-5 d-flex flex-column align-items-center justify-content-center">
+           <div t-if="!state.isConnected" class="container py-5 d-flex flex-column align-items-center justify-content-center">
                 
                 <div class="row w-100 g-4">
                     <!-- Connect Wallet Card -->
                     <div class="col-md-6">
-                        <div class="dex-card p-5 h-100 d-flex flex-column align-items-center justify-content-center text-center">
-                            <div class="p-4 bg-amber-soft rounded-circle mb-4">
-                                <i class="fa fa-user fa-3x text-gold"></i>
+                        <div class="card h-100 p-5 d-flex flex-column align-items-center justify-content-center text-center shadow-sm">
+                            <div class="p-4 bg-light rounded-circle mb-4">
+                                <i class="fa fa-user fa-3x text-primary"></i>
                             </div>
                             <h2 class="fw-bold mb-3">Conecta tu Billetera</h2>
                             <p class="text-muted mb-4">
                                 Para ver tu información personal y balance de tokens, por favor conecta tu billetera.
                             </p>
-                            <button class="btn dex-btn-primary px-5 py-3 rounded text-uppercase" t-on-click="connectWallet">
+                            <button class="btn btn-primary px-5 py-3 rounded text-uppercase" t-on-click="connectWallet">
                                 Conectar Billetera
                             </button>
                             <p t-if="state.error" class="text-danger mt-3" t-esc="state.error"/>
@@ -27,9 +26,9 @@
                     
                     <!-- Info Card -->
                     <div class="col-md-6">
-                         <div class="dex-card p-5 h-100 d-flex flex-column align-items-center justify-content-center text-center">
-                             <div class="p-4 bg-secondary-soft rounded-circle mb-4">
-                                <i class="fa fa-credit-card fa-3x text-secondary"></i>
+                         <div class="card h-100 p-5 d-flex flex-column align-items-center justify-content-center text-center shadow-sm">
+                             <div class="p-4 bg-light rounded-circle mb-4">
+                                <i class="fa fa-credit-card fa-3x text-muted"></i>
                             </div>
                             <h2 class="fw-bold mb-3">Comprar Tokens</h2>
                             <p class="text-muted">
@@ -41,18 +40,20 @@
            </div>
 
            <!-- 2. DASHBOARD (Connected) -->
-           <div t-if="state.isConnected" class="dex-container container py-4 mx-auto" style="max-width: 1400px;">
+           <div t-if="state.isConnected" class="container py-4 mx-auto" style="max-width: 1400px;">
                
                <!-- NAVBAR -->
-               <div class="dex-card p-3 mb-4 d-flex justify-content-between align-items-center">
-                   <h3 class="fw-bold text-gold m-0">DEX</h3>
-                   <div class="d-flex align-items-center gap-3">
-                       <span class="badge bg-dark-soft border border-secondary fw-normal font-monospace py-2 px-3">
-                           <t t-esc="state.account.substring(0,6) + '...' + state.account.substring(38)"/>
-                       </span>
-                       <button class="btn btn-outline-danger btn-sm" t-on-click="disconnect">
-                           Desconectar
-                       </button>
+               <div class="card mb-4 shadow-sm">
+                   <div class="card-body d-flex justify-content-between align-items-center p-3">
+                       <h3 class="fw-bold text-primary m-0">DEX</h3>
+                       <div class="d-flex align-items-center gap-3">
+                           <span class="badge bg-light text-dark border fw-normal font-monospace py-2 px-3">
+                               <t t-esc="state.account.substring(0,6) + '...' + state.account.substring(38)"/>
+                           </span>
+                           <button class="btn btn-outline-danger btn-sm" t-on-click="disconnect">
+                               Desconectar
+                           </button>
+                       </div>
                    </div>
                </div>
                
@@ -63,57 +64,61 @@
                          <div class="d-flex justify-content-between align-items-center mb-2">
                              <div class="d-flex align-items-center">
                                  <img src="/ada_dex_semilla/static/lib/avax.svg" height="24" class="me-2"/>
-                                 <h6 class="m-0 text-white fw-bold">Precio AVAX</h6>
+                                 <h6 class="m-0 fw-bold">Precio AVAX</h6>
                              </div>
-                             <span class="fw-bold text-gold h5 m-0" t-esc="formatCurrency(state.avaxPrice)"/>
+                             <span class="fw-bold text-primary h5 m-0" t-esc="formatCurrency(state.avaxPrice)"/>
                          </div>
 
-                         <div class="dex-card p-4 d-flex flex-column gap-3">
-                            <div class="d-flex justify-content-between">
-                                <span class="text-secondary">Capitalización de Mercado</span>
-                                <strong t-esc="formatCurrency(state.marketCap)"/>
-                            </div>
-                            <div class="d-flex justify-content-between">
-                                <span class="text-secondary">Suministro Circulante</span>
-                                <strong t-esc="formatNumber(state.circulatingSupply)"/>
-                            </div>
-                            <div class="d-flex justify-content-between">
-                                 <span class="text-secondary">Mint disponible</span>
-                                 <strong t-esc="formatNumber(state.mintAvailability)"/>
+                         <div class="card shadow-sm">
+                             <div class="card-body d-flex flex-column gap-3 p-4">
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted">Capitalización de Mercado</span>
+                                    <strong t-esc="formatCurrency(state.marketCap)"/>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted">Suministro Circulante</span>
+                                    <strong t-esc="formatNumber(state.circulatingSupply)"/>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                     <span class="text-muted">Mint disponible</span>
+                                     <strong t-esc="formatNumber(state.mintAvailability)"/>
+                                </div>
                             </div>
                         </div>
 
                          <div class="d-flex justify-content-between align-items-center mb-2 mt-2">
                              <div class="d-flex align-items-center">
                                  <img src="/ada_dex_semilla/static/lib/SEM.png" height="24" class="me-2"/>
-                                 <h6 class="m-0 text-white fw-bold">Precio SEM</h6>
+                                 <h6 class="m-0 fw-bold">Precio SEM</h6>
                              </div>
-                             <span class="fw-bold text-gold h5 m-0" t-esc="formatCurrency(state.semPrice)"/>
+                             <span class="fw-bold text-primary h5 m-0" t-esc="formatCurrency(state.semPrice)"/>
                          </div>
                         
-                        <div class="dex-card p-4 d-flex flex-column gap-3">
-                             <div class="d-flex justify-content-between border-bottom border-secondary pb-2">
-                                <span class="text-secondary">Contrato del Token</span>
-                                <div class="d-flex align-items-center bg-dark-soft px-2 rounded">
-                                     <span class="font-monospace small me-2">
-                                         <t t-esc="config.contractAddress.substring(0,6) + '...' + config.contractAddress.substring(38)"/>
-                                     </span>
-                                     <button class="btn btn-link p-0 text-secondary hover-gold" 
-                                             t-on-click="() => copyAddress(config.contractAddress)"
-                                             title="Copiar Dirección">
-                                         <i t-if="!state.copyFeedback" class="fa fa-copy"></i>
-                                         <i t-else="" class="fa fa-check text-success"></i>
-                                     </button>
+                        <div class="card shadow-sm">
+                             <div class="card-body d-flex flex-column gap-3 p-4">
+                                 <div class="d-flex justify-content-between border-bottom pb-2">
+                                    <span class="text-muted">Contrato del Token</span>
+                                    <div class="d-flex align-items-center bg-light px-2 rounded">
+                                         <span class="font-monospace small me-2 text-dark">
+                                             <t t-esc="config.contractAddress.substring(0,6) + '...' + config.contractAddress.substring(38)"/>
+                                         </span>
+                                         <button class="btn btn-link p-0 text-muted" 
+                                                 t-on-click="() => copyAddress(config.contractAddress)"
+                                                 title="Copiar Dirección">
+                                             <i t-if="!state.copyFeedback" class="fa fa-copy"></i>
+                                             <i t-else="" class="fa fa-check text-success"></i>
+                                         </button>
+                                    </div>
                                 </div>
-                            </div>
-                             <div class="d-flex justify-content-between text-gold fw-bold">
-                                <span>Balance del Token</span>
-                                <span><t t-esc="formatNumber(state.userBalance)"/> SEM</span>
-                            </div>
-                             <div class="d-flex justify-content-between align-items-center pt-2">
-                                <span class="text-secondary">Estado KYC</span>
-                                <span t-if="state.kycStatus" class="badge bg-warning text-dark">Válido</span>
-                                <span t-else="" class="badge bg-danger">Inválido</span>
+                                 <div class="d-flex justify-content-between text-primary fw-bold">
+                                    <span>Balance del Token</span>
+                                    <span><t t-esc="formatNumber(state.userBalance)"/> SEM</span>
+                                </div>
+                                 <div class="d-flex justify-content-between align-items-center pt-2">
+                                    <span class="text-muted">Estado KYC</span>
+                                    <span t-if="state.kycStatus" class="badge bg-success">Válido</span>
+                                    <span t-else="" class="badge bg-danger">Inválido</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -123,237 +128,245 @@
                          
                          <div t-if="state.kycStatus">
                              <!-- Tabs Header -->
-                             <div class="d-flex mb-2 align-items-center">
-                                 <div class="flex-grow-1 dex-tab-header py-2 px-3 text-center cursor-pointer"
-                                      t-att-class="state.activeTab === 'buy' ? 'active text-gold border-bottom-gold' : 'text-muted'"
-                                      t-on-click="(ev) => this.state.activeTab = 'buy'">
-                                     Buy Tokens
-                                 </div>
-                                 <div class="flex-grow-1 dex-tab-header py-2 px-3 text-center cursor-pointer"
-                                      t-att-class="state.activeTab === 'claim' ? 'active text-gold border-bottom-gold' : 'text-muted'"
-                                      t-on-click="(ev) => this.state.activeTab = 'claim'">
-                                     Claim Rewards
-                                 </div>
-                                 <div class="flex-grow-1 dex-tab-header py-2 px-3 text-center cursor-pointer"
-                                      t-att-class="state.activeTab === 'history' ? 'active text-gold border-bottom-gold' : 'text-muted'"
-                                      t-on-click="(ev) => this.state.activeTab = 'history'">
-                                     Historial
-                                 </div>
-                             </div>
+                             <ul class="nav nav-tabs nav-justified mb-3">
+                                 <li class="nav-item">
+                                     <a class="nav-link cursor-pointer fw-bold" 
+                                        t-att-class="state.activeTab === 'buy' ? 'active' : ''"
+                                        t-on-click="(ev) => this.state.activeTab = 'buy'">Buy Tokens</a>
+                                 </li>
+                                 <li class="nav-item">
+                                     <a class="nav-link cursor-pointer fw-bold" 
+                                        t-att-class="state.activeTab === 'claim' ? 'active' : ''"
+                                        t-on-click="(ev) => this.state.activeTab = 'claim'">Claim Rewards</a>
+                                 </li>
+                                 <li class="nav-item">
+                                     <a class="nav-link cursor-pointer fw-bold" 
+                                        t-att-class="state.activeTab === 'history' ? 'active' : ''"
+                                        t-on-click="(ev) => this.state.activeTab = 'history'">Historial</a>
+                                 </li>
+                             </ul>
                              
                              <!-- Buy Tokens Content -->
-                             <div t-if="state.activeTab === 'buy'" class="dex-card p-4">
-                                 <h3 class="fw-bold mb-4">Comprar Tokens</h3>
-                                 
-                                 <!-- Balances Row -->
-                                 <div class="row g-3 mb-4">
-                                     <div class="col-md-6">
-                                          <div class="bg-dark-soft p-3 rounded">
-                                              <small class="text-secondary d-block mb-1">
-                                                  Tu Balance 
-                                                  <t t-if="state.buyMode === 'AVAX'"><img src="/ada_dex_semilla/static/lib/avax.svg" height="14" class="me-1 mb-1"/>AVAX</t>
-                                                  <t t-else=""><img src="/ada_dex_semilla/static/lib/usdc.svg" height="14" class="me-1 mb-1"/>Stable</t>:
-                                              </small>
-                                             <h4 class="m-0 text-gold fw-bold">
-                                                 <t t-if="state.buyMode === 'AVAX'" t-esc="formatNumber(state.balanceAvax)"/>
-                                                 <t t-else="">
-                                                     <t t-if="state.selectedStablecoin === 'USDC'" t-esc="formatNumber(state.balanceUSDC)"/>
-                                                     <t t-else="" t-esc="formatNumber(state.balanceUSDT)"/>
-                                                 </t>
-                                             </h4>
+                             <div t-if="state.activeTab === 'buy'" class="card shadow-sm">
+                                 <div class="card-body p-4">
+                                     <h3 class="fw-bold mb-4">Comprar Tokens</h3>
+                                     
+                                     <!-- Balances Row -->
+                                     <div class="row g-3 mb-4">
+                                         <div class="col-md-6">
+                                              <div class="bg-light p-3 rounded border">
+                                                  <small class="text-muted d-block mb-1">
+                                                      Tu Balance 
+                                                      <t t-if="state.buyMode === 'AVAX'"><img src="/ada_dex_semilla/static/lib/avax.svg" height="14" class="me-1 mb-1"/>AVAX</t>
+                                                      <t t-else=""><img src="/ada_dex_semilla/static/lib/usdc.svg" height="14" class="me-1 mb-1"/>Stable</t>:
+                                                  </small>
+                                                 <h4 class="m-0 text-primary fw-bold">
+                                                     <t t-if="state.buyMode === 'AVAX'" t-esc="formatNumber(state.balanceAvax)"/>
+                                                     <t t-else="">
+                                                         <t t-if="state.selectedStablecoin === 'USDC'" t-esc="formatNumber(state.balanceUSDC)"/>
+                                                         <t t-else="" t-esc="formatNumber(state.balanceUSDT)"/>
+                                                     </t>
+                                                 </h4>
+                                             </div>
                                          </div>
-                                     </div>
-                                      <div class="col-md-6">
-                                          <div class="bg-dark-soft p-3 rounded">
-                                              <small class="text-secondary d-block mb-1">
-                                                  Tu Balance <img src="/ada_dex_semilla/static/lib/SEM.png" height="14" class="me-1 mb-1"/>SEM:
-                                              </small>
-                                             <h4 class="m-0 fw-bold"><t t-esc="formatNumber(state.userBalance)"/></h4>
-                                         </div>
-                                     </div>
-                                 </div>
-                                 
-                                 <!-- Toggle Switch -->
-                                 <div class="d-flex bg-dark-soft rounded p-1 mb-4">
-                                     <button class="flex-grow-1 py-2 rounded border-0 transition-all font-weight-bold"
-                                             t-att-class="state.buyMode === 'AVAX' ? 'bg-secondary text-white' : 'bg-transparent text-muted'"
-                                             t-on-click="() => this.switchBuyMode('AVAX')">
-                                         Comprar con AVAX
-                                     </button>
-                                     <button class="flex-grow-1 py-2 rounded border-0 transition-all font-weight-bold"
-                                             t-att-class="state.buyMode === 'STABLE' ? 'bg-secondary text-white' : 'bg-transparent text-muted'"
-                                             t-on-click="() => this.switchBuyMode('STABLE')">
-                                         Comprar con Stablecoin
-                                     </button>
-                                 </div>
-                                 
-                                 <!-- Stablecoin Selector -->
-                                 <div t-if="state.buyMode === 'STABLE'" class="mb-3">
-                                     <label class="text-secondary small mb-2">Seleccionar Stablecoin</label>
-                                     <select class="form-select dex-input text-white" t-model="state.selectedStablecoin" t-on-change="checkAllowance">
-                                         <option value="USDC">USDC</option>
-                                         <option value="USDT">USDT</option>
-                                     </select>
-                                 </div>
-                                 
-                                 <!-- Amount Input -->
-                                 <div class="mb-4">
-                                     <label class="text-secondary small mb-2">
-                                         Cantidad (<t t-esc="state.buyMode === 'AVAX' ? 'AVAX' : state.selectedStablecoin"/>)
-                                     </label>
-                                     <div class="input-group">
-                                        <input type="number" 
-                                               class="form-control dex-input py-3"
-                                               placeholder="0.0"
-                                               t-model="state.buyAmount"
-                                               t-on-input="checkAllowance"/>
-                                          <span class="input-group-text dex-input text-secondary fw-bold px-3">
-                                              <t t-if="state.buyMode === 'AVAX'">
-                                                  <img src="/ada_dex_semilla/static/lib/avax.svg" height="20" class="me-2"/>AVAX
-                                              </t>
-                                              <t t-else="">
-                                                  <t t-if="state.selectedStablecoin === 'USDC'"><img src="/ada_dex_semilla/static/lib/usdc.svg" height="20" class="me-2"/>USDC</t>
-                                                  <t t-else=""><img src="/ada_dex_semilla/static/lib/usdt.svg" height="20" class="me-2"/>USDT</t>
-                                              </t>
-                                          </span>
-                                     </div>
-                                     <div class="d-flex justify-content-between mt-2 small text-secondary">
-                                         <span>Min: 0.01</span>
-                                         <span class="cursor-pointer text-gold fw-bold" t-on-click="setMaxAmount">
-                                             Max: <t t-esc="formatNumber(getMaxSpendable())"/>
-                                         </span>
-                                     </div>
-                                 </div>
-                                 
-                                 <t t-if="state.buyAmount &gt; 0">
-                                     <!-- Estimate Breakdown -->
-                                     <div class="bg-dark-soft p-3 rounded mb-3 border border-secondary">
-                                         <div class="d-flex justify-content-between align-items-center mb-0">
-                                            <span class="text-secondary">Recibirás aproximadamente:</span>
-                                            <strong class="text-gold h4 m-0">
-                                                <t t-esc="formatNumber(estimatedSEM)"/> SEM
-                                            </strong>
+                                          <div class="col-md-6">
+                                              <div class="bg-light p-3 rounded border">
+                                                  <small class="text-muted d-block mb-1">
+                                                      Tu Balance <img src="/ada_dex_semilla/static/lib/SEM.png" height="14" class="me-1 mb-1"/>SEM:
+                                                  </small>
+                                                 <h4 class="m-0 fw-bold"><t t-esc="formatNumber(state.userBalance)"/></h4>
+                                             </div>
                                          </div>
                                      </div>
                                      
-                                     <div class="bg-dark-soft p-3 rounded mb-4 border border-secondary">
-                                          <!-- Equivalencia -->
-                                          <div class="d-flex justify-content-between text-secondary mb-2">
-                                              <span>Equivalencia:</span>
-                                              <span class="fw-bold text-white">
-                                                  <!-- e.g. 1 AVAX = 20 SEM (approx based on values) -->
-                                                  <!-- Logic: Amount Currency = Amount SEM -->
-                                                  <t t-esc="state.buyAmount || 0"/> <t t-esc="state.buyMode === 'AVAX' ? 'AVAX' : state.selectedStablecoin"/> 
-                                                  ≈ 
-                                                  <t t-esc="formatNumber(estimatedSEM)"/> SEM
-                                              </span>
-                                          </div>
-                                          
-                                          <!-- Comision -->
-                                          <div class="d-flex justify-content-between text-secondary mb-2 border-bottom border-secondary pb-2">
-                                              <span>Comisión (2%):</span>
-                                              <span class="fw-bold text-white">
-                                                  + <t t-esc="formatNumber(transactionFee)"/> 
-                                                  <t t-esc="state.buyMode === 'AVAX' ? 'AVAX' : state.selectedStablecoin"/>
-                                              </span>
-                                          </div>
-                                          
-                                          <!-- Total -->
-                                          <div class="d-flex justify-content-between pt-1">
-                                              <span class="fw-bold text-white">Total a pagar:</span>
-                                              <strong class="text-gold h5 m-0">
-                                                   <t t-esc="formatNumber(totalPayable)"/>
-                                                   <t t-esc="state.buyMode === 'AVAX' ? 'AVAX' : state.selectedStablecoin"/>
-                                              </strong>
-                                          </div>
+                                     <!-- Toggle Switch -->
+                                     <div class="d-flex bg-light rounded p-1 mb-4 border">
+                                         <button class="btn flex-grow-1 py-2 rounded border-0 transition-all fw-bold"
+                                                 t-att-class="state.buyMode === 'AVAX' ? 'btn-danger text-white shadow' : 'bg-white text-muted'"
+                                                 t-on-click="() => this.switchBuyMode('AVAX')">
+                                             Comprar con AVAX
+                                         </button>
+                                         <button class="btn flex-grow-1 py-2 rounded border-0 transition-all fw-bold"
+                                                 t-att-class="state.buyMode === 'STABLE' ? 'btn-success text-white shadow' : 'bg-white text-muted'"
+                                                 t-on-click="() => this.switchBuyMode('STABLE')">
+                                             Comprar con Stablecoin
+                                         </button>
                                      </div>
-                                 </t>
-                                 
-                                 <!-- Action Button -->
-                                 <button class="btn w-100 py-3 rounded dex-btn-primary fw-bold"
-                                         t-att-disabled="!state.buyAmount || state.isBuying"
-                                         t-on-click="state.needsApproval ? approveStablecoin : buyTokens">
-                                      
-                                      <div t-if="state.isBuying || state.isApproving" class="spinner-border spinner-border-sm me-2"></div>
-                                      
-                                      <span t-if="state.isApproving">Aprobando...</span>
-                                      <span t-elif="state.isBuying">Procesando Compra...</span>
-                                      <span t-elif="state.needsApproval">Aprobar <t t-esc="state.selectedStablecoin"/></span>
-                                      <span t-else="">Comprar Tokens</span>
-                                 </button>
-                                 
-                                  <p t-if="state.error" class="text-danger mt-3 text-center" t-esc="state.error"/>
-                             </div>
+                                     
+                                     <!-- Stablecoin Selector -->
+                                     <div t-if="state.buyMode === 'STABLE'" class="mb-3">
+                                         <label class="text-muted small mb-2">Seleccionar Stablecoin</label>
+                                         <select class="form-select" t-model="state.selectedStablecoin" t-on-change="checkAllowance">
+                                             <option value="USDC">USDC</option>
+                                             <option value="USDT">USDT</option>
+                                         </select>
+                                     </div>
+                                     
+                                     <!-- Amount Input -->
+                                     <div class="mb-4">
+                                         <label class="text-muted small mb-2">
+                                             Cantidad (<t t-esc="state.buyMode === 'AVAX' ? 'AVAX' : state.selectedStablecoin"/>)
+                                         </label>
+                                         <div class="input-group">
+                                            <input type="number" 
+                                                   class="form-control py-3"
+                                                   placeholder="0.0"
+                                                   t-model="state.buyAmount"
+                                                   t-on-input="checkAllowance"/>
+                                              <span class="input-group-text bg-light text-muted fw-bold px-3">
+                                                  <t t-if="state.buyMode === 'AVAX'">
+                                                      <img src="/ada_dex_semilla/static/lib/avax.svg" height="20" class="me-2"/>AVAX
+                                                  </t>
+                                                  <t t-else="">
+                                                      <t t-if="state.selectedStablecoin === 'USDC'"><img src="/ada_dex_semilla/static/lib/usdc.svg" height="20" class="me-2"/>USDC</t>
+                                                      <t t-else=""><img src="/ada_dex_semilla/static/lib/usdt.svg" height="20" class="me-2"/>USDT</t>
+                                                  </t>
+                                              </span>
+                                         </div>
+                                         <div class="d-flex justify-content-between mt-2 small text-muted">
+                                             <span>Min: 0.01</span>
+                                             <span class="cursor-pointer text-primary fw-bold" t-on-click="setMaxAmount">
+                                                 Max: <t t-esc="formatNumber(getMaxSpendable())"/>
+                                             </span>
+                                         </div>
+                                     </div>
+                                     
+                                     <t t-if="state.buyAmount &gt; 0">
+                                         <!-- Estimate Breakdown -->
+                                         <div class="bg-light p-3 rounded mb-3 border">
+                                             <div class="d-flex justify-content-between align-items-center mb-0">
+                                                <span class="text-muted">Recibirás aproximadamente:</span>
+                                                <strong class="text-primary h4 m-0">
+                                                    <t t-esc="formatNumber(estimatedSEM)"/> SEM
+                                                </strong>
+                                             </div>
+                                         </div>
+                                         
+                                         <div class="bg-light p-3 rounded mb-4 border">
+                                              <!-- Equivalencia -->
+                                              <div class="d-flex justify-content-between text-muted mb-2">
+                                                  <span>Equivalencia:</span>
+                                                  <span class="fw-bold text-dark">
+                                                      <!-- e.g. 1 AVAX = 20 SEM (approx based on values) -->
+                                                      <!-- Logic: Amount Currency = Amount SEM -->
+                                                      <t t-esc="state.buyAmount || 0"/> <t t-esc="state.buyMode === 'AVAX' ? 'AVAX' : state.selectedStablecoin"/> 
+                                                      ≈ 
+                                                      <t t-esc="formatNumber(estimatedSEM)"/> SEM
+                                                  </span>
+                                              </div>
+                                              
+                                              <!-- Comision -->
+                                              <div class="d-flex justify-content-between text-muted mb-2 border-bottom pb-2">
+                                                  <span>Comisión (2%):</span>
+                                                  <span class="fw-bold text-dark">
+                                                      + <t t-esc="formatNumber(transactionFee)"/> 
+                                                      <t t-esc="state.buyMode === 'AVAX' ? 'AVAX' : state.selectedStablecoin"/>
+                                                  </span>
+                                              </div>
+                                              
+                                              <!-- Total -->
+                                              <div class="d-flex justify-content-between pt-1">
+                                                  <span class="fw-bold text-dark">Total a pagar:</span>
+                                                  <strong class="text-primary h5 m-0">
+                                                       <t t-esc="formatNumber(totalPayable)"/>
+                                                       <t t-esc="state.buyMode === 'AVAX' ? 'AVAX' : state.selectedStablecoin"/>
+                                                  </strong>
+                                              </div>
+                                         </div>
+                                     </t>
+                                     
+                                     <!-- Action Button -->
+                                     <button class="btn w-100 py-3 rounded btn-primary fw-bold"
+                                             t-att-disabled="!state.buyAmount || state.isBuying"
+                                             t-on-click="state.needsApproval ? approveStablecoin : buyTokens">
+                                          
+                                          <div t-if="state.isBuying || state.isApproving" class="spinner-border spinner-border-sm me-2"></div>
+                                          
+                                          <span t-if="state.isApproving">Aprobando...</span>
+                                          <span t-elif="state.isBuying">Procesando Compra...</span>
+                                          <span t-elif="state.needsApproval">Aprobar <t t-esc="state.selectedStablecoin"/></span>
+                                          <span t-else="">Comprar Tokens</span>
+                                     </button>
+                                     
+                                      <p t-if="state.error" class="text-danger mt-3 text-center" t-esc="state.error"/>
+                                 </div>
+                            </div>
                              
                              <!-- Claim Rewards Content -->
                              <div t-if="state.activeTab === 'claim'">
                                  <div class="row g-3">
                                      <!-- AVAX Rewards -->
                                      <div class="col-md-4">
-                                         <div class="dex-card p-4 h-100">
-                                             <div class="d-flex align-items-center gap-2 mb-3">
-                                                 <img src="/ada_dex_semilla/static/lib/avax.svg" height="32" width="32"/>
-                                                  <h5 class="m-0 fw-bold">AVAX</h5>
+                                         <div class="card h-100 shadow-sm">
+                                             <div class="card-body p-4">
+                                                 <div class="d-flex align-items-center gap-2 mb-3">
+                                                     <img src="/ada_dex_semilla/static/lib/avax.svg" height="32" width="32"/>
+                                                      <h5 class="m-0 fw-bold">AVAX</h5>
+                                                 </div>
+                                                 <small class="text-muted d-block">Recompensas Pendientes</small>
+                                                 <h3 class="fw-bold my-2">
+                                                     <t t-esc="formatNumber(state.rewards.AVAX || 0, 10, 10)"/>
+                                                 </h3>
+                                                 
+                                                 <button class="btn btn-primary w-100 mt-3" 
+                                                         t-if="state.rewards.AVAX > 0"
+                                                         t-on-click="() => claimReward('AVAX', '0x0000000000000000000000000000000000000000')">
+                                                     Reclamar
+                                                 </button>
+                                                 <button class="btn btn-outline-secondary w-100 mt-3" t-else="" disabled="">
+                                                     Sin Recompensas
+                                                 </button>
                                              </div>
-                                             <small class="text-secondary d-block">Recompensas Pendientes</small>
-                                             <h3 class="fw-bold my-2 text-white">
-                                                 <t t-esc="formatNumber(state.rewards.AVAX || 0)"/>
-                                             </h3>
-                                             
-                                             <button class="btn dex-btn-primary w-100 mt-3" 
-                                                     t-if="state.rewards.AVAX > 0"
-                                                     t-on-click="() => claimReward('AVAX', '0x0000000000000000000000000000000000000000')">
-                                                 Reclamar
-                                             </button>
-                                             <button class="btn btn-outline-secondary w-100 mt-3" t-else="" disabled="">
-                                                 Sin Recompensas
-                                             </button>
                                          </div>
                                      </div>
                                      
                                      <!-- USDC Rewards -->
                                       <div class="col-md-4">
-                                         <div class="dex-card p-4 h-100">
-                                             <div class="d-flex align-items-center gap-2 mb-3">
-                                                 <img src="/ada_dex_semilla/static/lib/usdc.svg" height="32" width="32"/>
-                                                  <h5 class="m-0 fw-bold">USDC</h5>
+                                         <div class="card h-100 shadow-sm">
+                                             <div class="card-body p-4">
+                                                 <div class="d-flex align-items-center gap-2 mb-3">
+                                                     <img src="/ada_dex_semilla/static/lib/usdc.svg" height="32" width="32"/>
+                                                      <h5 class="m-0 fw-bold">USDC</h5>
+                                                 </div>
+                                                 <small class="text-muted d-block">Recompensas Pendientes</small>
+                                                 <h3 class="fw-bold my-2 text-primary">
+                                                     <t t-esc="formatNumber(state.rewards.USDC || 0, 6)"/>
+                                                 </h3>
+                                                 
+                                                 <button class="btn btn-primary w-100 mt-3" 
+                                                         t-if="state.rewards.USDC > 0"
+                                                         t-on-click="() => claimReward('USDC', config.usdcAddress)">
+                                                     Reclamar
+                                                 </button>
+                                                  <button class="btn btn-outline-secondary w-100 mt-3" t-else="" disabled="">
+                                                     Sin Recompensas
+                                                 </button>
                                              </div>
-                                             <small class="text-secondary d-block">Recompensas Pendientes</small>
-                                             <h3 class="fw-bold my-2 text-gold">
-                                                 <t t-esc="formatNumber(state.rewards.USDC || 0)"/>
-                                             </h3>
-                                             
-                                             <button class="btn dex-btn-primary w-100 mt-3" 
-                                                     t-if="state.rewards.USDC > 0"
-                                                     t-on-click="() => claimReward('USDC', config.usdcAddress)">
-                                                 Reclamar
-                                             </button>
-                                              <button class="btn btn-outline-secondary w-100 mt-3" t-else="" disabled="">
-                                                 Sin Recompensas
-                                             </button>
                                          </div>
                                      </div>
 
                                      <!-- USDT Rewards -->
                                       <div class="col-md-4">
-                                         <div class="dex-card p-4 h-100">
-                                             <div class="d-flex align-items-center gap-2 mb-3">
-                                                 <img src="/ada_dex_semilla/static/lib/usdt.svg" height="32" width="32"/>
-                                                  <h5 class="m-0 fw-bold">USDT</h5>
+                                         <div class="card h-100 shadow-sm">
+                                             <div class="card-body p-4">
+                                                 <div class="d-flex align-items-center gap-2 mb-3">
+                                                     <img src="/ada_dex_semilla/static/lib/usdt.svg" height="32" width="32"/>
+                                                      <h5 class="m-0 fw-bold">USDT</h5>
+                                                 </div>
+                                                 <small class="text-muted d-block">Recompensas Pendientes</small>
+                                                 <h3 class="fw-bold my-2 text-success">
+                                                     <t t-esc="formatNumber(state.rewards.USDT || 0, 6)"/>
+                                                 </h3>
+                                                 
+                                                 <button class="btn btn-primary w-100 mt-3" 
+                                                         t-if="state.rewards.USDT > 0"
+                                                         t-on-click="() => claimReward('USDT', config.usdtAddress)">
+                                                     Reclamar
+                                                 </button>
+                                                  <button class="btn btn-outline-secondary w-100 mt-3" t-else="" disabled="">
+                                                     Sin Recompensas
+                                                 </button>
                                              </div>
-                                             <small class="text-secondary d-block">Recompensas Pendientes</small>
-                                             <h3 class="fw-bold my-2 text-success">
-                                                 <t t-esc="formatNumber(state.rewards.USDT || 0)"/>
-                                             </h3>
-                                             
-                                             <button class="btn dex-btn-primary w-100 mt-3" 
-                                                     t-if="state.rewards.USDT > 0"
-                                                     t-on-click="() => claimReward('USDT', config.usdtAddress)">
-                                                 Reclamar
-                                             </button>
-                                              <button class="btn btn-outline-secondary w-100 mt-3" t-else="" disabled="">
-                                                 Sin Recompensas
-                                             </button>
                                          </div>
                                      </div>
                                  </div>
@@ -361,30 +374,31 @@
                              
                              <!-- Transaction History Content -->
                              <div t-if="state.activeTab === 'history'">
-                                 <div class="dex-card p-4 overflow-hidden bg-black-transparent">
+                                 <div class="card shadow-sm overflow-hidden">
                                      <div t-if="!state.transactions || state.transactions.length === 0" class="p-5 text-center">
                                          <i class="fa fa-history fa-3x text-muted mb-3"></i>
-                                         <p class="text-secondary m-0">No tienes transacciones recientes.</p>
+                                         <p class="text-muted m-0">No tienes transacciones recientes.</p>
                                      </div>
                                      
                                      <div t-else="" class="table-responsive">
-                                         <table class="table table-dark table-hover m-0 align-middle">
-                                             <thead>
-                                                 <tr class="text-secondary small text-uppercase">
+                                         <table class="table table-hover m-0 align-middle">
+                                             <thead class="table-light">
+                                                 <tr class="text-muted small text-uppercase">
                                                      <th class="ps-4">Tipo</th>
                                                      <th>Fecha</th>
                                                      <th>Enviado</th>
                                                      <th>Recibido</th>
                                                      <th>Estado</th>
-                                                     <th class="pe-4 text-end">Hash</th>
+                                                     <th class="pe-4 text-end">Acciones</th>
                                                  </tr>
                                              </thead>
                                              <tbody>
                                                  <tr t-foreach="state.transactions" t-as="tx" t-key="tx.id">
                                                      <td class="ps-4">
                                                          <div class="d-flex align-items-center">
-                                                             <div class="rounded-circle p-2 me-2" 
-                                                                  t-att-class="tx.transaction_type === 'buy' ? 'bg-success-soft text-success' : (tx.transaction_type === 'mint' ? 'bg-info-soft text-info' : 'bg-warning-soft text-gold')">
+                                                             <div class="rounded-3 p-2 me-2 d-flex align-items-center justify-content-center" 
+                                                                  style="width: 40px; height: 40px;"
+                                                                  t-att-class="tx.transaction_type === 'buy' ? 'bg-success-subtle text-success' : (tx.transaction_type === 'mint' ? 'bg-info-subtle text-info' : 'bg-warning-subtle text-warning')">
                                                                  <i t-att-class="tx.transaction_type === 'buy' ? 'fa fa-arrow-down' : (tx.transaction_type === 'mint' ? 'fa fa-plus' : 'fa fa-gift')"></i>
                                                              </div>
                                                              <span t-if="tx.transaction_type === 'buy'" class="fw-bold">Compra</span>
@@ -392,30 +406,28 @@
                                                              <span t-else="" class="fw-bold">Reclamo</span>
                                                          </div>
                                                      </td>
-                                                     <td class="text-secondary small">
+                                                     <td class="text-muted small">
                                                          <t t-esc="tx.date"/>
                                                      </td>
                                                      <td>
                                                          <span t-if="tx.amount_in > 0">
-                                                             <t t-esc="formatNumber(tx.amount_in)"/> <small class="text-secondary"><t t-esc="tx.currency_in"/></small>
+                                                             <t t-esc="formatNumber(tx.amount_in)"/> <small class="text-muted"><t t-esc="tx.currency_in"/></small>
                                                          </span>
                                                          <span t-else="" class="text-muted">-</span>
                                                      </td>
-                                                     <td class="fw-bold text-gold">
-                                                         <t t-esc="formatNumber(tx.amount_out)"/> <small class="text-secondary"><t t-esc="tx.currency_out"/></small>
+                                                     <td class="fw-bold">
+                                                         <t t-esc="formatNumber(tx.amount_out)"/> <small class="text-muted"><t t-esc="tx.currency_out"/></small>
                                                      </td>
                                                      <td>
-                                                         <span t-if="tx.status === 'confirmed'" class="badge bg-success text-dark">Confirmado</span>
-                                                         <span t-elif="tx.status === 'pending'" class="badge bg-warning text-dark">Pendiente</span>
+                                                         <span t-if="tx.status === 'confirmed'" class="badge bg-success">Confirmado</span>
+                                                         <span t-elif="tx.status === 'pending'" class="badge bg-warning">Pendiente</span>
                                                          <span t-else="" class="badge bg-danger">Fallido</span>
                                                      </td>
                                                      <td class="pe-4 text-end">
-                                                     <td class="pe-4 text-end">
-                                                         <button class="btn btn-sm btn-dark border-secondary text-secondary hover-gold" 
+                                                         <button class="btn btn-sm btn-outline-secondary" 
                                                                  t-on-click="() => openTxModal(tx)">
                                                              <i class="fa fa-eye me-1"/> Ver Detalles
                                                          </button>
-                                                     </td>
                                                      </td>
                                                  </tr>
                                              </tbody>
@@ -426,12 +438,12 @@
                         </div>
                         
                         <!-- KYC NOT VERIFIED: Show Blocked State -->
-                        <div t-else="" class="dex-card h-100 d-flex flex-column align-items-center justify-content-center text-center p-5">
-                            <div class="mb-4 p-3 bg-danger-soft rounded-circle">
+                        <div t-else="" class="card h-100 d-flex flex-column align-items-center justify-content-center text-center p-5 shadow-sm">
+                            <div class="mb-4 p-3 bg-danger-subtle rounded-circle">
                                  <i class="fa fa-exclamation-triangle fa-3x text-danger"></i>
                             </div>
                             <h3 class="text-danger fw-bold mb-3">Verificación KYC Requerida</h3>
-                            <p class="text-muted text-secondary fs-5" style="max-width: 400px;">
+                            <p class="text-muted fs-5" style="max-width: 400px;">
                                 Necesitas completar el proceso de verificación KYC para poder comprar tokens.
                             </p>
                         </div>
@@ -440,139 +452,146 @@
                </div>
            </div>
             <!-- CONNECT WALLET MODAL OVERLAY -->
-            <div t-if="state.showConnectModal" class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" style="z-index: 1060; background-color: rgba(0,0,0,0.85);">
-                <div class="dex-card p-5 text-center" style="max-width: 450px; width: 90%; box-shadow: 0 0 30px rgba(245, 158, 11, 0.2);">
-                    
-                    <h3 class="fw-bold mb-4 text-white">Conectar Billetera</h3>
-                    <p class="text-secondary mb-4">Selecciona tu proveedor de billetera preferido:</p>
-                    
-                    <div class="d-grid gap-3">
-                        <!-- Core -->
-                        <button class="btn btn-dark border border-secondary p-3 d-flex align-items-center justify-content-between text-start hover-gold" 
-                                t-on-click="() => selectWallet('core')">
-                            <div class="d-flex align-items-center">
-                                <img src="/ada_dex_semilla/static/lib/core.png" height="30" class="me-3"/>
-                                <span class="fw-bold text-white">Core Wallet</span>
+            <div t-if="state.showConnectModal" class="modal d-block" style="background-color: rgba(0,0,0,0.5);">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content shadow">
+                        <div class="modal-header border-0 pb-0">
+                             <h5 class="modal-title fw-bold">Conectar Billetera</h5>
+                             <button type="button" class="btn-close" t-on-click="closeConnectModal"></button>
+                        </div>
+                        <div class="modal-body p-4 text-center">
+                            <p class="text-muted mb-4">Selecciona tu proveedor de billetera preferido:</p>
+                            
+                            <div class="d-grid gap-3">
+                                <!-- Core -->
+                                <button class="btn btn-outline-dark p-3 d-flex align-items-center justify-content-between text-start" 
+                                        t-on-click="() => selectWallet('core')">
+                                    <div class="d-flex align-items-center">
+                                        <img src="/ada_dex_semilla/static/lib/core.png" height="30" class="me-3"/>
+                                        <span class="fw-bold">Core Wallet</span>
+                                    </div>
+                                    <span class="badge bg-danger rounded-pill">Recomendado</span>
+                                </button>
+                                
+                                <!-- MetaMask -->
+                                <button class="btn btn-outline-dark p-3 d-flex align-items-center justify-content-between text-start" 
+                                        t-on-click="() => selectWallet('metamask')">
+                                    <div class="d-flex align-items-center">
+                                        <img src="/ada_dex_semilla/static/lib/metamask.svg" height="30" class="me-3"/>
+                                        <span class="fw-bold">MetaMask</span>
+                                    </div>
+                                    <span class="badge bg-warning text-dark rounded-pill">Popular</span>
+                                </button>
+                                
+                                <!-- Generic/SafePal -->
+                                <button class="btn btn-outline-dark p-3 d-flex align-items-center justify-content-between text-start" 
+                                        t-on-click="() => selectWallet('safepal')">
+                                    <div class="d-flex align-items-center">
+                                        <img src="/ada_dex_semilla/static/lib/safepal.svg" height="30" class="me-3"/>
+                                        <span class="fw-bold">SafePal</span>
+                                    </div>
+                                    <i class="fa fa-chevron-right text-muted"></i>
+                                </button>
                             </div>
-                            <span class="badge bg-danger rounded-pill">Recomendado</span>
-                        </button>
-                        
-                        <!-- MetaMask -->
-                        <button class="btn btn-dark border border-secondary p-3 d-flex align-items-center justify-content-between text-start hover-gold" 
-                                t-on-click="() => selectWallet('metamask')">
-                            <div class="d-flex align-items-center">
-                                <img src="/ada_dex_semilla/static/lib/metamask.svg" height="30" class="me-3"/>
-                                <span class="fw-bold text-white">MetaMask</span>
-                            </div>
-                            <span class="badge bg-warning text-dark rounded-pill">Popular</span>
-                        </button>
-                        
-                        <!-- Generic/SafePal -->
-                        <button class="btn btn-dark border border-secondary p-3 d-flex align-items-center justify-content-between text-start hover-gold" 
-                                t-on-click="() => selectWallet('safepal')">
-                            <div class="d-flex align-items-center">
-                                <img src="/ada_dex_semilla/static/lib/safepal.svg" height="30" class="me-3"/>
-                                <span class="fw-bold text-white">SafePal</span>
-                            </div>
-                            <i class="fa fa-chevron-right text-secondary"></i>
-                        </button>
+                        </div>
                     </div>
-                    
-                    <button class="btn btn-outline-secondary mt-4 w-100" t-on-click="closeConnectModal">
-                        Cancelar
-                    </button>
                 </div>
             </div>
 
             <!-- TRANSACTION DETAILS MODAL OVERLAY -->
-            <div t-if="state.showTxModal" class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" style="z-index: 1055; background-color: rgba(0,0,0,0.85);">
-                 <div class="dex-card p-4 mx-3" style="max-width: 600px; width: 100%; box-shadow: 0 0 30px rgba(133, 77, 14, 0.4);">
-                     <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-3">
-                         <h3 class="m-0 fw-bold text-gold">
-                             <i class="fa fa-list-alt me-2"/>Detalles Transacción
-                         </h3>
-                         <button class="btn btn-link text-white p-0" t-on-click="closeTxModal">
-                             <i class="fa fa-times fa-lg"></i>
-                         </button>
-                     </div>
-                     
-                     <div class="mb-4">
-                         <label class="text-secondary small mb-1">Hash de Transacción</label>
-                         <div class="d-flex align-items-center bg-dark-soft p-3 rounded">
-                             <span class="font-monospace text-break small me-2 text-white">
-                                 <t t-esc="state.selectedTx.tx_hash"/>
-                             </span>
-                             <button class="btn btn-link text-gold p-0 ms-auto" 
-                                     t-on-click="() => copyAddress(state.selectedTx.tx_hash)"
-                                     title="Copiar Hash">
-                                 <i t-if="!state.copyFeedback" class="fa fa-copy"></i>
-                                 <i t-else="" class="fa fa-check text-success"></i>
-                             </button>
+            <div t-if="state.showTxModal" class="modal d-block" style="background-color: rgba(0,0,0,0.5);">
+                 <div class="modal-dialog modal-dialog-centered">
+                     <div class="modal-content shadow">
+                         <div class="modal-header">
+                             <h5 class="modal-title fw-bold text-primary">
+                                 <i class="fa fa-list-alt me-2"/>Detalles Transacción
+                             </h5>
+                             <button type="button" class="btn-close" t-on-click="closeTxModal"></button>
                          </div>
-                     </div>
-                     
-                     <div class="row g-3 mb-4">
-                         <div class="col-6">
-                             <div class="p-3 bg-dark-soft rounded h-100">
-                                 <label class="text-secondary small d-block mb-1">Estado</label>
-                                 <span t-if="state.selectedTx.status === 'confirmed'" class="badge bg-success text-dark fs-6">Confirmado</span>
-                                 <span t-elif="state.selectedTx.status === 'pending'" class="badge bg-warning text-dark fs-6">Pendiente</span>
-                                 <span t-else="" class="badge bg-danger fs-6">Fallido</span>
+                         
+                         <div class="modal-body p-4">
+                             <div class="mb-4">
+                                 <label class="text-muted small mb-1">Hash de Transacción</label>
+                                 <div class="d-flex align-items-center bg-light p-3 rounded">
+                                     <span class="font-monospace text-break small me-2 text-dark">
+                                         <t t-esc="state.selectedTx.tx_hash"/>
+                                     </span>
+                                     <button class="btn btn-link text-primary p-0 ms-auto" 
+                                             t-on-click="() => copyAddress(state.selectedTx.tx_hash)"
+                                             title="Copiar Hash">
+                                         <i t-if="!state.copyFeedback" class="fa fa-copy"></i>
+                                         <i t-else="" class="fa fa-check text-success"></i>
+                                     </button>
+                                 </div>
+                             </div>
+                             
+                             <div class="row g-3 mb-4">
+                                 <div class="col-6">
+                                     <div class="p-3 bg-light rounded h-100">
+                                         <label class="text-muted small d-block mb-1">Estado</label>
+                                         <span t-if="state.selectedTx.status === 'confirmed'" class="badge bg-success fs-6">Confirmado</span>
+                                         <span t-elif="state.selectedTx.status === 'pending'" class="badge bg-warning fs-6">Pendiente</span>
+                                         <span t-else="" class="badge bg-danger fs-6">Fallido</span>
+                                     </div>
+                                 </div>
+                                 <div class="col-6">
+                                      <div class="p-3 bg-light rounded h-100">
+                                         <label class="text-muted small d-block mb-1">Fecha</label>
+                                         <strong class="text-dark"><t t-esc="state.selectedTx.date"/></strong>
+                                     </div>
+                                 </div>
+                                 <div class="col-6">
+                                      <div class="p-3 bg-light rounded h-100">
+                                         <label class="text-muted small d-block mb-1">Tipo</label>
+                                         <strong class="text-dark text-uppercase"><t t-esc="state.selectedTx.transaction_type === 'buy' ? 'Compra' : (state.selectedTx.transaction_type === 'mint' ? 'Mint' : 'Reclamo')"/></strong>
+                                     </div>
+                                 </div>
+                                  <div class="col-6">
+                                      <div class="p-3 bg-light rounded h-100">
+                                         <label class="text-muted small d-block mb-1">Monto Recibido</label>
+                                         <strong class="text-primary fs-5">
+                                             <t t-esc="formatNumber(state.selectedTx.amount_out)"/> <small class="fs-6"><t t-esc="state.selectedTx.currency_out"/></small>
+                                         </strong>
+                                     </div>
+                                 </div>
+                             </div>
+                             
+                             <div class="d-grid gap-2">
+                                 <a t-att-href="config.blockExplorer + '/tx/' + state.selectedTx.tx_hash" target="_blank" class="btn btn-outline-secondary py-2 text-uppercase fw-bold">
+                                     <i class="fa fa-external-link me-2"/>Ver en Explorador
+                                 </a>
+                                 <button class="btn btn-primary py-2 text-uppercase fw-bold" t-on-click="closeTxModal">
+                                     Cerrar
+                                 </button>
                              </div>
                          </div>
-                         <div class="col-6">
-                              <div class="p-3 bg-dark-soft rounded h-100">
-                                 <label class="text-secondary small d-block mb-1">Fecha</label>
-                                 <strong class="text-white"><t t-esc="state.selectedTx.date"/></strong>
-                             </div>
-                         </div>
-                         <div class="col-6">
-                              <div class="p-3 bg-dark-soft rounded h-100">
-                                 <label class="text-secondary small d-block mb-1">Tipo</label>
-                                 <strong class="text-white text-uppercase"><t t-esc="state.selectedTx.transaction_type === 'buy' ? 'Compra' : (state.selectedTx.transaction_type === 'mint' ? 'Mint' : 'Reclamo')"/></strong>
-                             </div>
-                         </div>
-                          <div class="col-6">
-                              <div class="p-3 bg-dark-soft rounded h-100">
-                                 <label class="text-secondary small d-block mb-1">Monto Recibido</label>
-                                 <strong class="text-gold fs-5">
-                                     <t t-esc="formatNumber(state.selectedTx.amount_out)"/> <small class="fs-6"><t t-esc="state.selectedTx.currency_out"/></small>
-                                 </strong>
-                             </div>
-                         </div>
                      </div>
-                     
-                     <div class="d-grid gap-2">
-                         <a t-att-href="config.blockExplorer + '/tx/' + state.selectedTx.tx_hash" target="_blank" class="btn btn-outline-secondary py-2 text-uppercase fw-bold">
-                             <i class="fa fa-external-link me-2"/>Ver en Explorador
-                         </a>
-                         <button class="btn dex-btn-primary py-2 text-uppercase fw-bold" t-on-click="closeTxModal">
-                             Cerrar
-                         </button>
-                     </div>
-                     
-                 </div>
+                </div>
             </div>
 
             <!-- ERROR MODAL OVERLAY -->
-            <div t-if="state.showErrorModal" class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" style="z-index: 1050; background-color: rgba(0,0,0,0.85);">
-                <div class="dex-card p-5 text-center" style="max-width: 500px; width: 90%; border: 1px solid #dc3545; box-shadow: 0 0 20px rgba(220, 53, 69, 0.3);">
-                    
-                    <div class="mb-4">
-                        <div class="rounded-circle bg-danger-soft d-inline-flex p-3">
-                            <i class="fa fa-times-circle fa-4x text-danger"></i>
+            <div t-if="state.showErrorModal" class="modal d-block" style="background-color: rgba(0,0,0,0.5);">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content shadow border-danger">
+                        <div class="modal-body p-5 text-center">
+                            
+                            <div class="mb-4">
+                                <div class="rounded-circle bg-danger-subtle d-inline-flex p-3">
+                                    <i class="fa fa-times-circle fa-4x text-danger"></i>
+                                </div>
+                            </div>
+                            
+                            <h3 class="fw-bold mb-3 text-danger"><t t-esc="state.errorTitle"/></h3>
+                            
+                            <p class="text-muted fs-5 mb-4">
+                                <t t-esc="state.errorMessage"/>
+                            </p>
+                            
+                            <button class="btn btn-danger px-5 py-3 rounded text-uppercase fw-bold w-100" t-on-click="closeErrorModal">
+                                Cerrar
+                            </button>
                         </div>
                     </div>
-                    
-                    <h3 class="fw-bold mb-3 text-white"><t t-esc="state.errorTitle"/></h3>
-                    
-                    <p class="text-secondary fs-5 mb-4">
-                        <t t-esc="state.errorMessage"/>
-                    </p>
-                    
-                    <button class="btn btn-danger px-5 py-3 rounded text-uppercase fw-bold w-100" t-on-click="closeErrorModal">
-                        Cerrar
-                    </button>
                 </div>
             </div>
 

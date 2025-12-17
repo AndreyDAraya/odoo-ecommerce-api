@@ -566,9 +566,12 @@ export class DexDashboard extends Component {
         return val.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
     }
     
-    formatNumber(val) {
+    formatNumber(val, minDecimals = 2, maxDecimals = 6) {
         if (typeof val !== 'number') return '0.00';
-        return val.toLocaleString('en-US', { maximumFractionDigits: 6 });
+        return val.toLocaleString('en-US', { 
+            minimumFractionDigits: minDecimals, 
+            maximumFractionDigits: maxDecimals 
+        });
     }
 }
 
