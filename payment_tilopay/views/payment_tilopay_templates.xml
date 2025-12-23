@@ -4,7 +4,7 @@
         <div class="tilopay_redirect_container text-center py-5" style="min-height: 400px; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #f8f9fa; border-radius: 15px; margin: 20px;">
             <h2 class="mb-4" style="color: #2c3e50;">Listo para pagar</h2>
             <div class="mb-4">
-                <i class="fa fa-shield fa-5x text-success mb-3"/>
+                <i class="fa fa-shield fa-5x text-success mb-3" title="Shield"/>
             </div>
             <p class="lead mb-4">Haz clic debajo para completar tu pago de forma segura en TiloPay.</p>
             
@@ -13,7 +13,7 @@
                id="tilopay_external_link" 
                class="btn btn-primary btn-lg px-5 py-3 shadow" 
                style="font-size: 1.4rem; font-weight: 600; border-radius: 50px; background-color: #007bff; border: none; transition: all 0.3s ease;">
-                <i class="fa fa-external-link mr-2"/> ABRIR PASARELA DE PAGO
+                <i class="fa fa-external-link mr-2" title="Redirect"/> ABRIR PASARELA DE PAGO
             </a>
 
             <div class="mt-5 text-muted">

@@ -16,7 +16,7 @@
                 <group name="tilopay_repair" invisible="code != 'tilopay'">
                     <div class="alert alert-info" role="alert" colspan="2">
                         <p class="mb-2">
-                            <i class="fa fa-info-circle me-1"/>
+                            <i class="fa fa-info-circle me-1" title="Info"/>
                             <strong>Configuración Contable:</strong> Si experimentas el error 
                             <em>"Defina una línea de método de pago"</em> al procesar pagos, haz clic en el botón de abajo para repararlo automáticamente.
                         </p>
