@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_provider_tilopay" model="payment.provider">
+        <field name="name">TiloPay</field>
+        <field name="code">tilopay</field>
+        <field name="image_128" type="base64" file="payment_tilopay/static/description/icon.png"/>
+        <field name="redirect_form_view_id" ref="redirect_form"/>
+        <field name="state">test</field>
+        <field name="tilopay_api_user">zc9CZy</field>
+        <field name="tilopay_api_password">hk8rGy</field>
+        <field name="tilopay_api_key">9697-5024-4614-3798-4536</field>
+        <field name="payment_method_ids" eval="[Command.set([ref('payment_method_tilopay')])]"/>
+    </record>
+</odoo>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="payment_method_tilopay" model="payment.method">
+        <field name="name">TiloPay</field>
+        <field name="code">tilopay</field>
+        <field name="sequence">100</field>
+        <field name="image" type="base64" file="payment_tilopay/static/description/icon.png"/>
+        <field name="supported_country_ids" eval="[Command.set([ref('base.cr')])]"/>
+        <field name="supported_currency_ids" eval="[Command.set([ref('base.CRC'), ref('base.USD')])]"/>
+    </record>
+</odoo>
