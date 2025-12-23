@@ -11,6 +11,7 @@
     'depends': ['payment'],
     'data': [
         'views/payment_provider_views.xml',
+        'views/payment_transaction_views.xml',
         'views/payment_tilopay_templates.xml',
         'data/payment_method_data.xml',
         'data/payment_provider_data.xml',

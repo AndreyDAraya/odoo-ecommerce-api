@@ -11,6 +11,27 @@ _logger = logging.getLogger(__name__)
 class PaymentTransaction(models.Model):
     _inherit = 'payment.transaction'
 
+    def action_tilopay_sync_status(self):
+        """ Manual sync of transaction status from TiloPay. """
+        self.ensure_one()
+        if self.provider_code != 'tilopay' or self.state not in ['pending', 'draft']:
+            return
+            
+        url = 'consult'
+        payload = {
+            'key': self.provider_id.tilopay_api_key,
+            'orderNumber': self.reference,
+        }
+        _logger.info("TiloPay: Syncing status for %s", self.reference)
+        try:
+            response_data = self.provider_id._tilopay_make_request(url, payload=payload)
+            _logger.info("TiloPay: Consult response for %s: %s", self.reference, response_data)
+            
+            # Use handle_feedback_data to process the result
+            self._handle_feedback_data('tilopay', response_data)
+        except Exception as e:
+            _logger.error("TiloPay: Status sync failed for %s: %s", self.reference, e)
+
     def _get_specific_processing_values(self, processing_values):
         """ Override of payment to return the processing values.
 
@@ -136,8 +157,10 @@ class PaymentTransaction(models.Model):
         description = data.get('description')
         
         if status_code == '1':
+            # Save the TiloPay transaction ID as the provider reference
+            self.provider_reference = data.get('tilopay-transaction') or data.get('tpt')
             self._set_done()
-            _logger.info("TiloPay: Transaction %s confirmed.", self.reference)
+            _logger.info("TiloPay: Transaction %s confirmed (TiloPay Ref: %s).", self.reference, self.provider_reference)
         else:
             # Professional error messaging and cleaning
             error_description = description or _('Unknown error')
@@ -165,4 +188,29 @@ class PaymentTransaction(models.Model):
             
             self._set_error(error_msg)
             _logger.warning("TiloPay: Transaction %s failed. Code: %s, Message: %s", self.reference, status_code, error_description)
+
+    def _send_refund_request(self, amount_to_refund=None):
+        """ Override of payment to send a refund request to TiloPay. """
+        url = 'processModification'
+        # TiloPay expects positive amount for refunds in the modification endpoint
+        # Odoo's amount_to_refund is negative usually, but the param passed here is positive.
+        payload = {
+            'orderNumber': self.source_transaction_id.reference,
+            'amount': str(abs(amount_to_refund or self.amount)),
+            'type': '2', # 2 = Refund
+            'key': self.provider_id.tilopay_api_key,
+        }
+        _logger.info("TiloPay: Sending refund request for transaction %s: %s", self.reference, payload)
+        response_data = self.provider_id._tilopay_make_request(url, payload=payload)
+        _logger.info("TiloPay: Refund response for %s: %s", self.reference, response_data)
+        
+        # Process refund response
+        # Example response: {"code":1, "description":"Approved", ...}
+        if response_data.get('code') == 1:
+            self.provider_reference = response_data.get('tilopay-transaction') or response_data.get('tpt')
+            self._handle_feedback_data('tilopay', response_data)
+        else:
+            error_msg = response_data.get('description', 'Unknown error')
+            _logger.error("TiloPay: Refund failed for %s: %s", self.reference, error_msg)
+            raise ValidationError(_("TiloPay refund failed: %s") % error_msg)
 

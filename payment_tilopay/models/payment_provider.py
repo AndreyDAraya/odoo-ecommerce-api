@@ -14,6 +14,13 @@ class PaymentProvider(models.Model):
     code = fields.Selection(
         selection_add=[('tilopay', 'TiloPay')], ondelete={'tilopay': 'set default'}
     )
+    
+    # Feature flags
+    support_refund = fields.Selection(
+        selection_add=[('partial', 'Partial Refunds')]
+    )
+    support_manual_capture = fields.Boolean(default=True)
+    
     tilopay_api_user = fields.Char(
         string="API User", required_if_provider='tilopay', groups='base.group_system'
     )
@@ -24,6 +31,23 @@ class PaymentProvider(models.Model):
         string="API Key", required_if_provider='tilopay', groups='base.group_system'
     )
 
+    # === ACTION METHODS === #
+
+    @api.model
+    def _get_compatible_providers(self, *args, is_validation=False, **kwargs):
+        """ Override of payment to exclude TiloPay from validation flows. """
+        providers = super()._get_compatible_providers(*args, is_validation=is_validation, **kwargs)
+        if is_validation:
+            providers = providers.filtered(lambda p: p.code != 'tilopay')
+        return providers
+
+    def _get_supported_currencies(self):
+        """ Override of payment to return the supported currencies. """
+        supported_currencies = super()._get_supported_currencies()
+        if self.code == 'tilopay':
+            supported_currencies = supported_currencies.filtered(lambda c: c.name in ['CRC', 'USD'])
+        return supported_currencies
+    
     def _tilopay_get_api_url(self):
         """ Return the base API URL for TiloPay. """
         self.ensure_one()
