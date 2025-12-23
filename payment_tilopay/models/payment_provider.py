@@ -15,6 +15,43 @@ class PaymentProvider(models.Model):
         selection_add=[('tilopay', 'TiloPay')], ondelete={'tilopay': 'set default'}
     )
     
+    @api.model_create_multi
+    def create(self, vals_list):
+        providers = super().create(vals_list)
+        for provider in providers:
+            if provider.code == 'tilopay':
+                provider._setup_payment_method('tilopay')
+        return providers
+
+    def action_tilopay_repair_accounting(self):
+        """ Ensure the account.payment.method and journal lines exist. """
+        self.ensure_one()
+        if self.code != 'tilopay':
+            return
+            
+        # 1. Force creation of account.payment.method
+        self._setup_payment_method('tilopay')
+        
+        # 2. Link to journal and create payment method line
+        if not self.journal_id:
+            # Fallback to any bank journal if none set
+            self.journal_id = self.env['account.journal'].search([
+                ('type', '=', 'bank'),
+                ('company_id', '=', self.company_id.id)
+            ], limit=1)
+            
+        if self.journal_id:
+            self._ensure_payment_method_line()
+            return {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': _("Success"),
+                    'message': _("TiloPay accounting setup has been repaired. Please verify the Bank Journal."),
+                    'type': 'success',
+                }
+            }
+
     # Feature flags
     support_refund = fields.Selection(
         selection_add=[('partial', 'Partial Refunds')]

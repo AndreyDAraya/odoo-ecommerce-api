@@ -28,6 +28,26 @@ Para que el sistema se comunique con TiloPay, debes ingresar tus llaves de API:
    - **API Key**: Llave de API única para el comercio.
 4. En la parte superior, cambia el estado a **Prueba** (para testing) o **Habilitado** (para producción).
 
+### 2.3 Configuración Contable (CRÍTICO)
+
+Para que Odoo pueda crear el registro de pago y confirmar la factura automáticamente, debe existir un enlace entre TiloPay y tu Diario de Banco.
+
+**Solución Rápida (Recomendado):**
+
+1. En la misma pantalla de configuración de **TiloPay**, ve a la pestaña **Configuración**.
+2. Asegúrate de que haya un **Diario (Journal)** seleccionado (normalmente es "Banco").
+3. Regresa a la pestaña **Credenciales**.
+4. Verás un panel informativo azul. Haz clic en el botón **"Reparar Configuración Contable"**.
+5. ¡Listo! El sistema configurará automáticamente los enlaces necesarios.
+
+**Solución Manual (Alternativa):**
+Si el botón de reparación no soluciona el problema:
+
+1. Ve a **Contabilidad > Configuración > Diarios**.
+2. Entra en tu diario de Banco.
+3. En la pestaña **Pagos entrantes**, haz clic en **"Agregar una línea"**.
+4. Busca y selecciona **TiloPay**. Esto permitirá que Odoo asocie los cobros de TiloPay con tu cuenta bancaria.
+
 ---
 
 ## 3. Experiencia del Cliente

@@ -12,6 +12,21 @@
                     <field name="tilopay_api_key" required="code == 'tilopay' and state != 'disabled'"/>
                 </group>
             </group>
+            <xpath expr="//group[@name='provider_credentials']" position="after">
+                <group name="tilopay_repair" invisible="code != 'tilopay'">
+                    <div class="alert alert-info" role="alert" colspan="2">
+                        <p class="mb-2">
+                            <i class="fa fa-info-circle me-1"/>
+                            <strong>Configuración Contable:</strong> Si experimentas el error 
+                            <em>"Defina una línea de método de pago"</em> al procesar pagos, haz clic en el botón de abajo para repararlo automáticamente.
+                        </p>
+                        <button name="action_tilopay_repair_accounting" 
+                                string="Reparar Configuración Contable" 
+                                type="object" 
+                                class="btn btn-primary"/>
+                    </div>
+                </group>
+            </xpath>
         </field>
     </record>
 </odoo>
