@@ -570,7 +570,7 @@ export class DexDashboard extends Component {
         if (typeof val !== 'number') return '0.00';
         return val.toLocaleString('en-US', { 
             minimumFractionDigits: minDecimals, 
-            maximumFractionDigits: maxDecimals 
+            maximumFractionDigits: Math.max(minDecimals, maxDecimals)
         });
     }
 }
