@@ -60,7 +60,6 @@
         'web.assets_frontend': [
             # DEX Dashboard Libraries
             'ada_dex_semilla/static/lib/ethers.js',
-            'ada_dex_semilla/static/lib/walletconnect-provider.js',
 
             # DEX Dashboard App
             'ada_dex_semilla/static/src/scss/dex_dashboard.scss',

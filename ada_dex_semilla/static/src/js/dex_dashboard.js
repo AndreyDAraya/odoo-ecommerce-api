@@ -6,6 +6,8 @@ import { rpc } from "@web/core/network/rpc";
 
 export class DexDashboard extends Component {
     setup() {
+        this.wcProvider = null;
+        this.wcModal = null;
         this.state = useState({
             isConnected: false,
             chainId: null,
@@ -188,36 +190,104 @@ export class DexDashboard extends Component {
     }
 
     async _connectToWalletConnect() {
+        if (this._wcInitializing) return;
+        this._wcInitializing = true;
+        
         try {
             this.state.error = null;
-            const WalletConnectProvider = window["@walletconnect/ethereum-provider"];
             
-            if (!WalletConnectProvider) {
-                throw new Error("Librería WalletConnect no cargada. Por favor recarga la página.");
+            // 1. Module Loading Check
+            let WalletConnectProvider = window.EthereumProviderGlobal || window["@walletconnect/ethereum-provider"];
+            let WalletConnectModal = window.WalletConnectModal;
+
+            if (!WalletConnectProvider || !WalletConnectModal) {
+                for (let i = 0; i < 20; i++) {
+                    await new Promise(r => setTimeout(r, 100));
+                    WalletConnectProvider = window.EthereumProviderGlobal || window["@walletconnect/ethereum-provider"];
+                    WalletConnectModal = window.WalletConnectModal;
+                    if (WalletConnectProvider && WalletConnectModal) break;
+                }
+            }
+            
+            if (!WalletConnectProvider || !WalletConnectModal) {
+                this._wcInitializing = false;
+                throw new Error("Librerías WalletConnect no cargadas. Espera y reintenta.");
             }
 
-            const provider = await WalletConnectProvider.EthereumProvider.init({
-                projectId: '4de303dbbf5c8cc5bc79470d73eb2950', // REPLACEME: Use a valid Project ID from https://cloud.walletconnect.com/
-                chains: [this.config.chainId],
-                showQrModal: true,
-                methods: ["eth_sendTransaction", "eth_signTransaction", "eth_personal_sign", "eth_signTypedData", "eth_signTypedData_v4"],
-                events: ["chainChanged", "accountsChanged"],
-                metadata: {
-                    name: "Semilla DEX",
-                    description: "Semilla Token Exchange Dashboard",
-                    url: window.location.origin,
-                    icons: [window.location.origin + "/ada_dex_semilla/static/lib/SEM.png"],
-                },
-            });
+            // 2. Aggressive Storage Purge (Fixes Relay Decryption errors)
+            // If we are not connected, clear all stale WC state from localStorage
+            if (!this.wcProvider || !this.wcProvider.connected) {
+                Object.keys(localStorage).forEach(key => {
+                    if (key.startsWith('wc@2') || key.startsWith('walletconnect')) {
+                        localStorage.removeItem(key);
+                    }
+                });
+                this.wcProvider = null; 
+            }
 
-            // Trigger connection
-            await provider.connect();
+            // 3. Singleton Initialization
+            if (!this.wcProvider) {
+                const EthereumProviderClass = WalletConnectProvider.EthereumProvider || WalletConnectProvider;
+
+                this.wcModal = new WalletConnectModal({
+                    projectId: '4de303dbbf5c8cc5bc79470d73eb2950',
+                    chains: [`eip155:${this.config.chainId}`],
+                    themeMode: 'dark',
+                });
+
+                this.wcProvider = await EthereumProviderClass.init({
+                    projectId: '4de303dbbf5c8cc5bc79470d73eb2950',
+                    // Use a single chain in optionalChains for the highest success rate on mobile
+                    optionalChains: [this.config.chainId],
+                    showQrModal: false, 
+                    methods: ["eth_sendTransaction", "personal_sign", "eth_signTypedData_v4"],
+                    events: ["chainChanged", "accountsChanged", "disconnect"],
+                    metadata: {
+                        name: "Semilla DEX",
+                        description: "Semilla Token Exchange",
+                        url: window.location.origin,
+                        icons: [window.location.origin + "/favicon.ico"],
+                    },
+                    logger: 'error',
+                });
+
+                // Wire events
+                this.wcProvider.on("display_uri", (uri) => {
+                    this.wcModal.openModal({ uri });
+                });
+
+                this.wcProvider.on("connect", () => {
+                    this.wcModal.closeModal();
+                    this.state.isConnected = true;
+                });
+
+                this.wcProvider.on("disconnect", () => {
+                    this.wcModal.closeModal();
+                    this.state.isConnected = false;
+                    this.wcProvider = null;
+                });
+            }
+
+            // 4. Connection Trigger
+            try {
+                await this.wcProvider.connect();
+            } catch (connErr) {
+                // If it fails with relay errors, nuke and suggest re-click
+                if (connErr.message?.includes("No matching key") || connErr.message?.includes("expired")) {
+                    this.wcProvider = null;
+                    Object.keys(localStorage).forEach(k => (k.startsWith('wc@2') && localStorage.removeItem(k)));
+                    throw new Error("Error de red. Por favor intenta de nuevo.");
+                }
+                throw connErr;
+            }
             
-            // Integrate with existing provider logic
-            await this._connectToProvider(provider);
+            await this._connectToProvider(this.wcProvider);
 
         } catch (e) {
-            this.handleError(e, "Error WalletConnect");
+            console.error("WalletConnect Error:", e);
+            if (e.code !== 4001) this.handleError(e, "Error WalletConnect");
+        } finally {
+            this._wcInitializing = false;
         }
     }
 
@@ -229,30 +299,51 @@ export class DexDashboard extends Component {
             const safeProvider = { 
                 request: (...args) => rawProvider.request(...args)
             };
-            
+
             const accounts = await safeProvider.request({ method: 'eth_requestAccounts' });
-            
+
             // Use "any" network to prevent naive network detection errors
-            this.provider = new ethers.providers.Web3Provider(safeProvider, "any");
-            
+            this.provider = new ethers.providers.Web3Provider(rawProvider, "any");
+
             // Chain Check
             const chainIdHex = await safeProvider.request({ method: 'eth_chainId' });
-            const currentChainId = parseInt(chainIdHex, 16);
-            
+            const currentChainId = typeof chainIdHex === 'string' ? parseInt(chainIdHex, 16) : chainIdHex;
+
             if (currentChainId !== this.config.chainId) {
                  try {
+                    // Optimized chain switch for WalletConnect/Mobile compatibility
                     await safeProvider.request({
                         method: 'wallet_switchEthereumChain',
                         params: [{ chainId: ethers.utils.hexValue(this.config.chainId) }],
                     });
                 } catch (switchError) {
-                    throw new Error(`Please switch to ${this.config.chainName}`);
+                    // 4902: Chain not found in wallet, try to add it
+                    if (switchError.code === 4902 || switchError.message?.includes('4902')) {
+                        try {
+                            await safeProvider.request({
+                                method: 'wallet_addEthereumChain',
+                                params: [{
+                                    chainId: ethers.utils.hexValue(this.config.chainId),
+                                    chainName: this.config.chainName,
+                                    rpcUrls: [this.config.rpcUrl],
+                                    nativeCurrency: { name: 'AVAX', symbol: 'AVAX', decimals: 18 },
+                                    blockExplorerUrls: [this.config.blockExplorer]
+                                }],
+                            });
+                        } catch (addError) {
+                            if (currentChainId !== this.config.chainId) {
+                                throw new Error(`Por favor cambia tu billetera a ${this.config.chainName}`);
+                            }
+                        }
+                    } else if (currentChainId !== this.config.chainId) {
+                        throw new Error(`Por favor cambia tu billetera a ${this.config.chainName}`);
+                    }
                 }
             }
 
             this.signer = this.provider.getSigner();
             this.state.account = accounts[0];
-            
+
             const network = await this.provider.getNetwork();
             this.state.chainId = network.chainId;
             this.state.isConnected = true;
@@ -265,28 +356,92 @@ export class DexDashboard extends Component {
 
             await this.fetchData();
 
-            // Account changes listener (Manual on rawProvider if supported)
+            // Event listeners
             if (rawProvider.on) {
-                // Remove old listeners if any? Difficult to manage anonymous functions.
-                // Just add new one for now.
                 rawProvider.on('accountsChanged', (accs) => {
-                    if(accs.length > 0) {
+                    if(accs && accs.length > 0) {
                          this.state.account = accs[0];
                          this.fetchData();
                     } else {
                         this.state.isConnected = false;
                     }
                 });
+                
+                rawProvider.on('chainChanged', (newId) => {
+                    const cid = typeof newId === 'string' ? parseInt(newId, 16) : newId;
+                    this.state.chainId = cid;
+                    if (cid === this.config.chainId) {
+                        this.fetchData();
+                    }
+                });
             }
 
         } catch (e) {
+            console.error("Provider Connection Error:", e);
+            // Don't show modal for user rejections or expected cancellations
+            if (e.code === 4001 || e.message?.toLowerCase().includes('user rejected')) return;
             this.handleError(e, "Error de Conexión");
         }
     }
     
-    disconnect() {
-        this.state.isConnected = false;
-        this.state.account = null;
+    async disconnect() {
+        try {
+            // 1. Terminate WalletConnect session if active
+            if (this.wcProvider && this.wcProvider.connected) {
+                await this.wcProvider.disconnect().catch(() => {});
+            }
+        } catch (e) {
+            console.error("Error during manual disconnect:", e);
+        }
+
+        // 2. Clear instances
+        this.wcProvider = null;
+        this.provider = null;
+        this.signer = null;
+        this.contract = null;
+
+        // 3. Reset Full State
+        Object.assign(this.state, {
+            isConnected: false,
+            chainId: null,
+            account: null,
+            isLoading: false,
+            error: null,
+            
+            // Stats Reset
+            userBalance: 0,
+            kycStatus: false,
+            balanceAvax: 0,
+            balanceUSDC: 0,
+            balanceUSDT: 0,
+            
+            // Buy State Reset
+            buyAmount: '',
+            isBuying: false,
+            isApproving: false,
+            needsApproval: false,
+            transactions: [],
+            
+            // Rewards Reset
+            rewards: {
+                AVAX: 0,
+                USDC: 0,
+                USDT: 0
+            },
+            isClaiming: false,
+            
+            // Modal/UI Clean-ups
+            showConnectModal: false,
+            showErrorModal: false,
+            showTxModal: false
+        });
+        
+        // Final LocalStorage cleanup for WalletConnect
+        Object.keys(localStorage).forEach(key => {
+            if (key.startsWith('wc@2') || key.startsWith('walletconnect')) {
+                localStorage.removeItem(key);
+            }
+        });
     }
 
     async fetchRewards() {

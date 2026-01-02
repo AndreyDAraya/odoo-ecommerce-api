@@ -59,7 +59,8 @@
                             <div class="d-none d-md-flex align-items-center bg-black-25 px-3 py-2 rounded-pill border">
                                 <div class="bg-success rounded-circle me-2" style="width: 8px; height: 8px; box-shadow: 0 0 8px var(--bs-success);"></div>
                                 <span class="font-monospace small text-white-50">
-                                    <t t-esc="state.account.substring(0,6) + '...' + state.account.substring(38)"/>
+                                    <t t-if="state.account" t-esc="state.account.substring(0,6) + '...' + state.account.substring(38)"/>
+                                    <t t-else="">Conectando...</t>
                                 </span>
                             </div>
                             <button class="btn btn-outline-danger btn-sm px-3" t-on-click="disconnect">
@@ -116,7 +117,8 @@
                                         <span class="text-muted small uppercase tracking-wider">Contrato</span>
                                         <div class="d-flex align-items-center bg-black-25 px-2 py-1 rounded border">
                                              <span class="font-monospace small me-2 text-white-50">
-                                                 <t t-esc="config.contractAddress.substring(0,6) + '...' + config.contractAddress.substring(38)"/>
+                                                 <t t-if="config.contractAddress" t-esc="config.contractAddress.substring(0,6) + '...' + config.contractAddress.substring(38)"/>
+                                                 <t t-else="">Cargando...</t>
                                              </span>
                                              <button class="btn btn-link p-0 text-muted" 
                                                      t-on-click="() => copyAddress(config.contractAddress)"
@@ -439,7 +441,9 @@
                                                                   <span t-if="tx.transaction_type === 'buy'" class="fw-bold">Compra Directa</span>
                                                                   <span t-elif="tx.transaction_type === 'mint'" class="fw-bold">Emisión (Mint)</span>
                                                                   <span t-else="" class="fw-bold">Reclamo Reward</span>
-                                                                  <small class="text-muted font-monospace" style="font-size: 0.65rem;"><t t-esc="tx.tx_hash.substring(0,10)+'...'"/></small>
+                                                                  <small class="text-muted font-monospace" style="font-size: 0.65rem;">
+                                                                      <t t-if="tx.tx_hash" t-esc="tx.tx_hash.substring(0,10)+'...'"/>
+                                                                  </small>
                                                               </div>
                                                           </div>
                                                       </td>
