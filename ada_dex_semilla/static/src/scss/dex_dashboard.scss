@@ -1,0 +1,234 @@
+/** @odoo-module **/
+
+// Color Palette & Design Tokens
+:root {
+    --dex-glass-bg: rgba(255, 255, 255, 0.12);
+    --dex-glass-border: rgba(255, 255, 255, 0.2);
+    --dex-glass-blur: blur(12px);
+    --dex-text-primary: #ffffff;
+    --dex-text-secondary: rgba(255, 255, 255, 0.75);
+    --dex-accent-color: #72a1bc; // Lightened accent for better contrast
+    --dex-accent-shadow: rgba(114, 161, 188, 0.3);
+}
+
+.ada-dex-dashboard {
+  // Glassmorphism Card Style
+  .card {
+    background: var(--dex-glass-bg);
+    backdrop-filter: var(--dex-glass-blur);
+    -webkit-backdrop-filter: var(--dex-glass-blur);
+    border: 1px solid var(--dex-glass-border);
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: var(--dex-text-primary);
+
+    .card-header,
+    .card-footer {
+      background: transparent;
+      border-color: var(--dex-glass-border);
+      color: var(--dex-text-primary);
+    }
+
+    .card-body {
+      color: var(--dex-text-primary);
+    }
+
+    &:hover {
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  // Text & Headers
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .h1,
+  .h2,
+  .h3,
+  .h4,
+  .h5,
+  .h6 {
+    color: var(--dex-text-primary);
+  }
+
+  .text-muted {
+    color: var(--dex-text-secondary) !important;
+  }
+
+  // Custom Backgrounds for inner elements
+  .bg-light {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: var(--dex-text-primary) !important;
+  }
+
+  .border {
+    border-color: var(--dex-glass-border) !important;
+  }
+
+  // Tab Navigation
+  .nav-tabs {
+    border-bottom-color: var(--dex-glass-border);
+    .nav-link {
+      color: var(--dex-text-secondary);
+      border: none;
+      border-bottom: 2px solid transparent;
+      &:hover {
+        color: var(--dex-text-primary);
+        background: transparent;
+      }
+      &.active {
+        color: var(--dex-text-primary);
+        background: transparent;
+        border-bottom-color: var(--dex-accent-color);
+      }
+    }
+  }
+
+  // Inputs
+  .form-control,
+  .form-select {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-color: var(--dex-glass-border);
+    color: var(--dex-text-primary);
+    border-radius: 8px;
+
+    &:focus {
+      background-color: rgba(0, 0, 0, 0.3);
+      border-color: var(--dex-accent-color);
+      box-shadow: none;
+      color: var(--dex-text-primary);
+    }
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  .input-group-text {
+    background-color: rgba(0, 0, 0, 0.25);
+    border-color: var(--dex-glass-border);
+    color: var(--dex-text-secondary);
+  }
+
+    // Toggle Switch Styling
+    .d-flex.bg-light.rounded.p-1.mb-4.border {
+        background-color: rgba(0, 0, 0, 0.2) !important;
+        
+        .btn {
+            &.bg-transparent {
+                color: rgba(255, 255, 255, 0.5) !important;
+                &:hover {
+                    background-color: rgba(255, 255, 255, 0.05) !important;
+                    color: #ffffff !important;
+                }
+            }
+            &.btn-danger, &.btn-success {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            }
+        }
+    }
+
+  // Buttons
+    .btn-primary {
+        background-color: var(--dex-accent-color);
+        border-color: var(--dex-accent-color);
+        border-radius: 8px;
+        font-weight: 600;
+        color: #ffffff;
+        
+        &:hover:not(:disabled) {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        &:disabled {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            border-color: var(--dex-glass-border) !important;
+            color: rgba(255, 255, 255, 0.3) !important;
+            cursor: not-allowed;
+        }
+    }
+
+  .btn-outline-danger {
+    border-radius: 8px;
+  }
+
+  // Badges
+  .badge {
+    &.bg-light {
+      background-color: rgba(255, 255, 255, 0.1) !important;
+      color: var(--dex-text-primary) !important;
+      border: 1px solid var(--dex-glass-border) !important;
+    }
+  }
+
+  // Tables
+  .table {
+    color: var(--dex-text-primary);
+    thead.table-light {
+      background: transparent;
+      th {
+        background-color: rgba(0, 0, 0, 0.1);
+        border-bottom-color: var(--dex-glass-border);
+        color: var(--dex-text-secondary);
+      }
+    }
+    tr {
+      border-bottom-color: var(--dex-glass-border);
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.02) !important;
+      }
+    }
+    td {
+      border-bottom-color: var(--dex-glass-border);
+    }
+  }
+
+    // Modals
+    .modal-content {
+        background: rgba(20, 20, 20, 0.98); // Slightly darker for better isolation
+        backdrop-filter: blur(25px);
+        border: 1px solid var(--dex-glass-border);
+        border-radius: 20px;
+        color: var(--dex-text-primary);
+
+        .modal-header {
+            border-bottom: 1px solid var(--dex-glass-border);
+            .modal-title {
+                color: var(--dex-text-primary) !important;
+            }
+        }
+
+        .modal-body {
+            color: var(--dex-text-primary) !important;
+            .text-muted {
+                color: rgba(255, 255, 255, 0.6) !important;
+            }
+        }
+
+        .btn-outline-light {
+            border-color: rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.03);
+            color: #ffffff !important;
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.1);
+                border-color: #ffffff;
+            }
+            .fw-bold {
+                color: #ffffff !important;
+            }
+        }
+    }
+
+  // Transitions
+  .transition-all {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .cursor-pointer {
+    cursor: pointer;
+  }
+}

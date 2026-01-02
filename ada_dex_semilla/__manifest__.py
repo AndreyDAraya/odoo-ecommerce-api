@@ -61,6 +61,7 @@
             
             
             # DEX Dashboard App
+            'ada_dex_semilla/static/src/scss/dex_dashboard.scss',
             'ada_dex_semilla/static/src/xml/dex_dashboard.xml',
             'ada_dex_semilla/static/src/js/dex_dashboard.js',
         ],

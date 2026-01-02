@@ -13,10 +13,10 @@
             
                  <!-- OWL Component Mount Point -->
                 <owl-component name="ada_dex_semilla.DexDashboard">
-                    <div class="d-flex align-items-center justify-content-center min-vh-100 bg-light">
+                    <div class="d-flex align-items-center justify-content-center min-vh-100 bg-transparent">
                         <div class="text-center">
                             <div class="spinner-border text-primary mb-3" role="status"></div>
-                            <p class="text-muted">Loading DEX Interface...</p>
+                            <p class="text-white-50">Loading DEX Interface...</p>
                         </div>
                     </div>
                 </owl-component>
@@ -53,9 +53,9 @@
                                     </p>
                                 </div>
 
-                                <div class="bg-light rounded p-3 mb-4 border">
+                                <div class="bg-dark-subtle rounded p-3 mb-4 border">
                                     <i class="fa fa-user-circle text-primary me-2"/>
-                                    <span class="font-monospace text-dark small" t-out="target_address"/>
+                                    <span class="font-monospace text-white small" t-out="target_address"/>
                                 </div>
                                 
                                 <div class="alert alert-info border-0 shadow-sm mb-4">
@@ -132,7 +132,7 @@
                                         <i class="fa fa-bolt me-2"/> Conectar Owner
                                     </button>
                                      <div id="wallet-address-container" class="mt-3 d-none">
-                                        <span class="badge rounded-pill bg-light border text-secondary font-monospace p-2">
+                                        <span class="badge rounded-pill bg-dark border text-white-50 font-monospace p-2">
                                             <i class="fa fa-circle text-success me-1" style="font-size: 8px;"></i>
                                             <span id="wallet-address-display"></span>
                                         </span>
