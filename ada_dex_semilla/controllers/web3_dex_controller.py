@@ -1,7 +1,14 @@
-# -*- coding: utf-8 -*-
 from odoo import http
 from odoo.http import request
+from odoo.addons.portal.controllers.portal import CustomerPortal
 import json
+
+class DexCustomerPortal(CustomerPortal):
+    
+    def _prepare_home_portal_values(self, counters):
+        values = super()._prepare_home_portal_values(counters)
+        # We don't have a counter for DEX yet, but we follow the KYC pattern
+        return values
 
 class Web3DexController(http.Controller):
 
@@ -10,6 +17,7 @@ class Web3DexController(http.Controller):
         """Render the DEX dashboard."""
         return request.render('ada_dex_semilla.web3_dex_dashboard_template', {
             'user': request.env.user,
+            'page_name': 'dex_dashboard',
         })
     
     @http.route('/my/dex/config', type='json', auth='user')

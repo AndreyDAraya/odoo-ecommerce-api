@@ -174,6 +174,8 @@ export class DexDashboard extends Component {
             }
         } else if (walletType === 'safepal') {
             providerObj = window.safepalProvider || findProvider(p => p.isSafePal) || window.ethereum;
+        } else if (walletType === 'walletconnect') {
+            return this._connectToWalletConnect();
         } else {
             providerObj = window.ethereum;
         }
@@ -183,6 +185,40 @@ export class DexDashboard extends Component {
         }
         
         await this._connectToProvider(providerObj);
+    }
+
+    async _connectToWalletConnect() {
+        try {
+            this.state.error = null;
+            const WalletConnectProvider = window["@walletconnect/ethereum-provider"];
+            
+            if (!WalletConnectProvider) {
+                throw new Error("Librería WalletConnect no cargada. Por favor recarga la página.");
+            }
+
+            const provider = await WalletConnectProvider.EthereumProvider.init({
+                projectId: '4de303dbbf5c8cc5bc79470d73eb2950', // REPLACEME: Use a valid Project ID from https://cloud.walletconnect.com/
+                chains: [this.config.chainId],
+                showQrModal: true,
+                methods: ["eth_sendTransaction", "eth_signTransaction", "eth_personal_sign", "eth_signTypedData", "eth_signTypedData_v4"],
+                events: ["chainChanged", "accountsChanged"],
+                metadata: {
+                    name: "Semilla DEX",
+                    description: "Semilla Token Exchange Dashboard",
+                    url: window.location.origin,
+                    icons: [window.location.origin + "/ada_dex_semilla/static/lib/SEM.png"],
+                },
+            });
+
+            // Trigger connection
+            await provider.connect();
+            
+            // Integrate with existing provider logic
+            await this._connectToProvider(provider);
+
+        } catch (e) {
+            this.handleError(e, "Error WalletConnect");
+        }
     }
 
     async _connectToProvider(rawProvider) {

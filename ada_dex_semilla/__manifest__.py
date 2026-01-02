@@ -28,6 +28,7 @@
         'mail',  # For chatter functionality
         'account',  # For accounting integration
         'website', # Required for frontend and html_editor assets
+        'portal', # Required for portal home inheritance
     ],
     'external_dependencies': {
         'python': [
@@ -52,14 +53,15 @@
         'views/dex_kyc_views.xml',
         'views/ada_dex_semilla_menus.xml',
         'views/web3_dex_templates.xml',
+        'views/dex_portal_templates.xml',
     ],
     'demo': [],
     'assets': {
         'web.assets_frontend': [
             # DEX Dashboard Libraries
             'ada_dex_semilla/static/lib/ethers.js',
-            
-            
+            'ada_dex_semilla/static/lib/walletconnect-provider.js',
+
             # DEX Dashboard App
             'ada_dex_semilla/static/src/scss/dex_dashboard.scss',
             'ada_dex_semilla/static/src/xml/dex_dashboard.xml',
