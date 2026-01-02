@@ -32,7 +32,6 @@ export class DexDashboard extends Component {
             isBuying: false,
             isApproving: false,
             needsApproval: false,
-            needsApproval: false,
             txHash: null,
             transactions: [],
             

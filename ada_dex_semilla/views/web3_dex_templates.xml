@@ -7,20 +7,44 @@
             <t t-set="title">Semilla DEX</t>
             
             <div class="container py-5">
-                <!-- Assets -->
-                <script type="text/javascript" src="/ada_dex_semilla/static/lib/ethers.js"></script>
+                <!-- Protect against CustomElement registration conflicts (e.g. Phosphor Icons) -->
+                <script type="text/javascript">
+                    (function() {
+                        const _define = window.customElements.define;
+                        window.customElements.define = function(name, cl, options) {
+                            if (!window.customElements.get(name)) {
+                                _define.call(window.customElements, name, cl, options);
+                            } else {
+                                console.warn("DEX: Custom element already defined, skipping:", name);
+                            }
+                        };
+                    })();
+                </script>
+
+                <!-- Load Heavy Web3 Libraries only for this page -->
+                <t t-call-assets="ada_dex_semilla.assets_libs" t-js="true"/>
                 
-                <!-- WalletConnect Modal (ESM) -->
+                <script type="text/javascript">
+                    // Map the UMD bundle global to what our app expects
+                    // This runs after the assets bundle is loaded
+                    (function() {
+                        const check = () => {
+                            if (window["@walletconnect/ethereum-provider"]) {
+                                window.EthereumProviderGlobal = window["@walletconnect/ethereum-provider"];
+                                console.log("WalletConnect Provider Loaded Locally");
+                            } else if (window.ethers) {
+                                // If ethers is here but WC isn't yet, keep waiting
+                                setTimeout(check, 100);
+                            }
+                        };
+                        check();
+                    })();
+                </script>
+
+                <!-- WalletConnect Modal (ESM from CDN) -->
                 <script type="module">
                     import { WalletConnectModal } from "https://unpkg.com/@walletconnect/modal?module";
                     window.WalletConnectModal = WalletConnectModal;
-                </script>
-
-                <!-- WalletConnect Ethereum Provider (UMD + Fallback) -->
-                <script type="text/javascript" src="https://unpkg.com/@walletconnect/ethereum-provider/dist/index.umd.js"></script>
-                <script type="text/javascript">
-                    // Ensure the UMD global is also accessible via a standard name
-                    window.EthereumProviderGlobal = window["@walletconnect/ethereum-provider"];
                 </script>
                 <!-- Removed custom CSS links to use Odoo theme -->
             

@@ -58,13 +58,15 @@
     'demo': [],
     'assets': {
         'web.assets_frontend': [
-            # DEX Dashboard Libraries
-            'ada_dex_semilla/static/lib/ethers.js',
-
-            # DEX Dashboard App
+            # DEX Dashboard App (Styles, Templates, Logic)
             'ada_dex_semilla/static/src/scss/dex_dashboard.scss',
             'ada_dex_semilla/static/src/xml/dex_dashboard.xml',
             'ada_dex_semilla/static/src/js/dex_dashboard.js',
+        ],
+        'ada_dex_semilla.assets_libs': [
+            # Heavy libraries loaded only on DEX page
+            'ada_dex_semilla/static/lib/ethers.js',
+            'ada_dex_semilla/static/lib/walletconnect-provider.js',
         ],
     },
 
