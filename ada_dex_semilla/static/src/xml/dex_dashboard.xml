@@ -79,7 +79,7 @@
                                      <img src="/ada_dex_semilla/static/lib/avax.svg" height="28" class="me-2"/>
                                      <h5 class="m-0 fw-bold">Red Avalanche</h5>
                                  </div>
-                                 <span class="fw-bold h4 m-0 text-primary" t-esc="formatCurrency(state.avaxPrice)"/>
+                                 <span class="fw-bold h4 m-0 " t-esc="formatCurrency(state.avaxPrice)"/>
                              </div>
 
                              <div class="card border-0 shadow-sm">
@@ -94,7 +94,7 @@
                                     </div>
                                     <div class="d-flex justify-content-between pt-2 border-top border-white-10">
                                          <span class="text-muted">Mint disponible</span>
-                                         <span class="badge bg-primary-subtle text-primary border-0" t-esc="formatNumber(state.mintAvailability)"/>
+                                         <span class="badge bg-primary-subtle  border-0" t-esc="formatNumber(state.mintAvailability)"/>
                                     </div>
                                 </div>
                             </div>
@@ -107,7 +107,7 @@
                                      <img src="/ada_dex_semilla/static/lib/SEM.png" height="28" class="me-2"/>
                                      <h5 class="m-0 fw-bold">Token Semilla</h5>
                                  </div>
-                                 <span class="fw-bold h4 m-0 text-primary" t-esc="formatCurrency(state.semPrice)"/>
+                                 <span class="fw-bold h4 m-0 " t-esc="formatCurrency(state.semPrice)"/>
                              </div>
                             
                             <div class="card border-0 shadow-sm">
@@ -262,7 +262,7 @@
                                                </span>
                                          </div>
                                          <div class="d-flex justify-content-end mt-2">
-                                             <button class="btn btn-link btn-sm text-primary p-0 fw-bold text-decoration-none" t-on-click="setMaxAmount">
+                                             <button class="btn btn-link btn-sm p-0 fw-bold text-decoration-none" t-on-click="setMaxAmount">
                                                  USAR MÁXIMO
                                              </button>
                                          </div>
@@ -273,8 +273,8 @@
                                          <div class="bg-primary-subtle border-primary-subtle p-4 rounded-4 mb-4 border animate__animated animate__fadeIn">
                                              <div class="d-flex justify-content-between align-items-center">
                                                 <div>
-                                                    <small class="text-primary uppercase tracking-wider d-block mb-1">Recibirás (Est.)</small>
-                                                    <h2 class="h1 m-0 fw-bold text-primary">
+                                                    <small class=" uppercase tracking-wider d-block mb-1">Recibirás (Est.)</small>
+                                                    <h2 class="h1 m-0 fw-bold ">
                                                         <t t-esc="formatNumber(estimatedSEM)"/> <span class="fs-4">SEM</span>
                                                     </h2>
                                                 </div>
@@ -293,7 +293,7 @@
                                                   </div>
                                                   <div class="d-flex justify-content-between align-items-center pt-2 border-top border-white-10 mt-2">
                                                       <span class="fw-bold text-white">Total a Pagar:</span>
-                                                      <h4 class="fw-bold m-0 text-primary">
+                                                      <h4 class="fw-bold m-0 ">
                                                            <t t-esc="formatNumber(totalPayable)"/> <t t-esc="state.buyMode === 'AVAX' ? 'AVAX' : state.selectedStablecoin"/>
                                                       </h4>
                                                   </div>
@@ -334,7 +334,7 @@
                                                  <h5 class="fw-bold mb-1">AVAX</h5>
                                                  <small class="text-muted d-block opacity-75 uppercase tracking-wider mb-3" style="font-size: 0.7rem;">Pendientes</small>
                                                  
-                                                 <h3 class="fw-bold mb-4 text-primary">
+                                                 <h3 class="fw-bold mb-4 ">
                                                      <t t-esc="formatNumber(state.rewards.AVAX || 0, 8)"/>
                                                  </h3>
                                                  
@@ -360,7 +360,7 @@
                                                  <h5 class="fw-bold mb-1">USDC</h5>
                                                  <small class="text-muted d-block opacity-75 uppercase tracking-wider mb-3" style="font-size: 0.7rem;">Pendientes</small>
                                                  
-                                                 <h3 class="fw-bold mb-4 text-primary">
+                                                 <h3 class="fw-bold mb-4 ">
                                                      <t t-esc="formatNumber(state.rewards.USDC || 0, 6)"/>
                                                  </h3>
                                                  
@@ -386,7 +386,7 @@
                                                  <h5 class="fw-bold mb-1">USDT</h5>
                                                  <small class="text-muted d-block opacity-75 uppercase tracking-wider mb-3" style="font-size: 0.7rem;">Pendientes</small>
                                                  
-                                                 <h3 class="fw-bold mb-4 text-primary">
+                                                 <h3 class="fw-bold mb-4 ">
                                                      <t t-esc="formatNumber(state.rewards.USDT || 0, 6)"/>
                                                  </h3>
                                                  
@@ -461,7 +461,7 @@
                                                           <span t-else="" class="badge bg-danger-subtle text-danger px-2 py-1">Fallido</span>
                                                       </td>
                                                       <td class="pe-4 text-end">
-                                                          <button class="btn btn-sm btn-link text-decoration-none text-primary fw-bold" 
+                                                          <button class="btn btn-sm btn-link text-decoration-none  fw-bold" 
                                                                   t-on-click="() => openTxModal(tx)">
                                                               VER <i class="fa fa-chevron-right ms-1 small"/>
                                                           </button>
@@ -572,7 +572,7 @@
                                       <span class="font-monospace text-break small me-2 text-white-50">
                                           <t t-esc="state.selectedTx.tx_hash"/>
                                       </span>
-                                      <button class="btn btn-link p-0 ms-auto text-primary" 
+                                      <button class="btn btn-link p-0 ms-auto " 
                                               t-on-click="() => copyAddress(state.selectedTx.tx_hash)"
                                               title="Copiar Hash">
                                           <i t-if="!state.copyFeedback" class="fa fa-copy"></i>
@@ -599,7 +599,7 @@
                                   <div class="col-6">
                                        <div class="p-3 bg-black-25 rounded-4 border border-white-10 h-100">
                                           <label class="text-muted small d-block mb-1 uppercase tracking-wider">Tipo</label>
-                                          <strong class="text-primary text-uppercase"><t t-esc="state.selectedTx.transaction_type === 'buy' ? 'Compra Directa' : (state.selectedTx.transaction_type === 'mint' ? 'Emisión' : 'Reclamo')"/></strong>
+                                          <strong class=" text-uppercase"><t t-esc="state.selectedTx.transaction_type === 'buy' ? 'Compra Directa' : (state.selectedTx.transaction_type === 'mint' ? 'Emisión' : 'Reclamo')"/></strong>
                                       </div>
                                   </div>
                                    <div class="col-6">
