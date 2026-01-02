@@ -227,28 +227,35 @@ export class DexDashboard extends Component {
             // 3. Singleton Initialization
             if (!this.wcProvider) {
                 const EthereumProviderClass = WalletConnectProvider.EthereumProvider || WalletConnectProvider;
+                const projectId = this.config.wcProjectId || '4de303dbbf5c8cc5bc79470d73eb2950';
 
                 this.wcModal = new WalletConnectModal({
-                    projectId: '4de303dbbf5c8cc5bc79470d73eb2950',
+                    projectId: projectId,
                     chains: [`eip155:${this.config.chainId}`],
                     themeMode: 'dark',
                 });
 
-                this.wcProvider = await EthereumProviderClass.init({
-                    projectId: '4de303dbbf5c8cc5bc79470d73eb2950',
-                    // Use a single chain in optionalChains for the highest success rate on mobile
-                    optionalChains: [this.config.chainId],
-                    showQrModal: false, 
-                    methods: ["eth_sendTransaction", "personal_sign", "eth_signTypedData_v4"],
-                    events: ["chainChanged", "accountsChanged", "disconnect"],
-                    metadata: {
-                        name: "Semilla DEX",
-                        description: "Semilla Token Exchange",
-                        url: window.location.origin,
-                        icons: [window.location.origin + "/favicon.ico"],
-                    },
-                    logger: 'error',
-                });
+                try {
+                    this.wcProvider = await EthereumProviderClass.init({
+                        projectId: projectId,
+                        optionalChains: [this.config.chainId],
+                        showQrModal: false, 
+                        methods: ["eth_sendTransaction", "personal_sign", "eth_signTypedData_v4"],
+                        events: ["chainChanged", "accountsChanged", "disconnect"],
+                        metadata: {
+                            name: "Semilla DEX",
+                            description: "Semilla Token Exchange",
+                            url: window.location.origin,
+                            icons: [window.location.origin + "/favicon.ico"],
+                        },
+                        logger: 'error',
+                    });
+                } catch (initErr) {
+                    if (initErr.message?.includes('3000') || initErr.message?.includes('Unauthorized')) {
+                        throw new Error(`Dominio no autorizado (${window.location.hostname}). Por favor agrega este dominio a la lista permitida en el dashboard de WalletConnect (Reown) para el ProjectID configurado.`);
+                    }
+                    throw initErr;
+                }
 
                 // Wire events
                 this.wcProvider.on("display_uri", (uri) => {

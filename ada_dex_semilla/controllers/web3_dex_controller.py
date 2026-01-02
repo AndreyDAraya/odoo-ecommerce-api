@@ -31,6 +31,8 @@ class Web3DexController(http.Controller):
         chain_name = params.get_param('web3.dex.chain_name', 'Avalanche Fuji Testnet')
         rpc_url = params.get_param('web3.dex.rpc_url', 'https://api.avax-test.network/ext/bc/C/rpc')
         block_explorer = params.get_param('web3.dex.block_explorer', 'https://testnet.snowtrace.io')
+        # WalletConnect Project ID config
+        wc_project_id = params.get_param('web3.dex.wc_project_id', '4de303dbbf5c8cc5bc79470d73eb2950')
         
         # Minimal ABI for the features we need
         abi = [
@@ -80,7 +82,8 @@ class Web3DexController(http.Controller):
             # For now keeping Mainnet addresses or maybe we should null them for Testnet?
             # Let's keep them hardcoded for now or make them configurable later if requested.
             'usdcAddress': "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
-            'usdtAddress': "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7"
+            'usdtAddress': "0x9702230A8Ea53601f5cD2dc00fDBc13d4dF4A8c7",
+            'wcProjectId': wc_project_id
         }
 
     @http.route('/my/dex/transaction/save', type='json', auth='user')
