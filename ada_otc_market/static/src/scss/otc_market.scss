@@ -1,0 +1,386 @@
+/* OTC Market Styles */
+
+:root {
+    --otc-primary: #6366f1;
+    --otc-secondary: #8b5cf6;
+    --otc-success: #10b981;
+    --otc-danger: #ef4444;
+    --otc-warning: #f59e0b;
+    --otc-buy: #10b981;
+    --otc-sell: #ef4444;
+    --otc-bg-dark: #0f172a;
+    --otc-bg-card: #1e293b;
+    --otc-border: #334155;
+    --otc-text: #f8fafc;
+    --otc-text-muted: #94a3b8;
+}
+
+.otc-container {
+    background: linear-gradient(135deg, var(--otc-bg-dark) 0%, #1a1a2e 100%);
+    min-height: 100vh;
+    color: var(--otc-text);
+}
+
+/* Header */
+.otc-header {
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--otc-border);
+    padding: 1rem 0;
+}
+
+.otc-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--otc-primary), var(--otc-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Cards */
+.otc-card {
+    background: var(--otc-bg-card);
+    border: 1px solid var(--otc-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.otc-card:hover {
+    border-color: var(--otc-primary);
+    box-shadow: 0 8px 32px rgba(99, 102, 241, 0.15);
+}
+
+.otc-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--otc-border);
+}
+
+.otc-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--otc-text);
+}
+
+/* Price Display */
+.otc-price-display {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.otc-price-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--otc-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.otc-price-value {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.otc-price-buy {
+    color: var(--otc-buy);
+}
+
+.otc-price-sell {
+    color: var(--otc-sell);
+}
+
+/* Order Book */
+.otc-orderbook {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.otc-orderbook::-webkit-scrollbar {
+    width: 6px;
+}
+
+.otc-orderbook::-webkit-scrollbar-track {
+    background: var(--otc-bg-dark);
+}
+
+.otc-orderbook::-webkit-scrollbar-thumb {
+    background: var(--otc-border);
+    border-radius: 3px;
+}
+
+.otc-order-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 100px;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    transition: background 0.2s;
+}
+
+.otc-order-row:hover {
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.otc-order-row.buy-order {
+    border-left: 3px solid var(--otc-buy);
+}
+
+.otc-order-row.sell-order {
+    border-left: 3px solid var(--otc-sell);
+}
+
+/* Badges */
+.otc-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.otc-badge-buy {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--otc-buy);
+}
+
+.otc-badge-sell {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--otc-sell);
+}
+
+.otc-badge-pending {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--otc-warning);
+}
+
+.otc-badge-completed {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--otc-success);
+}
+
+/* Forms */
+.otc-input {
+    background: var(--otc-bg-dark);
+    border: 1px solid var(--otc-border);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    color: var(--otc-text);
+    font-family: 'JetBrains Mono', monospace;
+    width: 100%;
+    transition: all 0.2s;
+}
+
+.otc-input:focus {
+    outline: none;
+    border-color: var(--otc-primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.otc-input::placeholder {
+    color: var(--otc-text-muted);
+}
+
+.otc-input-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--otc-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+/* Buttons */
+.otc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+}
+
+.otc-btn-primary {
+    background: linear-gradient(135deg, var(--otc-primary), var(--otc-secondary));
+    color: white;
+}
+
+.otc-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+}
+
+.otc-btn-buy {
+    background: linear-gradient(135deg, var(--otc-buy), #059669);
+    color: white;
+}
+
+.otc-btn-buy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+}
+
+.otc-btn-sell {
+    background: linear-gradient(135deg, var(--otc-sell), #dc2626);
+    color: white;
+}
+
+.otc-btn-sell:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4);
+}
+
+.otc-btn-outline {
+    background: transparent;
+    border: 1px solid var(--otc-border);
+    color: var(--otc-text);
+}
+
+.otc-btn-outline:hover {
+    border-color: var(--otc-primary);
+    background: rgba(99, 102, 241, 0.1);
+}
+
+/* Tabs */
+.otc-tabs {
+    display: flex;
+    gap: 0.5rem;
+    background: var(--otc-bg-dark);
+    padding: 0.25rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+.otc-tab {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    border: none;
+    color: var(--otc-text-muted);
+}
+
+.otc-tab:hover {
+    color: var(--otc-text);
+}
+
+.otc-tab.active {
+    background: var(--otc-primary);
+    color: white;
+}
+
+/* Wallet Connection */
+.otc-wallet {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--otc-bg-dark);
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--otc-border);
+}
+
+.otc-wallet-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--otc-success);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.otc-wallet-address {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.875rem;
+    color: var(--otc-text-muted);
+}
+
+/* Arbitrator Section */
+.otc-arbitrator {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 16px;
+    padding: 1.5rem;
+}
+
+.otc-arbitrator-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(99, 102, 241, 0.2);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    color: var(--otc-primary);
+    margin-bottom: 1rem;
+}
+
+/* Trade Card */
+.otc-trade-card {
+    background: var(--otc-bg-card);
+    border: 1px solid var(--otc-border);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.otc-trade-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.otc-trade-amount {
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Empty State */
+.otc-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--otc-text-muted);
+}
+
+.otc-empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .otc-order-row {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .otc-price-value {
+        font-size: 1.5rem;
+    }
+}

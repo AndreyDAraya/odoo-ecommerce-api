@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- OTC Trader Group -->
+    <record id="group_otc_trader" model="res.groups">
+        <field name="name">OTC Trader</field>
+    </record>
+
+    <!-- OTC Arbitrator Group -->
+    <record id="group_otc_arbitrator" model="res.groups">
+        <field name="name">OTC Arbitrator</field>
+        <field name="implied_ids" eval="[(4, ref('group_otc_trader'))]"/>
+    </record>
+
+    <!-- OTC Manager/Admin Group -->
+    <record id="group_otc_manager" model="res.groups">
+        <field name="name">OTC Manager</field>
+        <field name="implied_ids" eval="[(4, ref('group_otc_arbitrator'))]"/>
+    </record>
+</odoo>

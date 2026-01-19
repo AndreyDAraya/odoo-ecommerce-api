@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_otc_order_trader,otc.order.trader,ada_otc_market.model_otc_order,ada_otc_market.group_otc_trader,1,1,1,0
+access_otc_order_manager,otc.order.manager,ada_otc_market.model_otc_order,ada_otc_market.group_otc_manager,1,1,1,1
+access_otc_trade_trader,otc.trade.trader,ada_otc_market.model_otc_trade,ada_otc_market.group_otc_trader,1,1,0,0
+access_otc_trade_manager,otc.trade.manager,ada_otc_market.model_otc_trade,ada_otc_market.group_otc_manager,1,1,1,1

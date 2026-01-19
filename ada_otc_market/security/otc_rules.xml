@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Record Rules - loaded after models are registered -->
+    
+    <!-- Traders can only see their own orders -->
+    <record id="rule_otc_order_trader" model="ir.rule">
+        <field name="name">OTC Order: Trader sees own orders</field>
+        <field name="model_id" ref="ada_otc_market.model_otc_order"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('ada_otc_market.group_otc_trader'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Traders can see all open orders (order book) -->
+    <record id="rule_otc_order_book" model="ir.rule">
+        <field name="name">OTC Order: Trader sees order book</field>
+        <field name="model_id" ref="ada_otc_market.model_otc_order"/>
+        <field name="domain_force">[('status', 'in', ['open', 'partial'])]</field>
+        <field name="groups" eval="[(4, ref('ada_otc_market.group_otc_trader'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Arbitrators can see all orders -->
+    <record id="rule_otc_order_arbitrator" model="ir.rule">
+        <field name="name">OTC Order: Arbitrator sees all</field>
+        <field name="model_id" ref="ada_otc_market.model_otc_order"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('ada_otc_market.group_otc_arbitrator'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Manager has full access -->
+    <record id="rule_otc_order_manager" model="ir.rule">
+        <field name="name">OTC Order: Manager full access</field>
+        <field name="model_id" ref="ada_otc_market.model_otc_order"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('ada_otc_market.group_otc_manager'))]"/>
+    </record>
+
+    <!-- Traders can see their own trades -->
+    <record id="rule_otc_trade_trader" model="ir.rule">
+        <field name="name">OTC Trade: Trader sees own trades</field>
+        <field name="model_id" ref="ada_otc_market.model_otc_trade"/>
+        <field name="domain_force">['|', ('buyer_id', '=', user.id), ('seller_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('ada_otc_market.group_otc_trader'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Manager full access to trades -->
+    <record id="rule_otc_trade_manager" model="ir.rule">
+        <field name="name">OTC Trade: Manager full access</field>
+        <field name="model_id" ref="ada_otc_market.model_otc_trade"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('ada_otc_market.group_otc_manager'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- OTC Market Root Menu -->
+    <menuitem id="menu_otc_market_root"
+        name="OTC Market"
+        web_icon="ada_otc_market,static/description/icon.png"
+        sequence="25"/>
+
+    <!-- Orders Submenu -->
+    <menuitem id="menu_otc_orders"
+        name="Orders"
+        parent="menu_otc_market_root"
+        sequence="10"/>
+
+    <menuitem id="menu_otc_order_book"
+        name="Order Book"
+        parent="menu_otc_orders"
+        action="action_otc_order_book"
+        sequence="10"/>
+
+    <menuitem id="menu_otc_all_orders"
+        name="All Orders"
+        parent="menu_otc_orders"
+        action="action_otc_order"
+        sequence="20"/>
+
+    <!-- Trades Submenu -->
+    <menuitem id="menu_otc_trades"
+        name="Trades"
+        parent="menu_otc_market_root"
+        sequence="20"/>
+
+    <menuitem id="menu_otc_all_trades"
+        name="All Trades"
+        parent="menu_otc_trades"
+        action="action_otc_trade"
+        sequence="10"/>
+
+    <menuitem id="menu_otc_disputed_trades"
+        name="Disputed Trades"
+        parent="menu_otc_trades"
+        action="action_otc_trade_disputed"
+        sequence="20"
+        groups="ada_otc_market.group_otc_manager"/>
+
+    <!-- Configuration Submenu -->
+    <menuitem id="menu_otc_config"
+        name="Configuration"
+        parent="menu_otc_market_root"
+        sequence="90"
+        groups="ada_otc_market.group_otc_manager"/>
+
+    <!-- Settings Action -->
+    <record id="action_otc_config_settings" model="ir.actions.act_window">
+        <field name="name">OTC Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'ada_otc_market', 'bin_size': False}</field>
+    </record>
+
+    <menuitem id="menu_otc_settings"
+        name="Settings"
+        parent="menu_otc_config"
+        action="action_otc_config_settings"
+        sequence="10"/>
+</odoo>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- OTC Trade List View -->
+    <record id="view_otc_trade_list" model="ir.ui.view">
+        <field name="name">otc.trade.list</field>
+        <field name="model">otc.trade</field>
+        <field name="arch" type="xml">
+            <list string="OTC Trades">
+                <field name="name"/>
+                <field name="create_date"/>
+                <field name="amount"/>
+                <field name="price_usd"/>
+                <field name="total_usd"/>
+                <field name="buyer_id"/>
+                <field name="seller_id"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- OTC Trade Form View -->
+    <record id="view_otc_trade_form" model="ir.ui.view">
+        <field name="name">otc.trade.form</field>
+        <field name="model">otc.trade</field>
+        <field name="arch" type="xml">
+            <form string="OTC Trade">
+                <header>
+                    <button name="action_confirm_payment" type="object" string="Confirm Payment" class="btn-primary" invisible="status != 'pending'"/>
+                    <button name="action_confirm_tokens" type="object" string="Confirm Tokens" class="btn-primary" invisible="status != 'payment_sent'"/>
+                    <button name="action_complete" type="object" string="Complete" class="btn-success" invisible="status not in ('payment_sent', 'tokens_sent')"/>
+                    <button name="action_dispute" type="object" string="Dispute" class="btn-warning" invisible="status in ('completed', 'cancelled', 'disputed')"/>
+                    <button name="action_cancel" type="object" string="Cancel" class="btn-secondary" invisible="status in ('completed', 'cancelled')"/>
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="amount"/>
+                            <field name="price_usd"/>
+                            <field name="total_usd"/>
+                        </group>
+                        <group>
+                            <field name="buy_order_id"/>
+                            <field name="sell_order_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="buyer_id"/>
+                            <field name="buyer_wallet"/>
+                        </group>
+                        <group>
+                            <field name="seller_id"/>
+                            <field name="seller_wallet"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="payment_tx_hash"/>
+                        <field name="token_tx_hash"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- OTC Trade Search View -->
+    <record id="view_otc_trade_search" model="ir.ui.view">
+        <field name="name">otc.trade.search</field>
+        <field name="model">otc.trade</field>
+        <field name="arch" type="xml">
+            <search string="Search Trades">
+                <field name="name"/>
+                <field name="buyer_id"/>
+                <field name="seller_id"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- OTC Trade Action -->
+    <record id="action_otc_trade" model="ir.actions.act_window">
+        <field name="name">OTC Trades</field>
+        <field name="res_model">otc.trade</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Disputed Trades Action -->
+    <record id="action_otc_trade_disputed" model="ir.actions.act_window">
+        <field name="name">Disputed Trades</field>
+        <field name="res_model">otc.trade</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('status', '=', 'disputed')]</field>
+    </record>
+</odoo>

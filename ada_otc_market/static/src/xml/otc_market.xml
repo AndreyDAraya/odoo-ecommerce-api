@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Main OTC Market Component -->
+    <t t-name="ada_otc_market.OtcMarket">
+        <div class="otc-container">
+            <!-- Header -->
+            <div class="otc-header">
+                <div class="container-fluid d-flex justify-content-between align-items-center" style="max-width: 1400px;">
+                    <div>
+                        <h1 class="mb-0">
+                            <i class="fa fa-exchange me-2"/>OTC Market
+                        </h1>
+                        <span class="text-muted small">Trade SEM tokens peer-to-peer</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <t t-if="state.walletConnected">
+                            <div class="otc-wallet">
+                                <div class="otc-wallet-dot"/>
+                                <span class="otc-wallet-address" t-esc="state.walletAddressShort"/>
+                            </div>
+                            <button class="otc-btn otc-btn-outline" t-on-click="disconnectWallet">
+                                Disconnect
+                            </button>
+                        </t>
+                        <t t-else="">
+                            <button class="otc-btn otc-btn-primary" t-on-click="connectWallet">
+                                <i class="fa fa-bolt me-1"/>Connect Wallet
+                            </button>
+                        </t>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container-fluid py-4" style="max-width: 1400px;">
+                <!-- Price Overview -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-4">
+                        <div class="otc-card">
+                            <div class="otc-price-display">
+                                <div class="otc-price-label">Market Price</div>
+                                <div class="otc-price-value" style="color: var(--otc-primary);">
+                                    $<t t-esc="state.config.marketPrice.toFixed(2)"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="otc-card otc-arbitrator">
+                            <div class="otc-arbitrator-badge">
+                                <i class="fa fa-bank"/>Arbitrator
+                            </div>
+                            <div class="d-flex justify-content-around">
+                                <div class="otc-price-display">
+                                    <div class="otc-price-label">Buy from Arb</div>
+                                    <div class="otc-price-value otc-price-sell">
+                                        $<t t-esc="state.config.sellPrice.toFixed(2)"/>
+                                    </div>
+                                </div>
+                                <div class="otc-price-display">
+                                    <div class="otc-price-label">Sell to Arb</div>
+                                    <div class="otc-price-value otc-price-buy">
+                                        $<t t-esc="state.config.buyPrice.toFixed(2)"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="otc-card">
+                            <div class="otc-card-header">
+                                <span class="otc-card-title">Quick Trade with Arbitrator</span>
+                            </div>
+                            <div class="mb-3">
+                                <label class="otc-input-label">Amount (SEM)</label>
+                                <input type="number" class="otc-input" 
+                                    t-model.number="state.arbAmount" 
+                                    placeholder="100"/>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="otc-btn otc-btn-buy flex-fill" 
+                                    t-on-click="buyFromArbitrator"
+                                    t-att-disabled="!state.walletConnected">
+                                    <i class="fa fa-arrow-down me-1"/>Buy
+                                </button>
+                                <button class="otc-btn otc-btn-sell flex-fill" 
+                                    t-on-click="sellToArbitrator"
+                                    t-att-disabled="!state.walletConnected">
+                                    <i class="fa fa-arrow-up me-1"/>Sell
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="row g-4">
+                    <!-- Order Book -->
+                    <div class="col-lg-8">
+                        <div class="otc-card">
+                            <div class="otc-card-header">
+                                <span class="otc-card-title">
+                                    <i class="fa fa-book me-2"/>Order Book
+                                </span>
+                                <button class="otc-btn otc-btn-outline" t-on-click="loadOrderBook">
+                                    <i class="fa fa-refresh"/>
+                                </button>
+                            </div>
+
+                            <!-- Filter Tabs -->
+                            <div class="otc-tabs">
+                                <button class="otc-tab" 
+                                    t-att-class="{'active': state.orderFilter === 'all'}"
+                                    t-on-click="() => this.setOrderFilter('all')">All</button>
+                                <button class="otc-tab" 
+                                    t-att-class="{'active': state.orderFilter === 'buy'}"
+                                    t-on-click="() => this.setOrderFilter('buy')">Buy Orders</button>
+                                <button class="otc-tab" 
+                                    t-att-class="{'active': state.orderFilter === 'sell'}"
+                                    t-on-click="() => this.setOrderFilter('sell')">Sell Orders</button>
+                            </div>
+
+                            <!-- Order List -->
+                            <div class="otc-orderbook">
+                                <div class="otc-order-row" style="background: var(--otc-bg-dark); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; color: var(--otc-text-muted);">
+                                    <span>Type</span>
+                                    <span>Amount</span>
+                                    <span>Price</span>
+                                    <span>Action</span>
+                                </div>
+                                <t t-foreach="filteredOrders" t-as="order" t-key="order.id">
+                                    <div class="otc-order-row" t-att-class="order.order_type + '-order'">
+                                        <span>
+                                            <span class="otc-badge" t-att-class="order.order_type === 'buy' ? 'otc-badge-buy' : 'otc-badge-sell'">
+                                                <t t-esc="order.order_type"/>
+                                            </span>
+                                            <t t-if="order.is_arbitrator">
+                                                <i class="fa fa-bank ms-1 text-muted" title="Arbitrator"/>
+                                            </t>
+                                        </span>
+                                        <span class="font-monospace">
+                                            <t t-esc="order.amount.toFixed(2)"/> SEM
+                                        </span>
+                                        <span class="font-monospace">
+                                            $<t t-esc="order.price_usd.toFixed(4)"/>
+                                        </span>
+                                        <span>
+                                            <button class="otc-btn otc-btn-primary px-3 py-1" 
+                                                style="font-size: 0.75rem;"
+                                                t-on-click="() => this.matchOrder(order)"
+                                                t-att-disabled="!state.walletConnected">
+                                                Match
+                                            </button>
+                                        </span>
+                                    </div>
+                                </t>
+                                <t t-if="!filteredOrders.length">
+                                    <div class="otc-empty">
+                                        <div class="otc-empty-icon"><i class="fa fa-inbox"/></div>
+                                        <p>No orders in the order book</p>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Create Order / My Activity -->
+                    <div class="col-lg-4">
+                        <!-- Create Order -->
+                        <div class="otc-card mb-4">
+                            <div class="otc-card-header">
+                                <span class="otc-card-title">Create Order</span>
+                            </div>
+                            
+                            <div class="otc-tabs mb-3">
+                                <button class="otc-tab" 
+                                    t-att-class="{'active': state.newOrderType === 'buy'}"
+                                    t-on-click="() => this.state.newOrderType = 'buy'">Buy</button>
+                                <button class="otc-tab" 
+                                    t-att-class="{'active': state.newOrderType === 'sell'}"
+                                    t-on-click="() => this.state.newOrderType = 'sell'">Sell</button>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="otc-input-label">Amount (SEM)</label>
+                                <input type="number" class="otc-input" 
+                                    t-model.number="state.newOrderAmount" 
+                                    placeholder="100"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="otc-input-label">Price (USD)</label>
+                                <input type="number" class="otc-input" step="0.01"
+                                    t-model.number="state.newOrderPrice" 
+                                    placeholder="0.75"/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="otc-input-label">Total (USD)</label>
+                                <div class="otc-input" style="background: transparent; border-style: dashed;">
+                                    $<t t-esc="(state.newOrderAmount * state.newOrderPrice).toFixed(2)"/>
+                                </div>
+                            </div>
+                            <button class="otc-btn w-100" 
+                                t-att-class="state.newOrderType === 'buy' ? 'otc-btn-buy' : 'otc-btn-sell'"
+                                t-on-click="createOrder"
+                                t-att-disabled="!state.walletConnected || state.loading">
+                                <t t-if="state.loading">
+                                    <i class="fa fa-spinner fa-spin me-1"/>Processing...
+                                </t>
+                                <t t-else="">
+                                    <i class="fa me-1" t-att-class="state.newOrderType === 'buy' ? 'fa-arrow-down' : 'fa-arrow-up'"/>
+                                    Create <t t-esc="state.newOrderType === 'buy' ? 'Buy' : 'Sell'"/> Order
+                                </t>
+                            </button>
+                        </div>
+
+                        <!-- My Orders -->
+                        <div class="otc-card">
+                            <div class="otc-card-header">
+                                <span class="otc-card-title">My Orders</span>
+                                <button class="otc-btn otc-btn-outline px-2 py-1" t-on-click="loadMyOrders">
+                                    <i class="fa fa-refresh"/>
+                                </button>
+                            </div>
+                            <t t-foreach="state.myOrders.slice(0, 5)" t-as="order" t-key="order.id">
+                                <div class="otc-trade-card">
+                                    <div class="otc-trade-header">
+                                        <span class="otc-badge" t-att-class="order.order_type === 'buy' ? 'otc-badge-buy' : 'otc-badge-sell'">
+                                            <t t-esc="order.order_type"/>
+                                        </span>
+                                        <span class="otc-badge" t-att-class="order.status === 'open' ? 'otc-badge-pending' : 'otc-badge-completed'">
+                                            <t t-esc="order.status"/>
+                                        </span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="otc-trade-amount">
+                                            <t t-esc="order.amount.toFixed(2)"/> SEM
+                                        </span>
+                                        <span class="text-muted">@ $<t t-esc="order.price_usd.toFixed(2)"/></span>
+                                    </div>
+                                    <t t-if="order.status === 'open' || order.status === 'partial'">
+                                        <button class="otc-btn otc-btn-outline w-100 mt-2 py-1" 
+                                            style="font-size: 0.75rem;"
+                                            t-on-click="() => this.cancelOrder(order.id)">
+                                            Cancel Order
+                                        </button>
+                                    </t>
+                                </div>
+                            </t>
+                            <t t-if="!state.myOrders.length">
+                                <div class="otc-empty py-3">
+                                    <p class="mb-0 small">No orders yet</p>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Trades -->
+                <div class="otc-card mt-4">
+                    <div class="otc-card-header">
+                        <span class="otc-card-title">
+                            <i class="fa fa-handshake-o me-2"/>Active Trades
+                        </span>
+                        <button class="otc-btn otc-btn-outline" t-on-click="loadMyTrades">
+                            <i class="fa fa-refresh"/>
+                        </button>
+                    </div>
+                    <div class="row g-3">
+                        <t t-foreach="state.myTrades.filter(t => t.status !== 'completed' &amp;&amp; t.status !== 'cancelled')" t-as="trade" t-key="trade.id">
+                            <div class="col-md-6 col-lg-4">
+                                <div class="otc-trade-card">
+                                    <div class="otc-trade-header">
+                                        <span class="font-monospace small text-muted">
+                                            <t t-esc="trade.name"/>
+                                        </span>
+                                        <span class="otc-badge otc-badge-pending">
+                                            <t t-esc="trade.status"/>
+                                        </span>
+                                    </div>
+                                    <div class="otc-trade-amount text-center mb-2">
+                                        <t t-esc="trade.amount.toFixed(2)"/> SEM
+                                    </div>
+                                    <div class="text-center text-muted small mb-3">
+                                        @ $<t t-esc="trade.price_usd.toFixed(2)"/> = $<t t-esc="trade.total_usd.toFixed(2)"/>
+                                    </div>
+                                    <div class="text-center">
+                                        <t t-if="trade.is_buyer &amp;&amp; trade.status === 'pending'">
+                                            <button class="otc-btn otc-btn-primary py-1 px-3" 
+                                                t-on-click="() => this.confirmPayment(trade.id)">
+                                                Confirm Payment
+                                            </button>
+                                        </t>
+                                        <t t-if="!trade.is_buyer &amp;&amp; trade.status === 'payment_sent'">
+                                            <button class="otc-btn otc-btn-primary py-1 px-3" 
+                                                t-on-click="() => this.confirmTokens(trade.id)">
+                                                Confirm Token Transfer
+                                            </button>
+                                        </t>
+                                        <t t-if="trade.status === 'tokens_sent'">
+                                            <button class="otc-btn otc-btn-buy py-1 px-3" 
+                                                t-on-click="() => this.completeTrade(trade.id)">
+                                                Complete Trade
+                                            </button>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-if="!state.myTrades.filter(t => t.status !== 'completed' &amp;&amp; t.status !== 'cancelled').length">
+                            <div class="col-12">
+                                <div class="otc-empty py-3">
+                                    <p class="mb-0 small">No active trades</p>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toast Notification -->
+            <div t-if="state.toast.show" class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+                <div class="toast show" t-att-class="'bg-' + state.toast.type">
+                    <div class="toast-body text-white d-flex justify-content-between align-items-center">
+                        <span t-esc="state.toast.message"/>
+                        <button type="button" class="btn-close btn-close-white ms-2" t-on-click="hideToast"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>
