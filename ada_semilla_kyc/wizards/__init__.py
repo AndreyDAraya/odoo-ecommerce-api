@@ -1,1 +1,0 @@
-from . import kyc_rejection_wizard

@@ -1,7 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_crypto_currency_user,crypto.currency.user,model_crypto_currency,base.group_user,1,0,0,0
-access_crypto_currency_manager,crypto.currency.manager,model_crypto_currency,ada_crypto_dashboard.group_crypto_manager,1,1,1,1
-access_crypto_price_history_user,crypto.price.history.user,model_crypto_price_history,base.group_user,1,0,0,0
-access_crypto_price_history_manager,crypto.price.history.manager,model_crypto_price_history,ada_crypto_dashboard.group_crypto_manager,1,1,1,1
-access_binance_service_user,binance.service.user,model_binance_service,base.group_user,1,0,0,0
-access_binance_service_manager,binance.service.manager,model_binance_service,ada_crypto_dashboard.group_crypto_manager,1,1,1,1
