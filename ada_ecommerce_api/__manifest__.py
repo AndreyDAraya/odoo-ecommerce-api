@@ -13,7 +13,7 @@
     """,
     'author': 'Innovation Lab',
     'website': 'https://www.innovationlab.cr',
-    'category': 'Website/E-commerce',
+    'category': 'IL Tools',
     'license': 'LGPL-3',
     'depends': ['base', 'sale', 'product', 'website_sale', 'contacts'],
     'data': [
