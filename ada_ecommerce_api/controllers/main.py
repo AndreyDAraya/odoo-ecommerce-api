@@ -110,20 +110,40 @@ class EcommerceApiController(http.Controller):
     # CART
     # -------------------------------------------------------------------------
 
-    @http.route('/api/v1/cart', type='http', auth='user', methods=['GET'], csrf=False)
+    def _authenticate_request(self):
+        """Check for session or Bearer token."""
+        if not request.session.uid:
+            # Try Bearer token
+            auth_header = request.httprequest.headers.get('Authorization')
+            if auth_header and auth_header.startswith('Bearer '):
+                token = auth_header.split(' ')[1]
+                user = request.env['res.users'].sudo().search([('access_token', '=', token)], limit=1)
+                if user:
+                    request.update_env(user=user)
+                    return True
+            return False
+        return True
+
+    @http.route('/api/v1/cart', type='http', auth='public', methods=['GET'], csrf=False)
     def get_cart(self, **kwargs):
-        """Get current user's cart."""
+        """Get current user's cart (using sale.order)."""
         try:
+            if not self._authenticate_request():
+                return self._error_response('Authentication required', 401)
+                
             user = request.env.user
-            cart = request.env['ecommerce.cart'].sudo().search([
-                ('user_id', '=', user.id),
+            partner = user.partner_id
+            
+            # Find the latest draft order for this partner
+            cart = request.env['sale.order'].sudo().search([
+                ('partner_id', '=', partner.id),
                 ('state', '=', 'draft'),
-            ], limit=1)
+            ], limit=1, order='date_order desc')
 
             if not cart:
                 return self._json_response({
                     'success': True,
-                    'data': {'items': [], 'total': 0.0},
+                    'data': {'items': [], 'total': 0.0, 'subtotal': 0.0, 'tax': 0.0},
                 })
 
             return self._json_response({
@@ -134,54 +154,87 @@ class EcommerceApiController(http.Controller):
             _logger.error("Error fetching cart: %s", str(e))
             return self._error_response(str(e), 500)
 
-    @http.route('/api/v1/cart/add', type='json', auth='user', methods=['POST'], csrf=False)
+    @http.route('/api/v1/cart/add', type='jsonrpc', auth='public', methods=['POST'], csrf=False)
     def add_to_cart(self, **kwargs):
-        """Add product to cart."""
+        """Add product to cart using sale.order."""
         try:
-            data = request.jsonrequest
+            if not self._authenticate_request():
+                return {'error': 'Authentication required', 'success': False}
+
+            data = request.get_json_data().get('params', {})
             product_id = data.get('product_id')
-            quantity = data.get('quantity', 1)
+            quantity = float(data.get('quantity', 1))
 
             if not product_id:
                 return {'error': 'Product ID required', 'success': False}
 
             user = request.env.user
-            cart = request.env['ecommerce.cart'].sudo().search([
-                ('user_id', '=', user.id),
+            partner = user.partner_id
+            
+            # Find or create draft order
+            cart = request.env['sale.order'].sudo().search([
+                ('partner_id', '=', partner.id),
                 ('state', '=', 'draft'),
-            ], limit=1)
+            ], limit=1, order='date_order desc')
 
             if not cart:
-                cart = request.env['ecommerce.cart'].sudo().create({
-                    'user_id': user.id,
+                cart = request.env['sale.order'].sudo().create({
+                    'partner_id': partner.id,
                 })
 
-            cart.add_item(product_id, quantity)
+            product = request.env['product.product'].sudo().browse(product_id)
+            if not product.exists():
+                product = request.env['product.product'].sudo().search([
+                    ('product_tmpl_id', '=', product_id)
+                ], limit=1)
+                
+            if not product:
+                return {'error': 'Product not found', 'success': False}
+
+            line = cart.order_line.filtered(lambda l: l.product_id.id == product.id)
+            if line:
+                line.product_uom_qty += quantity
+            else:
+                request.env['sale.order.line'].sudo().create({
+                    'order_id': cart.id,
+                    'product_id': product.id,
+                    'product_uom_qty': quantity,
+                    'price_unit': product.list_price,
+                })
 
             return {'success': True, 'data': self._serialize_cart(cart)}
         except Exception as e:
             _logger.error("Error adding to cart: %s", str(e))
             return {'error': str(e), 'success': False}
 
-    @http.route('/api/v1/cart/update', type='json', auth='user', methods=['PUT'], csrf=False)
+    @http.route('/api/v1/cart/update', type='jsonrpc', auth='public', methods=['POST'], csrf=False)
     def update_cart_item(self, **kwargs):
-        """Update cart item quantity."""
+        """Update sale.order.line quantity."""
         try:
-            data = request.jsonrequest
+            if not self._authenticate_request():
+                return {'error': 'Authentication required', 'success': False}
+
+            data = request.get_json_data().get('params', {})
             line_id = data.get('line_id')
-            quantity = data.get('quantity', 1)
+            quantity = float(data.get('quantity', 1))
 
             if not line_id:
                 return {'error': 'Line ID required', 'success': False}
 
-            line = request.env['ecommerce.cart.line'].sudo().browse(line_id)
+            line = request.env['sale.order.line'].sudo().browse(line_id)
             if not line.exists():
                 return {'error': 'Cart item not found', 'success': False}
+
+            if line.order_id.partner_id.id != request.env.user.partner_id.id:
+                return {'error': 'Access denied', 'success': False}
+
+            if line.order_id.state != 'draft':
+                return {'error': 'Order already confirmed', 'success': False}
 
             if quantity <= 0:
                 line.unlink()
             else:
-                line.quantity = quantity
+                line.product_uom_qty = quantity
 
             return {'success': True, 'message': 'Cart updated'}
         except Exception as e:
@@ -192,10 +245,13 @@ class EcommerceApiController(http.Controller):
     # ORDERS
     # -------------------------------------------------------------------------
 
-    @http.route('/api/v1/orders', type='http', auth='user', methods=['GET'], csrf=False)
+    @http.route('/api/v1/orders', type='http', auth='public', methods=['GET'], csrf=False)
     def get_orders(self, **kwargs):
         """Get user's order history."""
         try:
+            if not self._authenticate_request():
+                return self._error_response('Authentication required', 401)
+                
             user = request.env.user
             partner = user.partner_id
 
@@ -224,7 +280,7 @@ class EcommerceApiController(http.Controller):
             _logger.error("Error fetching orders: %s", str(e))
             return self._error_response(str(e), 500)
 
-    @http.route('/api/v1/orders', type='json', auth='user', methods=['POST'], csrf=False)
+    @http.route('/api/v1/orders', type='jsonrpc', auth='user', methods=['POST'], csrf=False)
     def create_order(self, **kwargs):
         """Create order from cart."""
         try:
@@ -295,25 +351,27 @@ class EcommerceApiController(http.Controller):
         return data
 
     def _serialize_cart(self, cart):
-        """Serialize cart to dictionary."""
+        """Serialize sale.order (cart) to dictionary."""
         items = []
-        total = 0.0
+        base_url = request.env['ir.config_parameter'].sudo().get_param('web.base.url')
 
-        for line in cart.line_ids:
-            item_total = line.quantity * line.product_id.list_price
-            total += item_total
+        for line in cart.order_line:
             items.append({
                 'id': line.id,
                 'product_id': line.product_id.id,
                 'product_name': line.product_id.name,
-                'quantity': line.quantity,
-                'price': line.product_id.list_price,
-                'subtotal': item_total,
+                'product_image': f"{base_url}/web/image/product.product/{line.product_id.id}/image_128",
+                'quantity': int(line.product_uom_qty),
+                'unit_price': line.price_unit,
+                'subtotal': line.price_subtotal,
             })
 
         return {
             'id': cart.id,
             'items': items,
-            'total': total,
-            'items_count': len(items),
+            'subtotal': cart.amount_untaxed,
+            'tax': cart.amount_tax,
+            'total': cart.amount_total,
+            'currency': cart.currency_id.name,
+            'items_count': int(sum(cart.mapped('order_line.product_uom_qty'))),
         }

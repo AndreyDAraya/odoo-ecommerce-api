@@ -34,33 +34,54 @@ class AuthApiController(http.Controller):
         token_data = f"{user_id}:{timestamp}:{random_part}"
         return hashlib.sha256(token_data.encode()).hexdigest()
 
-    @http.route('/api/v1/auth/login', type='json', auth='public', methods=['POST'], csrf=False)
-    def login(self, **kwargs):
+    def _validate_token(self):
+        """Validate Bearer token and login user if valid."""
+        auth_header = request.httprequest.headers.get('Authorization')
+        if not auth_header or not auth_header.startswith('Bearer '):
+            return False
+
+        token = auth_header.split(' ')[1]
+        user = request.env['res.users'].sudo().search([('access_token', '=', token)], limit=1)
+        if user:
+            # Manually set the uid for the request context
+            # Odoo 19 uses request.update_env(user=user) or similar
+            # For controllers, it's often enough to rely on sudo() but
+            # some things check request.uid
+            request.update_env(user=user)
+            return True
+        return False
+
+    @http.route('/api/v1/auth/login', type='jsonrpc', auth='public', methods=['POST'], csrf=False)
+    def login(self, email=None, password=None, **kwargs):
         """User login endpoint."""
         try:
-            data = request.jsonrequest
-            email = data.get('email')
-            password = data.get('password')
-
+            _logger.info("LOGIN START: email=%s", email)
+            
             if not email or not password:
                 return {'error': 'Email and password required', 'success': False}
 
-            # Find user by login/email
-            user = request.env['res.users'].sudo().search([
-                ('login', '=', email)
-            ], limit=1)
+            db = request.env.cr.dbname
+            _logger.info("LOGIN: using database %s", db)
 
-            if not user:
-                return {'error': 'Invalid credentials', 'success': False}
-
+            # 1. Try Standard Session Authentication
+            uid = None
             try:
-                # Authenticate using Odoo's method
-                request.env['res.users'].sudo()._check_credentials(password, {'interactive': False})
+                credential = {'login': email, 'password': password, 'type': 'password'}
+                auth_info = request.session.authenticate(request.env, credential)
+                uid = auth_info['uid']
             except AccessDenied:
+                _logger.warning("LOGIN: session.authenticate raised AccessDenied")
+            except Exception as e:
+                _logger.error("LOGIN: session.authenticate error: %s", str(e))
+            
+            if not uid:
                 return {'error': 'Invalid credentials', 'success': False}
-
-            # Generate token and store it
+                
+            user = request.env['res.users'].sudo().browse(uid)
             token = self._generate_token(user.id)
+            
+            # Save token to user
+            user.sudo().write({'access_token': token})
 
             return {
                 'success': True,
@@ -73,19 +94,15 @@ class AuthApiController(http.Controller):
                     },
                 },
             }
+
         except Exception as e:
-            _logger.error("Login error: %s", str(e))
+            _logger.error("Login fatal error: %s", str(e))
             return {'error': str(e), 'success': False}
 
-    @http.route('/api/v1/auth/register', type='json', auth='public', methods=['POST'], csrf=False)
-    def register(self, **kwargs):
+    @http.route('/api/v1/auth/register', type='jsonrpc', auth='public', methods=['POST'], csrf=False)
+    def register(self, name=None, email=None, password=None, **kwargs):
         """User registration endpoint."""
         try:
-            data = request.jsonrequest
-            name = data.get('name')
-            email = data.get('email')
-            password = data.get('password')
-
             if not name or not email or not password:
                 return {'error': 'Name, email and password required', 'success': False}
 
@@ -113,6 +130,7 @@ class AuthApiController(http.Controller):
             })
 
             token = self._generate_token(user.id)
+            user.sudo().write({'access_token': token})
 
             return {
                 'success': True,
@@ -129,10 +147,13 @@ class AuthApiController(http.Controller):
             _logger.error("Registration error: %s", str(e))
             return {'error': str(e), 'success': False}
 
-    @http.route('/api/v1/auth/profile', type='http', auth='user', methods=['GET'], csrf=False)
+    @http.route('/api/v1/auth/profile', type='http', auth='public', methods=['GET'], csrf=False)
     def get_profile(self, **kwargs):
         """Get current user profile."""
         try:
+            if not request.session.uid and not self._validate_token():
+                return self._error_response('Authentication required', 401)
+                
             user = request.env.user
             partner = user.partner_id
 
