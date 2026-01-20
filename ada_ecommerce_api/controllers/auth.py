@@ -126,7 +126,7 @@ class AuthApiController(http.Controller):
                 'login': email,
                 'password': password,
                 'partner_id': partner.id,
-                'groups_id': [(6, 0, [request.env.ref('base.group_portal').id])],
+                'group_ids': [(6, 0, [request.env.ref('base.group_portal').id])],
             })
 
             token = self._generate_token(user.id)
