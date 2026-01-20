@@ -1,4 +1,23 @@
-__pycache__/
+# Odoo
 *.pyc
 *.pyo
+*.pyd
+*~
+__pycache__
 .DS_Store
+
+# Data
+/data
+/filestore
+/sessions
+
+# Odoo configuration
+*.conf
+
+# VSCode
+.vscode/
+
+# Local envs
+venv/
+.env
+.python-version
